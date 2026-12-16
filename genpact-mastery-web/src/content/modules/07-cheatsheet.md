@@ -14,7 +14,7 @@ nextSlug: null
 >
 > **How to use this file:** Revise Section 1 in 10 minutes, then attempt Section 2
 > closed-book in 60 minutes. Do not scroll down to **Section 3 (Complete Answer Key)** until the timer ends.
-> All SKUs, partners, prices, tiers, and table names follow the canonical NovaTech schema in [00_INDEX_AND_STUDY_PLAN.md](/modules/00-index).
+> All SKUs, partners, prices, tiers, and table names follow the canonical NovaTech schema in [00_INDEX_AND_STUDY_PLAN.md](/genpact-learner/modules/00-index).
 
 ---
 

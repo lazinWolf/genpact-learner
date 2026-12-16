@@ -22,15 +22,16 @@ META = [
     ("07_Quick_Revision_Cheatsheet_and_Mock_Test.md", "07-cheatsheet", "07", "Quick Revision Cheatsheet & Mock Test", "Interview", 30, "1-page rapid-fire cheatsheet + 25-question timed OA & interview simulation with complete 100-pt answer key.", "06-scenarios", None),
 ]
 
-LINK_MAP = {fname: f"/modules/{slug}" for fname, slug, *_ in META}
+BASE = "/genpact-learner"
+LINK_MAP = {fname: f"{BASE}/modules/{slug}" for fname, slug, *_ in META}
 
 
 def rewrite_links(text: str) -> str:
     for fname, route in LINK_MAP.items():
         text = text.replace(f"./{fname}", route)
         text = text.replace(f"({fname})", f"({route})")
-    text = text.replace("./practice_assets/", "/practice_assets/")
-    text = text.replace("./STUDY_COMPANION.html", "/playground/rebate-simulator")
+    text = text.replace("./practice_assets/", f"{BASE}/practice_assets/")
+    text = text.replace("./STUDY_COMPANION.html", f"{BASE}/playground/rebate-simulator")
     # Strip redundant top/bottom Navigation lines since Astro layout provides sticky prev/next & sidebar
     lines = [
         ln for ln in text.splitlines()

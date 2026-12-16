@@ -12,7 +12,7 @@ nextSlug: "05-enterprise"
 ## NovaTech Electronics Inc. | Commercial Operations & Business Analytics
 
 >
-> **Canonical Reference:** NovaTech Master Storyline ([00_INDEX_AND_STUDY_PLAN.md](/modules/00-index)). Every partner, SKU, price, tier, invoice and calculation in this module matches the master NovaTech dataset exactly.
+> **Canonical Reference:** NovaTech Master Storyline ([00_INDEX_AND_STUDY_PLAN.md](/genpact-learner/modules/00-index)). Every partner, SKU, price, tier, invoice and calculation in this module matches the master NovaTech dataset exactly.
 
 ------------------------------------------------------------
 ## Module Header & Learning Objectives
@@ -55,7 +55,7 @@ system of record for money.
    Controllership, Program/Marketing Ops) and explain — before Finance asks —
    why a Power BI total can legitimately differ from an SAP report total.
 
-**Prerequisites:** [Module 1](/modules/01-domain) (POS conditioning & CIP rebate logic), [Module 2](/modules/02-excel) (Excel reconciliation & data hygiene), and [Module 3](/modules/03-sql) (PostgreSQL tables `customer_master`, `product_master`, `sap_invoices`, `partner_pos_submissions`, `incentive_tiers`).
+**Prerequisites:** [Module 1](/genpact-learner/modules/01-domain) (POS conditioning & CIP rebate logic), [Module 2](/genpact-learner/modules/02-excel) (Excel reconciliation & data hygiene), and [Module 3](/genpact-learner/modules/03-sql) (PostgreSQL tables `customer_master`, `product_master`, `sap_invoices`, `partner_pos_submissions`, `incentive_tiers`).
 
 ------------------------------------------------------------
 ## Section 1: Data Modeling for Commercial Operations

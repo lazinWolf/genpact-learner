@@ -87,10 +87,10 @@ const playgrounds = [
         </div>
 
         <div class="flex flex-wrap gap-2.5 shrink-0">
-          <a href="/modules/00-index" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs md:text-sm font-semibold transition-colors">
+          <a href="/genpact-learner/modules/00-index" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs md:text-sm font-semibold transition-colors">
             Start Module 00 →
           </a>
-          <a href="/playground/mock-exam" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 hover:border-blue-500 text-slate-800 dark:text-zinc-100 text-xs md:text-sm font-semibold transition-colors">
+          <a href="/genpact-learner/playground/mock-exam" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 hover:border-blue-500 text-slate-800 dark:text-zinc-100 text-xs md:text-sm font-semibold transition-colors">
             Take 25-Q Mock Exam
           </a>
         </div>
@@ -184,7 +184,7 @@ const playgrounds = [
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         {modules.map((entry) => (
           <a
-            href={`/modules/${entry.id}`}
+            href={`/genpact-learner/modules/${entry.id}`}
             data-module-card={entry.data.moduleNumber}
             class="group rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 flex flex-col justify-between gap-4 hover:border-blue-500 dark:hover:border-blue-500 transition-all shadow-xs"
           >
@@ -231,7 +231,7 @@ const playgrounds = [
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {playgrounds.map((lab) => (
           <a
-            href={lab.href}
+            href={`/genpact-learner${lab.href}`}
             class={`group rounded-2xl border bg-white dark:bg-zinc-900/70 p-5 flex flex-col justify-between gap-3 transition-all shadow-xs ${lab.accent}`}
           >
             <div class="space-y-2.5">

@@ -12,7 +12,7 @@ nextSlug: "03-sql"
 ## Data Conditioning, Lookups, Tiered Incentives, Pivots & Interview Traps
 
 >
-> **Canonical Reference:** [00_INDEX_AND_STUDY_PLAN.md](/modules/00-index#4-the-novatech-electronics-master-storyline-reference-card) | **Practice CSVs:** [`practice_assets/`](/practice_assets/)
+> **Canonical Reference:** [00_INDEX_AND_STUDY_PLAN.md](/genpact-learner/modules/00-index#4-the-novatech-electronics-master-storyline-reference-card) | **Practice CSVs:** [`practice_assets/`](/genpact-learner/practice_assets/)
 
 ### Learning Objectives
 

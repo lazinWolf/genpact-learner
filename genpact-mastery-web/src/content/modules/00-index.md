@@ -96,28 +96,28 @@ like work you have already done at NovaTech Electronics Inc.
 ### 3.1 The 7-Day Deep Mastery Plan (Pass 1 + Pass 2)
 **Pass 1 - Understand on Days 1-4. Pass 2 - Perform on Days 5-7.**
 **Day 1 - Domain and lifecycles (Pass 1)**
-- Read `/modules/01-domain` fully. Draw the sell-in to sell-out chain from memory.
+- Read `/genpact-learner/modules/01-domain` fully. Draw the sell-in to sell-out chain from memory.
 - Learn POS, chargeback, rebate/incentive, clawback, accrual, credit memo, and 3-way match.
 - Memorise the NovaTech cast: `CUST-101` to `CUST-104`, `END-901` to `END-903`, five SKUs.
 - Gate: you can narrate Apex, Metro, Vertex, and Horizon incidents without looking.
 **Day 2 - Excel mastery (Pass 1 + start Pass 2)**
-- Read `/modules/02-excel`. Rebuild every grid with NovaTech rows, not toy rows.
+- Read `/genpact-learner/modules/02-excel`. Rebuild every grid with NovaTech rows, not toy rows.
 - Drill: trimming/casing, date parsing, qty extraction, lookup to masters, duplicate flags.
 - Drill: tier lookup, retroactive vs incremental rebate, and the tier-drop clawback.
 - Gate: closed-book, you reproduce the Apex `$7,200.00` vs `$4,200.00` and Metro `$1,300.00`.
 **Day 3 - SQL mastery (Pass 1 + start Pass 2)**
-- Read `/modules/03-sql` against the exact DDL: `customer_master`, `product_master`,
+- Read `/genpact-learner/modules/03-sql` against the exact DDL: `customer_master`, `product_master`,
   `sap_invoices`, `partner_pos_submissions`, `incentive_tiers`.
 - Drill: standardise raw POS in SQL, join POS to SAP, anti-join exceptions, dedupe batches.
 - Drill: `CASE` for tier assignment under `CIP-2026-Q1` and net sales net of `RETURN`.
 - Gate: you can write the POS-to-SAP match query and name every quarantined row class.
 **Day 4 - Power BI, KPIs, and enterprise tools (Pass 1)**
-- Read `/modules/04-powerbi`, then `/modules/05-enterprise`.
+- Read `/genpact-learner/modules/04-powerbi`, then `/genpact-learner/modules/05-enterprise`.
 - Map each KPI to its owner: POS timeliness/match rate vs CIP accrual/clawback recovery.
 - Learn the NovaTech stack honestly: SAP ERP + Salesforce CRM at the core, Excel/SQL/BI around it.
 - Gate: you can sketch the star schema and defend one DAX measure per KPI family aloud.
 **Day 5 - Scenarios, RCA, and interview narration (Pass 2)**
-- Read `/modules/06-scenarios`. Perform every scenario out loud.
+- Read `/genpact-learner/modules/06-scenarios`. Perform every scenario out loud.
 - Non-negotiables: duplicate batch, messy Metro POS, Vertex overclaim, Apex same-tier
   clawback, Metro tier-drop clawback, and the `PO-2026-441` 3-way match block.
 - For each: impact in dollars, root cause, immediate fix, preventive control, owner.
@@ -128,7 +128,7 @@ like work you have already done at NovaTech Electronics Inc.
 - Re-read only the sections you got wrong. Do not re-read what you already reproduced.
 - Gate: zero borrowed numbers. Every figure in Section 4 re-derived by hand.
 **Day 7 - Mock OA + mock interview (Pass 2)**
-- Read `/modules/07-cheatsheet` and sit it timed, closed-book.
+- Read `/genpact-learner/modules/07-cheatsheet` and sit it timed, closed-book.
 - Mark against the answer key. Log every miss by type: formula, join, tier, sign, date.
 - Re-drill only the miss types. Then give the 2-minute POS-vs-CIP comparison answer.
 - Gate: you can switch roles on demand and state which KPI you own in each role.
@@ -138,18 +138,18 @@ like work you have already done at NovaTech Electronics Inc.
 - Memorise Section 4 of this index word for word: cast, SKUs, prices, four benchmarks.
 - Re-add all four benchmarks by hand. Kills the most common OA arithmetic traps.
 **Hours 5-10 - Excel and SQL triage**
-- From `/modules/02-excel`: cleanse, lookup, dedupe, tier, rebate, clawback formulas.
-- From `/modules/03-sql`: standardise, join POS to SAP, tier `CASE`, returns netting.
+- From `/genpact-learner/modules/02-excel`: cleanse, lookup, dedupe, tier, rebate, clawback formulas.
+- From `/genpact-learner/modules/03-sql`: standardise, join POS to SAP, tier `CASE`, returns netting.
 - Practise on the `BATCH-2026-04A` / `BATCH-2026-04B` rows only. They contain every trap.
 **Hours 11-16 - KPIs, tools, and the 3-way match**
-- From `/modules/04-powerbi`: one KPI definition and one measure per KPI family.
-- From `/modules/05-enterprise`: SAP vs Salesforce vs Excel/SQL/BI roles.
+- From `/genpact-learner/modules/04-powerbi`: one KPI definition and one measure per KPI family.
+- From `/genpact-learner/modules/05-enterprise`: SAP vs Salesforce vs Excel/SQL/BI roles.
 - Re-price `PO-2026-441` / `GRN-2026-441` / `INV-2026-8805` until `$6,250.00` is automatic.
 **Hours 17-24 - Scenarios at speed**
-- From `/modules/06-scenarios`: six core RCAs, timed at 90 seconds each.
+- From `/genpact-learner/modules/06-scenarios`: six core RCAs, timed at 90 seconds each.
 - Template every answer: dollar impact, cause, containment, prevention, owner, system.
 **Hours 25-36 - Timed mock**
-- Sit `/modules/07-cheatsheet` in two timed blocks.
+- Sit `/genpact-learner/modules/07-cheatsheet` in two timed blocks.
 - OA block: Excel/SQL/calculation questions. Interview block: scenario narration aloud.
 - Mark immediately. Write each miss as a one-line rule you will not break again.
 **Hours 37-48 - Patch and polish**
@@ -229,37 +229,37 @@ even if the price arithmetic is perfect. Apex Mart's `2026-06-30` expiry is the 
 ## 5. Complete Module Directory
 Read in order on Pass 1. Re-read in miss-order on Pass 2. All module links are clickable.
 
-### [Module 1: Commercial Operations & Domain Mastery](/modules/01-domain)
+### [Module 1: Commercial Operations & Domain Mastery](/genpact-learner/modules/01-domain)
 - Domain map: manufacturer, distributor, end buyer, POS, chargeback, CIP lifecycle.
 - 6-step Data Conditioning, Retroactive vs. Incremental rebates, Chargebacks, Tier-Drop Clawbacks, MDM, 3-Way Match, Credit/Debit Memos, O2C/P2P, and AP/AR.
 - Interview payoff: the 2-minute "how NovaTech makes and shares money" answer.
 
-### [Module 2: Microsoft Excel Mastery for Reconciliation & Payouts](/modules/02-excel)
+### [Module 2: Microsoft Excel Mastery for Reconciliation & Payouts](/genpact-learner/modules/02-excel)
 - POS cleanse: TRIM/CLEAN/case, date parsing, qty/price extraction, `VLOOKUP`/`XLOOKUP`/`INDEX-MATCH`, dedupe keys.
 - Rebate maths: tier lookup, retroactive vs incremental, `SUMIFS`/`COUNTIFS`, PivotTables, Conditional Formatting, Data Validation, and 10 interview traps.
 - Interview payoff: live-formula defence of `$7,200.00`, `$4,200.00`, `$1,050.00`, `$1,300.00`.
 
-### [Module 3: SQL Mastery for Commercial & Data Analysts (PostgreSQL)](/modules/03-sql)
+### [Module 3: SQL Mastery for Commercial & Data Analysts (PostgreSQL)](/genpact-learner/modules/03-sql)
 - Exact DDL for `customer_master`, `product_master`, `sap_invoices`, `partner_pos_submissions`, `incentive_tiers`, plus Join Fan-Out Trap proof.
 - 16 progressive PostgreSQL queries: `WHERE` vs `HAVING`, Reconciliation Joins (`LEFT IS NULL`, `FULL OUTER`), `CASE WHEN`, CTE pipelines, `ROW_NUMBER()` dedup, `RANK()` vs `DENSE_RANK()`, running `SUM()`, and `LAG()`/`LEAD()`.
 - Interview payoff: writing the POS-to-SAP reconciliation query cold, with quarantine logic.
 
-### [Module 4: Power BI, DAX & Executive KPI Governance](/modules/04-powerbi)
+### [Module 4: Power BI, DAX & Executive KPI Governance](/genpact-learner/modules/04-powerbi)
 - Star vs. Snowflake schema, `1:Many` single-direction filtering, Row vs. Filter Context, and DAX (`SUMX`, `DIVIDE`, `CALCULATE`, `FILTER`, `ALL`, `RELATED`, `TOTALYTD`, `SAMEPERIODLASTYEAR`).
 - Full 5-KPI governance dictionary: SLA %, First-Pass Yield %, Rebate Payout %, Margin Erosion % & Promo ROI, and Dispute TAT.
 - Interview payoff: defining one measure precisely and naming its grain, filter, and refresh rule.
 
-### [Module 5: Enterprise Ecosystem & Process Automation](/modules/05-enterprise)
+### [Module 5: Enterprise Ecosystem & Process Automation](/genpact-learner/modules/05-enterprise)
 - E2E Stack: `Salesforce (CRM) → SAP (ERP) → Excel/PostgreSQL → Power BI → Automation`.
 - VBA vs. Power Automate vs. Power Apps decision matrix, plus bridging your `n8n`/Webhook/REST API/PostgreSQL project directly to Genpact automation.
 - Interview payoff: a credible "which system, why, and what breaks at the handoff" answer.
 
-### [Module 6: Case Scenarios, RCA, Behavioral & Resume Defense](/modules/06-scenarios)
+### [Module 6: Case Scenarios, RCA, Behavioral & Resume Defense](/genpact-learner/modules/06-scenarios)
 - 5-Whys & Ishikawa (Fishbone) RCA + **10 full structured exception scenarios** (late messy POS, post-payout clawbacks, duplicate batch, 510 vs 490 dispute, chargeback mismatch, VIP bypass, 4-hr closeout, PBI vs SAP mismatch, 6-hr automation, Sales vs Finance conflict).
 - Personalized STAR scripts & tough cross-questions for your **3 resume projects** + **Rannlab internship** + HR fitment.
 - Interview payoff: 60–90 second answers that lead with dollars and end with a control.
 
-### [Module 7 (Bonus): Quick Revision Cheat Sheet & 25-Question Mock Assessment](/modules/07-cheatsheet)
+### [Module 7 (Bonus): Quick Revision Cheat Sheet & 25-Question Mock Assessment](/genpact-learner/modules/07-cheatsheet)
 - 1-page rapid-fire cheat sheet: 15 domain terms, 12 Excel formulas, 10 SQL patterns, 8 DAX patterns, 5-step RCA checklist.
 - Full 25-question timed OA + Live Interview mock assessment (10 MCQs + 5 Excel/SQL + 5 Math + 5 Scenarios) with complete step-by-step Answer Key.
 - Interview payoff: your final closed-book proof. Sit it twice; pass it once, cold.
@@ -270,17 +270,17 @@ Read in order on Pass 1. Re-read in miss-order on Pass 2. All module links are c
 
 | Core Interview Topic | Domain & Math | Excel Grid | PostgreSQL Query | Power BI / DAX | Live Scenario |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Data Conditioning** | [Mod 1 §3](/modules/01-domain) | [Mod 2 §1](/modules/02-excel) | [Mod 3 Q5, Q12](/modules/03-sql) | [Mod 4 KPI #2](/modules/04-powerbi) | [Mod 6 Scen #1](/modules/06-scenarios) |
-| **Retroactive vs. Incremental Rebate** | [Mod 1 §5.2](/modules/01-domain) | [Mod 2 §3.2](/modules/02-excel) | [Mod 3 Q11, Q15](/modules/03-sql) | [Mod 4 KPI #3](/modules/04-powerbi) | [Mod 7 Q6, Q16, Q21](/modules/07-cheatsheet) |
-| **Chargebacks (`CB-2026-014`)** | [Mod 1 §6.1–6.2](/modules/01-domain) | [Mod 7 Q11](/modules/07-cheatsheet) | [Mod 7 Q14](/modules/07-cheatsheet) | [Mod 4 KPI #4](/modules/04-powerbi) | [Mod 6 Scen #5](/modules/06-scenarios) |
-| **Tier-Drop Clawbacks (`$1,300`)** | [Mod 1 §6.3–6.6](/modules/01-domain) | [Mod 2 §3.2](/modules/02-excel) | [Mod 3 Q2, Q11](/modules/03-sql) | [Mod 4 §5.2](/modules/04-powerbi) | [Mod 6 Scen #2](/modules/06-scenarios) |
-| **2-Way / 3-Way Match (`$6,250`)** | [Mod 1 §8.1](/modules/01-domain) | [Mod 2 §2.4](/modules/02-excel) | [Mod 3 Q7, Q8, Q10](/modules/03-sql) | [Mod 4 §5.3](/modules/04-powerbi) | [Mod 6 §3.1](/modules/06-scenarios) |
-| **Duplicate Batches (`INV-2026-8809`)** | [Mod 1 §3.2](/modules/01-domain) | [Mod 2 §1.3–1.4](/modules/02-excel) | [Mod 3 Q13](/modules/03-sql) | [Mod 4 §5.3](/modules/04-powerbi) | [Mod 6 Scen #3](/modules/06-scenarios) |
+| **Data Conditioning** | [Mod 1 §3](/genpact-learner/modules/01-domain) | [Mod 2 §1](/genpact-learner/modules/02-excel) | [Mod 3 Q5, Q12](/genpact-learner/modules/03-sql) | [Mod 4 KPI #2](/genpact-learner/modules/04-powerbi) | [Mod 6 Scen #1](/genpact-learner/modules/06-scenarios) |
+| **Retroactive vs. Incremental Rebate** | [Mod 1 §5.2](/genpact-learner/modules/01-domain) | [Mod 2 §3.2](/genpact-learner/modules/02-excel) | [Mod 3 Q11, Q15](/genpact-learner/modules/03-sql) | [Mod 4 KPI #3](/genpact-learner/modules/04-powerbi) | [Mod 7 Q6, Q16, Q21](/genpact-learner/modules/07-cheatsheet) |
+| **Chargebacks (`CB-2026-014`)** | [Mod 1 §6.1–6.2](/genpact-learner/modules/01-domain) | [Mod 7 Q11](/genpact-learner/modules/07-cheatsheet) | [Mod 7 Q14](/genpact-learner/modules/07-cheatsheet) | [Mod 4 KPI #4](/genpact-learner/modules/04-powerbi) | [Mod 6 Scen #5](/genpact-learner/modules/06-scenarios) |
+| **Tier-Drop Clawbacks (`$1,300`)** | [Mod 1 §6.3–6.6](/genpact-learner/modules/01-domain) | [Mod 2 §3.2](/genpact-learner/modules/02-excel) | [Mod 3 Q2, Q11](/genpact-learner/modules/03-sql) | [Mod 4 §5.2](/genpact-learner/modules/04-powerbi) | [Mod 6 Scen #2](/genpact-learner/modules/06-scenarios) |
+| **2-Way / 3-Way Match (`$6,250`)** | [Mod 1 §8.1](/genpact-learner/modules/01-domain) | [Mod 2 §2.4](/genpact-learner/modules/02-excel) | [Mod 3 Q7, Q8, Q10](/genpact-learner/modules/03-sql) | [Mod 4 §5.3](/genpact-learner/modules/04-powerbi) | [Mod 6 §3.1](/genpact-learner/modules/06-scenarios) |
+| **Duplicate Batches (`INV-2026-8809`)** | [Mod 1 §3.2](/genpact-learner/modules/01-domain) | [Mod 2 §1.3–1.4](/genpact-learner/modules/02-excel) | [Mod 3 Q13](/genpact-learner/modules/03-sql) | [Mod 4 §5.3](/genpact-learner/modules/04-powerbi) | [Mod 6 Scen #3](/genpact-learner/modules/06-scenarios) |
 
 **Hands-On Practice Datasets (`practice_assets/`):**
-- **PostgreSQL Seed & All 16 Queries:** [`practice_assets/novatech_postgres_seed.sql`](/practice_assets/novatech_postgres_seed.sql)
-- **Excel / Power BI Practice CSVs:** [`product_master.csv`](/practice_assets/product_master.csv) · [`customer_master.csv`](/practice_assets/customer_master.csv) · [`incentive_tiers.csv`](/practice_assets/incentive_tiers.csv) · [`sap_invoices.csv`](/practice_assets/sap_invoices.csv) · [`partner_pos_raw.csv`](/practice_assets/partner_pos_raw.csv)
-- **Interactive Browser Study App:** [`STUDY_COMPANION.html`](/playground/rebate-simulator) (Quiz Runner, Math Checker, Flashcards & Rebate/Clawback Simulator)
+- **PostgreSQL Seed & All 16 Queries:** [`practice_assets/novatech_postgres_seed.sql`](/genpact-learner/practice_assets/novatech_postgres_seed.sql)
+- **Excel / Power BI Practice CSVs:** [`product_master.csv`](/genpact-learner/practice_assets/product_master.csv) · [`customer_master.csv`](/genpact-learner/practice_assets/customer_master.csv) · [`incentive_tiers.csv`](/genpact-learner/practice_assets/incentive_tiers.csv) · [`sap_invoices.csv`](/genpact-learner/practice_assets/sap_invoices.csv) · [`partner_pos_raw.csv`](/genpact-learner/practice_assets/partner_pos_raw.csv)
+- **Interactive Browser Study App:** [`STUDY_COMPANION.html`](/genpact-learner/playground/rebate-simulator) (Quiz Runner, Math Checker, Flashcards & Rebate/Clawback Simulator)
 ---
 
 ## 6. Final Checklist Before You Walk In
@@ -290,4 +290,4 @@ Read in order on Pass 1. Re-read in miss-order on Pass 2. All module links are c
 - [ ] I can run one Excel cleanse, one SQL join, and one KPI definition for each role.
 - [ ] I have sat Module `07` timed, marked it, and re-drilled every miss type.
 - [ ] I lead every interview answer with the dollar impact, then cause, fix, prevention.
-End of index. Start at `/modules/01-domain` on Day 1 - or Hour 1.
+End of index. Start at `/genpact-learner/modules/01-domain` on Day 1 - or Hour 1.

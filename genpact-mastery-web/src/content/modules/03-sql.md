@@ -11,7 +11,7 @@ nextSlug: "04-powerbi"
 # Module 3: SQL Mastery for Commercial & Data Analysts (PostgreSQL)
 
 >
-> **Database:** PostgreSQL 14+ | **Scenario:** NovaTech Electronics Inc. channel incentives | **Runnable SQL:** [`practice_assets/novatech_postgres_seed.sql`](/practice_assets/novatech_postgres_seed.sql)
+> **Database:** PostgreSQL 14+ | **Scenario:** NovaTech Electronics Inc. channel incentives | **Runnable SQL:** [`practice_assets/novatech_postgres_seed.sql`](/genpact-learner/practice_assets/novatech_postgres_seed.sql)
 
 ## Learning Objectives
 By the end of **Module 3**, you will be able to:

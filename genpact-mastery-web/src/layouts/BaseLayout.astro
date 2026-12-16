@@ -47,7 +47,7 @@ const navPlaygrounds = [
   <header class="sticky top-0 z-40 h-14 border-b border-slate-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur px-4 flex items-center justify-between gap-3">
     <div class="flex items-center gap-3">
       <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-semibold">Menu</button>
-      <a href="/" class="flex items-center gap-2 font-bold text-sm md:text-base tracking-tight text-slate-900 dark:text-zinc-50">
+      <a href="/genpact-learner/" class="flex items-center gap-2 font-bold text-sm md:text-base tracking-tight text-slate-900 dark:text-zinc-50">
         <span class="w-7 h-7 rounded-lg bg-blue-600 text-white grid place-items-center text-xs font-mono">NT</span>
         <span>Genpact POS &amp; CIP Mastery</span>
       </a>
@@ -86,7 +86,7 @@ const navPlaygrounds = [
         </div>
         <nav class="space-y-1">
           {navModules.map(m => (
-            <a href={m.href} data-nav-slug={m.num}
+            <a href={`/genpact-learner${m.href}`} data-nav-slug={m.num}
               class={`flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-colors ${activePath === m.href ? 'bg-blue-600 text-white' : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-900'}`}>
               <span class="truncate"><span class="font-mono opacity-75 mr-1.5">{m.num}</span>{m.label}</span>
               <span class="mod-done-dot hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0" data-dot={m.num}></span>
@@ -101,7 +101,7 @@ const navPlaygrounds = [
         </div>
         <nav class="space-y-1">
           {navPlaygrounds.map(p => (
-            <a href={p.href}
+            <a href={`/genpact-learner${p.href}`}
               class={`block px-2.5 py-2 rounded-lg text-xs font-medium transition-colors ${activePath === p.href ? 'bg-blue-600 text-white' : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-900'}`}>
               {p.label}
             </a>
@@ -112,9 +112,9 @@ const navPlaygrounds = [
       <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-100/70 dark:bg-zinc-900/70 p-3 text-xs space-y-2">
         <div class="font-semibold text-slate-800 dark:text-zinc-200">Practice Downloads</div>
         <div class="flex flex-col gap-1">
-          <a href="/practice_assets/novatech_postgres_seed.sql" download class="text-blue-600 dark:text-blue-400 hover:underline font-mono">novatech_postgres_seed.sql</a>
-          <a href="/practice_assets/partner_pos_raw.csv" download class="text-blue-600 dark:text-blue-400 hover:underline font-mono">partner_pos_raw.csv</a>
-          <a href="/practice_assets/sap_invoices.csv" download class="text-blue-600 dark:text-blue-400 hover:underline font-mono">sap_invoices.csv</a>
+          <a href="/genpact-learner/practice_assets/novatech_postgres_seed.sql" download class="text-blue-600 dark:text-blue-400 hover:underline font-mono">novatech_postgres_seed.sql</a>
+          <a href="/genpact-learner/practice_assets/partner_pos_raw.csv" download class="text-blue-600 dark:text-blue-400 hover:underline font-mono">partner_pos_raw.csv</a>
+          <a href="/genpact-learner/practice_assets/sap_invoices.csv" download class="text-blue-600 dark:text-blue-400 hover:underline font-mono">sap_invoices.csv</a>
         </div>
       </div>
     </aside>
@@ -207,21 +207,21 @@ const navPlaygrounds = [
 
     // Command Palette (Ctrl+K)
     const CMD_ITEMS = [
-      { title: 'Home Dashboard & Study Readiness', url: '/', tag: 'Home', kw: 'dashboard progress plan' },
-      { title: '00 — Index, POS vs CIP Role Matrix & Study Plan', url: '/modules/00-index', tag: 'Module', kw: 'index study plan novatech' },
-      { title: '01 — Commercial Ops, POS Conditioning, Chargebacks, Clawbacks, 3-Way Match', url: '/modules/01-domain', tag: 'Module', kw: 'pos cip conditioning chargeback clawback mdm 3-way match o2c p2p' },
-      { title: '02 — Excel Mastery: XLOOKUP, SUMIFS, Tiered Rebates & 10 Traps', url: '/modules/02-excel', tag: 'Module', kw: 'excel vlookup xlookup index match sumifs sumproduct pivot traps' },
-      { title: '03 — SQL Mastery (PostgreSQL): Fan-Out Trap, Joins, CTEs, Window Functions', url: '/modules/03-sql', tag: 'Module', kw: 'sql postgres join cte row_number rank dense_rank lag lead having' },
-      { title: '04 — Power BI, DAX & Commercial KPIs', url: '/modules/04-powerbi', tag: 'Module', kw: 'power bi dax star schema sumx calculate divide kpi margin erosion fpy' },
-      { title: '05 — Enterprise Stack (Salesforce, SAP, Power Automate, n8n)', url: '/modules/05-enterprise', tag: 'Module', kw: 'salesforce sap vba power automate n8n webhook api' },
-      { title: '06 — RCA, 10 Scenarios, Resume Defense & HR Fitment', url: '/modules/06-scenarios', tag: 'Module', kw: 'rca 5 whys fishbone scenarios resume rannlab star hr' },
-      { title: '07 — Quick Revision Cheatsheet & 25-Q Mock Test', url: '/modules/07-cheatsheet', tag: 'Module', kw: 'cheatsheet mock test exam answers' },
-      { title: 'Lab: Rebate, Chargeback & Tier-Drop Clawback Simulator', url: '/playground/rebate-simulator', tag: 'Lab', kw: 'simulator calculator rebate chargeback clawback' },
-      { title: 'Lab: POS Conditioning & Excel Formula Workbench', url: '/playground/pos-conditioning', tag: 'Lab', kw: 'pos conditioning messy clean xlookup formula' },
-      { title: 'Lab: PostgreSQL Schema & 16-Query Explorer', url: '/playground/sql-lab', tag: 'Lab', kw: 'sql schema erd queries fan out' },
-      { title: 'Lab: Timed 25-Question OA & Interview Mock Exam', url: '/playground/mock-exam', tag: 'Practice', kw: 'quiz test timer exam' },
-      { title: 'Lab: Spaced-Repetition Flashcards & Trap Deck', url: '/playground/flashcards', tag: 'Revision', kw: 'flashcards terms traps' },
-      { title: 'Lab: E2E Enterprise Stack & Resume STAR Hub', url: '/playground/enterprise-flow', tag: 'Career', kw: 'enterprise stack star resume' },
+      { title: 'Home Dashboard & Study Readiness', url: '/genpact-learner/', tag: 'Home', kw: 'dashboard progress plan' },
+      { title: '00 — Index, POS vs CIP Role Matrix & Study Plan', url: '/genpact-learner/modules/00-index', tag: 'Module', kw: 'index study plan novatech' },
+      { title: '01 — Commercial Ops, POS Conditioning, Chargebacks, Clawbacks, 3-Way Match', url: '/genpact-learner/modules/01-domain', tag: 'Module', kw: 'pos cip conditioning chargeback clawback mdm 3-way match o2c p2p' },
+      { title: '02 — Excel Mastery: XLOOKUP, SUMIFS, Tiered Rebates & 10 Traps', url: '/genpact-learner/modules/02-excel', tag: 'Module', kw: 'excel vlookup xlookup index match sumifs sumproduct pivot traps' },
+      { title: '03 — SQL Mastery (PostgreSQL): Fan-Out Trap, Joins, CTEs, Window Functions', url: '/genpact-learner/modules/03-sql', tag: 'Module', kw: 'sql postgres join cte row_number rank dense_rank lag lead having' },
+      { title: '04 — Power BI, DAX & Commercial KPIs', url: '/genpact-learner/modules/04-powerbi', tag: 'Module', kw: 'power bi dax star schema sumx calculate divide kpi margin erosion fpy' },
+      { title: '05 — Enterprise Stack (Salesforce, SAP, Power Automate, n8n)', url: '/genpact-learner/modules/05-enterprise', tag: 'Module', kw: 'salesforce sap vba power automate n8n webhook api' },
+      { title: '06 — RCA, 10 Scenarios, Resume Defense & HR Fitment', url: '/genpact-learner/modules/06-scenarios', tag: 'Module', kw: 'rca 5 whys fishbone scenarios resume rannlab star hr' },
+      { title: '07 — Quick Revision Cheatsheet & 25-Q Mock Test', url: '/genpact-learner/modules/07-cheatsheet', tag: 'Module', kw: 'cheatsheet mock test exam answers' },
+      { title: 'Lab: Rebate, Chargeback & Tier-Drop Clawback Simulator', url: '/genpact-learner/playground/rebate-simulator', tag: 'Lab', kw: 'simulator calculator rebate chargeback clawback' },
+      { title: 'Lab: POS Conditioning & Excel Formula Workbench', url: '/genpact-learner/playground/pos-conditioning', tag: 'Lab', kw: 'pos conditioning messy clean xlookup formula' },
+      { title: 'Lab: PostgreSQL Schema & 16-Query Explorer', url: '/genpact-learner/playground/sql-lab', tag: 'Lab', kw: 'sql schema erd queries fan out' },
+      { title: 'Lab: Timed 25-Question OA & Interview Mock Exam', url: '/genpact-learner/playground/mock-exam', tag: 'Practice', kw: 'quiz test timer exam' },
+      { title: 'Lab: Spaced-Repetition Flashcards & Trap Deck', url: '/genpact-learner/playground/flashcards', tag: 'Revision', kw: 'flashcards terms traps' },
+      { title: 'Lab: E2E Enterprise Stack & Resume STAR Hub', url: '/genpact-learner/playground/enterprise-flow', tag: 'Career', kw: 'enterprise stack star resume' },
     ];
 
     const modal = document.getElementById('cmdk-modal');

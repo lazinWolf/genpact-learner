@@ -21,7 +21,7 @@ reconciliation, Power BI reporting — to the enterprise systems those files sit
 between. At Genpact you will rarely own SAP or Salesforce. You will own the
 data flow, the checks, the exception queue, and the audit trail around them.
 
-All names, IDs, prices, and amounts below match the NovaTech Master Storyline ([00_INDEX_AND_STUDY_PLAN.md](/modules/00-index)).
+All names, IDs, prices, and amounts below match the NovaTech Master Storyline ([00_INDEX_AND_STUDY_PLAN.md](/genpact-learner/modules/00-index)).
 
 ---
 

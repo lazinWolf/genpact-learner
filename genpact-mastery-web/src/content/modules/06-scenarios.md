@@ -14,7 +14,7 @@ nextSlug: "07-cheatsheet"
 >
 > **Prerequisites:** Modules 1–5 (Sell-In vs. Sell-Out, SAP, POS, Chargebacks, Incentives, 3-Way Match, Excel/SQL/Power BI)
 
-All partners, SKUs, invoices, batches, contracts and amounts in this module follow the canonical NovaTech Reference Card in [00_INDEX_AND_STUDY_PLAN.md](/modules/00-index). If a number in an interview room differs from the contract/reference sheet, the master record wins — say so, show your check, and do not improvise a new figure.
+All partners, SKUs, invoices, batches, contracts and amounts in this module follow the canonical NovaTech Reference Card in [00_INDEX_AND_STUDY_PLAN.md](/genpact-learner/modules/00-index). If a number in an interview room differs from the contract/reference sheet, the master record wins — say so, show your check, and do not improvise a new figure.
 
 ---
 
