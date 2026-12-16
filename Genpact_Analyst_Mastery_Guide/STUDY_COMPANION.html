@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genpact Analyst Mastery Guide — Interactive Study Companion</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #e2e8f0; --secondary-foreground: #1e293b;
+      --success: #16a34a; --warning: #d97706; --error: #dc2626;
+      --chart-2: #0891b2; --chart-3: #7c3aed; --chart-4: #db2777;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #09090b; --card: #18181b; --card-border: #27272a; --border: #3f3f46;
+        --foreground: #f4f4f5; --muted-foreground: #a1a1aa;
+        --primary: #3b82f6; --primary-foreground: #ffffff;
+        --secondary: #27272a; --secondary-foreground: #e4e4e7;
+        --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+        --chart-2: #22d3ee; --chart-3: #a78bfa; --chart-4: #f472b6;
+      }
+    }
+    body { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 md:p-6">
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--success)] text-[var(--background)]">
+              COMPLETE &amp; UNIFIED
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">
+              POS Programs + Customer Incentive Programs (CIP)
+            </span>
+          </div>
+          <h1 class="text-xl md:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            Genpact Analyst Mastery Guide — Study &amp; Practice Companion
+          </h1>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1">
+            8 unified modules (<span class="font-mono text-[var(--foreground)]">5,962 lines</span>) + SQL/CSV practice assets anchored on <strong>NovaTech Electronics Inc.</strong>
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
+            <div class="text-lg font-bold font-mono text-[var(--primary)]">8</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Modules</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
+            <div class="text-lg font-bold font-mono text-[var(--chart-2)]">16</div>
+            <div class="text-xs text-[var(--muted-foreground)]">SQL Queries</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
+            <div class="text-lg font-bold font-mono text-[var(--chart-3)]">10</div>
+            <div class="text-xs text-[var(--muted-foreground)]">RCA Cases</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
+            <div class="text-lg font-bold font-mono text-[var(--chart-4)]">25</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Mock Qs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Study Companion Sections" class="flex flex-wrap gap-2 pt-3 border-t border-[var(--card-border)]" role="tablist">
+        <button id="tab-outlines" role="tab" aria-selected="true" aria-controls="panel-outlines"
+          class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">
+          1. Modules &amp; Topic Map
+        </button>
+        <button id="tab-novatech" role="tab" aria-selected="false" aria-controls="panel-novatech"
+          class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          2. NovaTech Data &amp; Simulator
+        </button>
+        <button id="tab-practice" role="tab" aria-selected="false" aria-controls="panel-practice"
+          class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          3. Interactive Quiz &amp; Flashcards
+        </button>
+        <button id="tab-architecture" role="tab" aria-selected="false" aria-controls="panel-architecture"
+          class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          4. E2E Enterprise Stack
+        </button>
+        <button id="tab-resume" role="tab" aria-selected="false" aria-controls="panel-resume"
+          class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          5. Resume &amp; Study Plan
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: MODULES & TOPIC MAP -->
+    <section id="panel-outlines" role="tabpanel" aria-labelledby="tab-outlines" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">Filter Track:</span>
+          <button data-track="all" class="track-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">All (8)</button>
+          <button data-track="pos" class="track-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">POS Track</button>
+          <button data-track="cip" class="track-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">CIP Track</button>
+          <button data-track="tech" class="track-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Excel / SQL / BI</button>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)]">
+          Study Progress: <span id="prep-count" class="font-mono font-semibold text-[var(--foreground)]">0/8</span> completed
+        </div>
+      </div>
+
+      <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Cross-Module Topic Map -->
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-3">
+        <h2 class="text-sm font-bold text-[var(--foreground)]">Cross-Module Topic Jump Map</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2.5">Core Topic</th>
+                <th class="py-2 px-2.5">Domain (01)</th>
+                <th class="py-2 px-2.5">Excel (02)</th>
+                <th class="py-2 px-2.5">PostgreSQL (03)</th>
+                <th class="py-2 px-2.5">Power BI (04)</th>
+                <th class="py-2 px-2.5">Scenarios / Test</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr><td class="py-2 px-2.5 font-semibold">Data Conditioning</td><td class="py-2 px-2.5">§3 (6-Step Checklist)</td><td class="py-2 px-2.5">§1 (TRIM/MID/DATE)</td><td class="py-2 px-2.5">Q5, Q12</td><td class="py-2 px-2.5">KPI #2 (FPY %)</td><td class="py-2 px-2.5">Mod 6 Scen #1, Mod 7 Q12</td></tr>
+              <tr><td class="py-2 px-2.5 font-semibold">Retroactive vs Incremental</td><td class="py-2 px-2.5">§5.2 ($7.2k vs $4.2k)</td><td class="py-2 px-2.5">§3.2 (IFS/SUMPRODUCT)</td><td class="py-2 px-2.5">Q11, Q15</td><td class="py-2 px-2.5">KPI #3 (Rebate %)</td><td class="py-2 px-2.5">Mod 7 Q6, Q16, Q21</td></tr>
+              <tr><td class="py-2 px-2.5 font-semibold">Chargebacks</td><td class="py-2 px-2.5">§6.1–6.2 ($5k NIT)</td><td class="py-2 px-2.5">Mod 7 Q11</td><td class="py-2 px-2.5">Mod 7 Q14</td><td class="py-2 px-2.5">KPI #4 (Erosion %)</td><td class="py-2 px-2.5">Mod 6 Scen #5, Mod 7 Q17</td></tr>
+              <tr><td class="py-2 px-2.5 font-semibold">Tier-Drop Clawbacks</td><td class="py-2 px-2.5">§6.3–6.6 ($1.3k Metro)</td><td class="py-2 px-2.5">§3.2 (PostReturn)</td><td class="py-2 px-2.5">Q2, Q11</td><td class="py-2 px-2.5">§5.2 Finance View</td><td class="py-2 px-2.5">Mod 6 Scen #2, Mod 7 Q18</td></tr>
+              <tr><td class="py-2 px-2.5 font-semibold">2/3-Way Match</td><td class="py-2 px-2.5">§8.1 ($6,250 block)</td><td class="py-2 px-2.5">§2.4 (Recon Lab)</td><td class="py-2 px-2.5">Q7, Q8, Q10</td><td class="py-2 px-2.5">§5.3 SAP Tie-Out</td><td class="py-2 px-2.5">Mod 6 §3.1, Mod 7 Q19</td></tr>
+              <tr><td class="py-2 px-2.5 font-semibold">Duplicate Batches</td><td class="py-2 px-2.5">§3.2 (BATCH-04A/B)</td><td class="py-2 px-2.5">§1.3–1.4 (COUNTIF)</td><td class="py-2 px-2.5">Q13 (ROW_NUMBER)</td><td class="py-2 px-2.5">§5.3 Audit Flag</td><td class="py-2 px-2.5">Mod 6 Scen #3, Mod 7 Q24</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NOVATECH DATA & SIMULATOR -->
+    <section id="panel-novatech" role="tabpanel" aria-labelledby="tab-novatech" class="hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-3">
+        <h2 class="text-base font-bold text-[var(--foreground)]">Canonical Anchor Scenario: NovaTech Electronics Inc.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="font-semibold text-[var(--primary)] mb-1">1. Manufacturer (Sell-In)</div>
+            <p class="text-[var(--muted-foreground)]"><strong>NovaTech Inc.</strong> runs SAP ERP &amp; Salesforce. Sells hardware to distributors at <em>Wholesale Price</em> and signs end-buyer contracts.</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="font-semibold text-[var(--chart-2)] mb-1">2. Distributors (POS &amp; CIP)</div>
+            <p class="text-[var(--muted-foreground)]"><strong>Apex Distributors</strong>, <strong>Metro Wholesale</strong>, <strong>Vertex Retail</strong>, <strong>Horizon Tech</strong> submit POS sell-out files &amp; rebate/chargeback claims.</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="font-semibold text-[var(--chart-3)] mb-1">3. End Buyers (Contracts)</div>
+            <p class="text-[var(--muted-foreground)]"><strong>NIT University</strong> (<span class="font-mono">CON-NIT-2026</span>), <strong>Apex Mart</strong>, and <strong>EduCore</strong> buy at contracted prices triggering Chargebacks &amp; Returns.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messy vs Clean POS Toggle -->
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">POS Data Conditioning Preview (<span class="font-mono">BATCH-2026-04A</span>)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Toggle between raw partner submission and analyst-conditioned output used across Modules 1, 2 &amp; 3.</p>
+          </div>
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
+            <button id="btn-raw-pos" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--warning)] text-[var(--background)]">Raw Messy POS</button>
+            <button id="btn-clean-pos" class="px-3 py-1.5 rounded-md text-xs font-semibold text-[var(--muted-foreground)]">Conditioned Clean POS</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2.5">Invoice ID</th>
+                <th class="py-2 px-2.5">Partner Name</th>
+                <th class="py-2 px-2.5">SKU</th>
+                <th class="py-2 px-2.5">Tx Date</th>
+                <th class="py-2 px-2.5">Qty</th>
+                <th class="py-2 px-2.5">Unit Price / Ext</th>
+                <th class="py-2 px-2.5">Status / Action</th>
+              </tr>
+            </thead>
+            <tbody id="pos-table-body" class="divide-y divide-[var(--card-border)] font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Simulator -->
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-4">
+        <div class="border-b border-[var(--card-border)] pb-3">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Interactive CIP Rebate, Chargeback &amp; Clawback Simulator</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Experiment with Q1 2026 NovaTech financial edge cases (Tiers: 0–50k = 2%, 50k–100k = 4%, 100k+ = 6%).</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="space-y-4 text-xs">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3.5 space-y-3">
+              <div class="flex justify-between items-center">
+                <label for="sim-sales" class="font-semibold">Q1 Net Eligible Sales</label>
+                <span id="sim-sales-val" class="font-mono font-bold text-[var(--primary)]">$120,000</span>
+              </div>
+              <input id="sim-sales" type="range" min="10000" max="150000" step="5000" value="120000" class="w-full accent-[var(--primary)]" />
+
+              <div class="flex justify-between items-center pt-1">
+                <label for="sim-returns" class="font-semibold">Post-Payout Returns (Clawback Test)</label>
+                <span id="sim-returns-val" class="font-mono font-bold text-[var(--warning)]">$17,500</span>
+              </div>
+              <input id="sim-returns" type="range" min="0" max="50000" step="2500" value="17500" class="w-full accent-[var(--warning)]" />
+
+              <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)]">
+                <span class="font-semibold">Tier Calculation Method</span>
+                <div class="inline-flex rounded-md border border-[var(--border)] p-0.5 bg-[var(--card)]">
+                  <button id="mode-retro" class="px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Retroactive (Cliff)</button>
+                  <button id="mode-inc" class="px-2.5 py-1 rounded text-xs font-semibold text-[var(--muted-foreground)]">Incremental (Bracket)</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button id="preset-apex" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-xs">Preset: Apex ($120k, $17.5k ret)</button>
+                <button id="preset-metro" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-xs">Preset: Metro Tier-Drop ($55k, $10k ret)</button>
+              </div>
+            </div>
+
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
+              <div class="flex justify-between items-center">
+                <label for="sim-cb-units" class="font-semibold">Chargeback Units (<span class="font-mono">SKU-NT-202</span>: $350 Whsl vs $300 NIT)</label>
+                <span id="sim-cb-val" class="font-mono font-bold text-[var(--chart-2)]">100 units</span>
+              </div>
+              <input id="sim-cb-units" type="range" min="0" max="200" step="10" value="100" class="w-full accent-[var(--primary)]" />
+              <div class="text-xs text-[var(--muted-foreground)]">
+                Approved Credit Memo = <span id="sim-cb-total" class="font-mono font-bold text-[var(--foreground)]">$5,000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 content-start">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Initial Q1 Payout</div>
+              <div id="out-initial" class="text-xl font-bold font-mono text-[var(--foreground)] mt-1">$7,200</div>
+              <div id="out-initial-tier" class="text-xs text-[var(--primary)] mt-1">Tier 3 (6.0%)</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Revised Net Sales</div>
+              <div id="out-rev-sales" class="text-xl font-bold font-mono text-[var(--foreground)] mt-1">$102,500</div>
+              <div id="out-rev-tier" class="text-xs text-[var(--muted-foreground)] mt-1">Post-return Tier 3 (6.0%)</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Revised Entitlement</div>
+              <div id="out-rev-payout" class="text-xl font-bold font-mono text-[var(--chart-2)] mt-1">$6,150</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">True eligible rebate</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Clawback / Offset Due</div>
+              <div id="out-clawback" class="text-xl font-bold font-mono text-[var(--error)] mt-1">$1,050</div>
+              <div id="out-clawback-note" class="text-xs text-[var(--muted-foreground)] mt-1">Recover via Debit Memo / offset</div>
+            </div>
+            <div class="col-span-2 bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 text-xs">
+              <span class="font-semibold text-[var(--foreground)]">Formula Breakdown: </span>
+              <span id="out-formula" class="font-mono text-[var(--muted-foreground)]"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Master -->
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-[var(--foreground)]">Canonical <span class="font-mono">product_master</span></h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2.5">SKU ID</th><th class="py-2 px-2.5">Product Name</th><th class="py-2 px-2.5">Category</th>
+                <th class="py-2 px-2.5">List</th><th class="py-2 px-2.5">Wholesale</th><th class="py-2 px-2.5">Contract Price</th><th class="py-2 px-2.5">COGS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)] font-mono">
+              <tr><td class="py-2 px-2.5">SKU-NT-101</td><td class="py-2 px-2.5 font-sans">NovaBook Pro 14 Laptop</td><td class="py-2 px-2.5 font-sans">Compute</td><td class="py-2 px-2.5">$1,200</td><td class="py-2 px-2.5">$950</td><td class="py-2 px-2.5">$850 (NIT)</td><td class="py-2 px-2.5">$700</td></tr>
+              <tr><td class="py-2 px-2.5">SKU-NT-202</td><td class="py-2 px-2.5 font-sans">UltraView 27" 4K Monitor</td><td class="py-2 px-2.5 font-sans">Display</td><td class="py-2 px-2.5">$450</td><td class="py-2 px-2.5">$350</td><td class="py-2 px-2.5">$300 (NIT)</td><td class="py-2 px-2.5">$220</td></tr>
+              <tr><td class="py-2 px-2.5">SKU-NT-305</td><td class="py-2 px-2.5 font-sans">ErgoDock USB-C Hub</td><td class="py-2 px-2.5 font-sans">Accessories</td><td class="py-2 px-2.5">$120</td><td class="py-2 px-2.5">$90</td><td class="py-2 px-2.5">$75 (Apex Mart)</td><td class="py-2 px-2.5">$50</td></tr>
+              <tr><td class="py-2 px-2.5">SKU-NT-409</td><td class="py-2 px-2.5 font-sans">MechKey Pro Keyboard</td><td class="py-2 px-2.5 font-sans">Peripherals</td><td class="py-2 px-2.5">$150</td><td class="py-2 px-2.5">$110</td><td class="py-2 px-2.5">$95 (Apex Mart)</td><td class="py-2 px-2.5">$60</td></tr>
+              <tr><td class="py-2 px-2.5">SKU-NT-512</td><td class="py-2 px-2.5 font-sans">SecureCam 4K Webcam</td><td class="py-2 px-2.5 font-sans">Peripherals</td><td class="py-2 px-2.5">$100</td><td class="py-2 px-2.5">$75</td><td class="py-2 px-2.5">$65 (EduCore)</td><td class="py-2 px-2.5">$40</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE PRACTICE QUIZ & FLASHCARDS -->
+    <section id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" class="hidden space-y-5">
+      <!-- Flashcards -->
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-[var(--foreground)]">Rapid-Fire Domain &amp; Trap Flashcards</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click card to flip. Master all 12 core interview definitions &amp; traps.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button id="fc-prev" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)]">Prev</button>
+            <span id="fc-counter" class="font-mono text-[var(--muted-foreground)]">1 / 12</span>
+            <button id="fc-next" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)]">Next</button>
+          </div>
+        </div>
+        <button id="fc-card" type="button" class="w-full text-left bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] rounded-xl p-5 space-y-2 transition-colors">
+          <div class="flex items-center justify-between">
+            <span id="fc-tag" class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">TERM</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Click to flip</span>
+          </div>
+          <div id="fc-front" class="text-base font-bold text-[var(--foreground)]"></div>
+          <div id="fc-back" class="hidden text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]"></div>
+        </button>
+      </div>
+
+      <!-- Interactive MCQ Quiz (Module 7 Q1-Q10) -->
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+          <div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">Interactive OA Mock Quiz (Module 7 · Q1–Q10)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Select an answer to get immediate feedback and trap explanation.</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span>Score: <strong id="quiz-score" class="font-mono text-[var(--primary)]">0 / 10</strong></span>
+            <button id="quiz-reset" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)]">Reset</button>
+          </div>
+        </div>
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Math Drill (Module 7 Q16-Q19) -->
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-4">
+        <div class="border-b border-[var(--card-border)] pb-3">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Commercial Math Speed Drill (Module 7 · Q16–Q19)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Enter dollar amounts (numbers only, e.g. 8400) and click Check Answers.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="font-semibold">Q16a. $140k sales (2%/4%/6%) — Retroactive Rebate ($):</div>
+            <input id="m-q16a" type="number" placeholder="e.g. 8400" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono" />
+            <div id="f-q16a" class="text-xs"></div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="font-semibold">Q16b. $140k sales (2%/4%/6%) — Incremental Rebate ($):</div>
+            <input id="m-q16b" type="number" placeholder="e.g. 5400" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono" />
+            <div id="f-q16b" class="text-xs"></div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="font-semibold">Q17. 80 × SKU-NT-101 ($950 Whsl, $850 Contract, Claim $820) — Approved Credit Memo ($):</div>
+            <input id="m-q17" type="number" placeholder="e.g. 8000" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono" />
+            <div id="f-q17" class="text-xs"></div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="font-semibold">Q18. Paid $3,600 (4% on $90k), returns $45k → drops to 2% — Clawback Due ($):</div>
+            <input id="m-q18" type="number" placeholder="e.g. 2700" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono" />
+            <div id="f-q18" class="text-xs"></div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="font-semibold">Q19a. PO 200@$110, GRN 180, Inv 200@$115 — Approved Payable ($):</div>
+            <input id="m-q19a" type="number" placeholder="e.g. 19800" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono" />
+            <div id="f-q19a" class="text-xs"></div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="font-semibold">Q19b. Blocked Variance on Q19 ($):</div>
+            <input id="m-q19b" type="number" placeholder="e.g. 3200" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono" />
+            <div id="f-q19b" class="text-xs"></div>
+          </div>
+        </div>
+        <button id="check-math" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Check Math Answers</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: E2E ARCHITECTURE -->
+    <section id="panel-architecture" role="tabpanel" aria-labelledby="tab-architecture" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-[var(--foreground)]">End-to-End Enterprise Stack (Click Any Stage to Inspect)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Visualizes how data, approvals, and money move across Salesforce, SAP, Excel/SQL, Power BI, and Automation in Module 5.</p>
+        </div>
+        <div id="arch-nodes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+        <div id="arch-detail" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: RESUME & ROADMAP -->
+    <section id="panel-resume" role="tabpanel" aria-labelledby="tab-resume" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-3">
+        <h2 class="text-base font-bold text-[var(--foreground)]">Resume-to-Genpact Competency Bridge (Module 6 §3)</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">How your B.Tech CSE projects &amp; Rannlab internship map directly to POS/CIP operational expectations.</p>
+        <div id="resume-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-[var(--foreground)]">2-Pass Mastery Strategy</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3.5 space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Pass 1: Deep Conceptual &amp; Hands-On Build (Days 1–5)</div>
+            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+              <li>Day 1: Read <span class="font-mono">00</span> &amp; <span class="font-mono">01</span> — internalize NovaTech POS vs. CIP lifecycles &amp; math.</li>
+              <li>Day 2: Drill <span class="font-mono">02_Excel_Mastery</span> + CSVs — reproduce every XLOOKUP/SUMIFS/Tier grid.</li>
+              <li>Day 3: Run all 16 queries in <span class="font-mono">03_SQL_Mastery</span> + <span class="font-mono">novatech_postgres_seed.sql</span>.</li>
+              <li>Day 4: Study <span class="font-mono">04_PowerBI</span> &amp; <span class="font-mono">05_Enterprise</span> (DAX + SAP/SFDC/n8n bridge).</li>
+              <li>Day 5: Rehearse all 10 scenarios + STAR resume defenses in <span class="font-mono">06</span>.</li>
+            </ul>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3.5 space-y-1.5">
+            <div class="font-bold text-[var(--chart-2)]">Pass 2: Speed, Traps &amp; Mock Assessment (Days 6–7)</div>
+            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+              <li>Day 6: Attempt all 25 questions in <span class="font-mono">07_Quick_Revision_Cheatsheet_and_Mock_Test.md</span> timed (60 mins).</li>
+              <li>Day 7: Audit weak areas in Tab 3 here, drill the 1-page Cheat Sheet, and practice 90-second verbal explanations.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const MODULES = [
+      { id: '00', file: '00_INDEX_AND_STUDY_PLAN.md', title: 'Index, Role Matrix & Study Plan', tracks: ['pos', 'cip', 'tech'], badge: '283 lines', metrics: 'Role matrix + Topic Jump Map', sections: ['POS Analyst vs. CIP Analyst Comparison Matrix', '7-Day Deep Mastery & 48-Hour Rapid Revision Plans', 'NovaTech Storyline Reference Card & Cross-Module Map', 'Practice Assets Directory (SQL + 5 CSVs)'] },
+      { id: '01', file: '01_Domain_and_Lifecycles.md', title: 'Module 1: Commercial Ops & Domain Mastery', tracks: ['pos', 'cip'], badge: '1,102 lines', metrics: 'POS + CIP + Chargebacks + MDM', sections: ['Manufacturer -> Distributor -> End Buyer Channel Map', 'POS Lifecycle & 6-Step Data Conditioning (6-row Before/After)', 'CIP Lifecycle + 5 Incentive Types (Retroactive vs Incremental)', 'Chargebacks ($5k NIT) & Tier-Drop Clawbacks ($1.3k Metro)', 'MDM, 3-Way Match ($6,250 variance), Credit/Debit Memos, O2C/P2P'] },
+      { id: '02', file: '02_Excel_Mastery.md', title: 'Module 2: Excel Mastery for Reconciliation', tracks: ['pos', 'cip', 'tech'], badge: '834 lines', metrics: 'A1:I8 grids + 10 Trap Qs', sections: ['Data Cleaning: TRIM, CLEAN, PROPER, MID/FIND, SUBSTITUTE, DATEVALUE', '2/3-Way Recon: VLOOKUP, XLOOKUP, INDEX-MATCH vs SAP Master', 'Tiered Rebates (IFS/SUMPRODUCT), SUMIFS, COUNTIFS, AVERAGEIFS', 'Pivot Calculated Fields, Conditional Formatting, Data Validation', '10 Rapid-Fire Excel Error & Trap Scenarios'] },
+      { id: '03', file: '03_SQL_Mastery.md', title: 'Module 3: PostgreSQL Mastery for Analysts', tracks: ['pos', 'cip', 'tech'], badge: '931 lines', metrics: '16 Queries + Seed SQL', sections: ['5-Table NovaTech Schema + Seed Data', 'PK/FK, Composite Keys & Join Fan-Out Trap Proof', 'Q1–Q8: WHERE vs HAVING, INNER/LEFT IS NULL/FULL OUTER Recon', 'Q9–Q16: CASE WHEN, Multi-CTE, ROW_NUMBER, RANK, Running SUM, LAG/LEAD', '6 Classic PostgreSQL Interview Edge Cases'] },
+      { id: '04', file: '04_PowerBI_and_KPIs.md', title: 'Module 4: Power BI, DAX & Executive KPIs', tracks: ['pos', 'cip', 'tech'], badge: '631 lines', metrics: 'Star Schema + 5 KPIs', sections: ['Star vs Snowflake & 1:Many Single-Direction Filtering', 'Calculated Columns vs Measures + Row/Filter Context', 'DAX: SUMX, DIVIDE, CALCULATE, FILTER, ALL, RELATED, YTD', '5 KPI Dictionary: SLA %, FPY %, Rebate %, Margin Erosion %, TAT', '3-Persona Executive Governance & SAP Tie-Out'] },
+      { id: '05', file: '05_Enterprise_Tools_and_Automation.md', title: 'Module 5: Enterprise Ecosystem & Automation', tracks: ['pos', 'cip', 'tech'], badge: '478 lines', metrics: 'SFDC + SAP + n8n Bridge', sections: ['E2E Stack: Salesforce -> SAP -> Excel/SQL -> Power BI -> Automation', 'Salesforce Objects (Account, Opportunity, Contract, Case, Campaign)', 'SAP Fluency: Material/Customer Master, Billing, Credit Memos', 'VBA vs Power Automate vs Power Apps Decision Matrix', 'Bridging n8n Webhooks/REST APIs to Genpact Automation'] },
+      { id: '06', file: '06_Scenarios_RCA_and_Interview_Prep.md', title: 'Module 6: Case Scenarios, RCA & Resume Defense', tracks: ['pos', 'cip'], badge: '868 lines', metrics: '10 Scenarios + STAR Scripts', sections: ['5-Whys & Ishikawa Fishbone RCA Applied to POS & Chargebacks', 'All 10 Structured Business & Exception-Handling Scenarios', 'Quick-Reference Canonical Numbers & Rapid Pivots', 'Resume Cross-Questions: 3 Projects + Rannlab Internship', 'HR & Fitment: Why Genpact?, POS vs CIP, Global Shifts'] },
+      { id: '07', file: '07_Quick_Revision_Cheatsheet_and_Mock_Test.md', title: 'Module 7: Rapid Cheatsheet & 25-Q Mock Test', tracks: ['pos', 'cip', 'tech'], badge: '835 lines', metrics: '25 Questions + Full Key', sections: ['1-Page Cheatsheet: 15 Terms, 12 Excel, 10 SQL, 8 DAX, 5 RCA', 'Part A (Q1–Q10): MCQs | Part B (Q11–Q15): Excel/SQL Challenges', 'Part C (Q16–Q20): Commercial Math | Part D (Q21–Q25): Live Scenarios', 'Complete 100-pt Scoring Guide & Step-by-Step Answer Key'] }
+    ];
+
+    const RAW_POS = [
+      { inv: 'INV-2026-8801', partner: 'Apex Distributors', sku: 'SKU-NT-101', date: '2026-04-03', qty: '10', price: '$950.00', status: 'OK (On-Time)', ok: true },
+      { inv: 'INV-2026-8802', partner: '  metro   wholesale ', sku: 'sku-nt-202', date: '14/04/2026', qty: 'QTY: 5 pcs', price: '350', status: 'ERR: Whitespace/Case/Date/Text', ok: false },
+      { inv: 'INV-2026-8803', partner: 'Vertex Retail Group', sku: 'SKU-NT-999', date: 'Apr 04, 26', qty: '1 Box (10)', price: '$900', status: 'ERR: Unmapped SKU + UoM', ok: false },
+      { inv: 'INV-2026-8809', partner: 'Horizon Tech Solutions', sku: 'SKU-NT-305', date: '2026-04-05', qty: '20', price: '$90', status: 'WARN: Duplicate in BATCH-04B', ok: false },
+      { inv: 'INV-2026-8810', partner: 'Metro Wholesale', sku: 'SKU-NT-409', date: '2026-04-08', qty: '-4', price: '$110', status: 'NOTE: Return Tx + SLA Late', ok: false }
+    ];
+
+    const CLEAN_POS = [
+      { inv: 'INV-2026-8801', partner: 'Apex Distributors (CUST-101)', sku: 'SKU-NT-101', date: '2026-04-03', qty: '10', price: '$950.00', status: 'PASSED -> Fact POS', ok: true },
+      { inv: 'INV-2026-8802', partner: 'Metro Wholesale (CUST-102)', sku: 'SKU-NT-202', date: '2026-04-14', qty: '5', price: '$350.00', status: 'CONDITIONED (TRIM/UPPER/ISO)', ok: true },
+      { inv: 'INV-2026-8803', partner: 'Vertex Retail Group (CUST-103)', sku: 'UNMAPPED', date: '2026-04-04', qty: '10', price: '$90.00', status: 'QUARANTINED -> MDM Exception', ok: false },
+      { inv: 'INV-2026-8809', partner: 'Horizon Tech (CUST-104)', sku: 'SKU-NT-305', date: '2026-04-05', qty: '20', price: '$90.00', status: 'DEDUPED (Kept Deterministic Row)', ok: true },
+      { inv: 'INV-2026-8810', partner: 'Metro Wholesale (CUST-102)', sku: 'SKU-NT-409', date: '2026-04-08', qty: '-4', price: '$110.00', status: 'TAGGED: RETURN + SLA_LATE', ok: true }
+    ];
+
+    const FLASHCARDS = [
+      { tag: 'DOMAIN', q: 'Sell-In vs. Sell-Out', a: 'Sell-In = NovaTech shipping to distributor at Wholesale Price (SAP-proven). Sell-Out = Distributor selling to end buyer at Contract/Market Price (POS-proven). Incentives pay on verified Sell-Out.' },
+      { tag: 'POS OPS', q: 'Data Conditioning vs. Validation', a: 'Conditioning repairs format ONLY (TRIM, UPPER, ISO dates, numeric qty/price, dedupe) without inventing business meaning. Validation checks business rules against Masters and quarantines invalid rows.' },
+      { tag: 'CIP MATH', q: 'Retroactive vs. Incremental Tier ($120k Apex)', a: 'Retroactive applies 6% to all $120k = $7,200. Incremental applies 2% to $50k + 4% to $50k + 6% to $20k = $4,200. Variance = $3,000!' },
+      { tag: 'CIP OPS', q: 'Chargeback (CB-2026-014)', a: 'Credit Memo reimbursing distributor for selling at NovaTech-contracted end-buyer price below wholesale: ($350 Wholesale - $300 NIT Contract) × 100 units = $5,000 Credit Memo.' },
+      { tag: 'CLAWBACK TRAP', q: 'Tier-Drop Clawback (Metro: $55k -> $45k)', a: 'Paid $2,200 (4% on $55k). $10k return drops net to $45k (2% Bronze = $900). Clawback = $2,200 - $900 = $1,300 (NOT naive 4% × $10k = $400!).' },
+      { tag: 'FINANCE', q: '3-Way Match (PO-2026-441)', a: 'Match PO (100 @ $950) vs GRN (95 received) vs Invoice (100 @ $965 = $96,500). Pay ONLY 95 × $950 = $90,250; block $6,250 variance.' },
+      { tag: 'FINANCE', q: 'Credit Memo vs. Debit Memo', a: 'Credit Memo reduces what partner owes NovaTech (e.g., $5,000 approved Chargeback). Debit Memo increases what partner owes NovaTech (e.g., $1,300 Clawback recovery).' },
+      { tag: 'EXCEL TRAP', q: 'Why VLOOKUP fails even when IDs look identical', a: 'Trailing spaces ("INV-8802 "), text-vs-number mismatch, or omitting ,0 (causing approximate-match TRUE on unsorted keys). Fix: TRIM + clean types + XLOOKUP(...,0).' },
+      { tag: 'SQL TRAP', q: 'Join Fan-Out / Inflation Trap', a: 'Joining un-aggregated POS to SAP on (partner_id, sku_id) multiplies N × M rows, doubling revenue! Fix: pre-aggregate each side to exact (partner_id, invoice_id, sku_id) grain in CTEs first.' },
+      { tag: 'SQL TRAP', q: 'WHERE killing a LEFT JOIN', a: 'Filtering a right-table column in WHERE (e.g. WHERE s.shipped_qty > 0) drops NULL unmatched rows, turning LEFT JOIN into INNER JOIN. Put right-table filters in ON.' },
+      { tag: 'DAX', q: 'SUM vs. SUMX + Calculated Column vs. Measure', a: 'SUM(qty)*SUM(price) multiplies column totals (wrong!). Always use SUMX(fact, qty * RELATED(dim[price])) inside a Measure so ratios & filters recalculate dynamically.' },
+      { tag: 'KPI', q: 'First-Pass Yield (FPY %) & Margin Erosion %', a: 'FPY % = Clean POS lines passing first pass / Total lines received. Margin Erosion = (Wholesale GM% - Realized Post-Chargeback GM%) or margin dollars lost to discounts/rebates.' }
+    ];
+
+    const QUIZ = [
+      {
+        q: 'Q1. NovaTech ships 100 × SKU-NT-202 to Apex (CUST-101) at $350 wholesale. Apex resells 80 to NIT University under CON-NIT-2026. Which pair is right?',
+        opts: ['A. Sell-In = 100 units; Sell-Out = 80 units (POS-proven)', 'B. Sell-In = 80 units; Sell-Out = 100 units', 'C. Both are Sell-Out', 'D. Sell-In = 100; Sell-Out = 100 until POS arrives'],
+        ans: 0, exp: 'Sell-In is manufacturer -> distributor (100 SAP-proven); Sell-Out is distributor -> end buyer (80 POS-proven).'
+      },
+      {
+        q: 'Q2. POS line INV-2026-8802 arrives as "  metro   wholesale ", sku "sku-nt-202", qty "QTY: 5 pcs", price "350". Correct conditioning sequence?',
+        opts: ['A. SUM qty first', 'B. TRIM/UPPER partner & SKU, parse numeric qty/price, match masters, quarantine unmapped', 'C. Reject entire batch for one dirty row', 'D. Let Power BI coerce text'],
+        ans: 1, exp: 'Line-by-line conditioning repairs format cleanly without dropping valid lines or letting text silently fail in SUM.'
+      },
+      {
+        q: 'Q3. After a post-payout return, a partner drops from Silver (4%) to Bronze (2%). Clawback formula?',
+        opts: ['A. Return value × 4%', 'B. Amount originally paid − (Revised net sales × 2%)', 'C. Return value × 2%', 'D. No clawback'],
+        ans: 1, exp: 'Retroactive tier-drop clawbacks must recompute total entitlement at the NEW tier (2%) and recover the full difference.'
+      },
+      {
+        q: 'Q4. =SUM(B2:B10) returns 0 even though B2:B10 visibly shows 10, 5, 20. Most likely cause?',
+        opts: ['A. Range too large', 'B. Cells are stored as text; convert via VALUE/SUBSTITUTE or Text-to-Columns', 'C. Manual calculation', 'D. Needs currency format'],
+        ans: 1, exp: 'SUM ignores text strings. Currency symbols, spaces, or labels like "QTY: 5 pcs" must be stripped and coerced to numeric.'
+      },
+      {
+        q: 'Q5. Which Excel formula safely looks up approved contract price for A2 or returns "UNMAPPED"?',
+        opts: ['A. =VLOOKUP(A2,Master!$A:$B,2,TRUE)', 'B. =XLOOKUP(A2,Master!$A:$A,Master!$F:$F,"UNMAPPED",0)', 'C. =INDEX(A2,MATCH("UNMAPPED",Master!$A:$A,0))', 'D. =IF(A2="SKU-NT-999",0,VLOOKUP(...))'],
+        ans: 1, exp: 'XLOOKUP with exact match (0) and built-in [if_not_found] = "UNMAPPED" avoids index fragility and approximate-match errors.'
+      },
+      {
+        q: 'Q6. Retroactive rebate formula in Excel for Net Eligible Sales in H2 (2% to $50k; 4% to $100k; 6% > $100k)?',
+        opts: ['A. =H2*IF(H2>=100000.01,0.06,IF(H2>=50000.01,0.04,0.02))', 'B. =H2*0.02 + H2*0.04 + H2*0.06', 'C. =IF(H2>=100000.01,H2*0.06,0)', 'D. Incremental MIN/MAX bracket formula'],
+        ans: 0, exp: 'Retroactive picks ONE tier rate for the achieved slab and multiplies all of H2 by it. Option D is the incremental bracket formula.'
+      },
+      {
+        q: 'Q7. PostgreSQL query correctly netting Net Eligible Sales (SALE positive, RETURN negative)?',
+        opts: ['A. SELECT SUM(reported_qty)...', 'B. SUM(CASE WHEN tx_type=\'SALE\' THEN qty*price WHEN tx_type=\'RETURN\' THEN -qty*price END)', 'C. SUM(qty*price) WHERE tx_type IN (\'SALE\',\'RETURN\')', 'D. SUM(qty*price) WHERE tx_type=\'SALE\''],
+        ans: 1, exp: 'Sign-aware CASE ensures RETURN rows subtract from Net Eligible Sales rather than inflating the tier base.'
+      },
+      {
+        q: 'Q8. Which SQL query detects duplicate invoice_ids uploaded across multiple batches?',
+        opts: ['A. WHERE batch_id=\'BATCH-2026-04B\'', 'B. GROUP BY invoice_id HAVING COUNT(*)>1', 'C. SELECT DISTINCT invoice_id', 'D. ORDER BY submitted_at DESC LIMIT 1'],
+        ans: 1, exp: 'GROUP BY invoice_id HAVING COUNT(*) > 1 surfaces every duplicate invoice key across all batches.'
+      },
+      {
+        q: 'Q9. Safe DAX measure for SLA Compliance % with zero-denominator protection?',
+        opts: ['A. CALCULATE(...) / COUNTROWS(POS)', 'B. DIVIDE(CALCULATE(COUNTROWS(POS), POS[SLAStatus]="On-Time"), COUNTROWS(POS))', 'C. SUM(POS[OnTimeFlag])', 'D. AVERAGE(POS[SubmittedDate])'],
+        ans: 1, exp: 'DIVIDE() handles empty filter contexts gracefully by returning BLANK instead of #DIV/0!.'
+      },
+      {
+        q: 'Q10. Card showing Apex Net Eligible Sales for eligible SALE lines in selected month?',
+        opts: ['A. Plain SUM with manual visual filter', 'B. CALCULATE(SUM(POS[NetAmount]), POS[PartnerID]="CUST-101", POS[Eligible]="Y", POS[TxType]="SALE")', 'C. SUMX(POS, POS[PartnerID])', 'D. TOTALYTD without filters'],
+        ans: 1, exp: 'CALCULATE explicitly sets PartnerID, Eligible="Y", and TxType="SALE" while preserving the report month slicer.'
+      }
+    ];
+
+    const ARCH_NODES = [
+      { id: 'sfdc', step: '01', name: 'Salesforce (CRM)', role: 'Program & Contract Intake', objects: 'Account, Opportunity, Contract (CON-NIT-2026), Case (Disputes)', duties: 'Verify partner enrollment, contract validity dates, and log dispute SLAs via Case tickets.', failure: 'Sales rep approves special pricing verbally without activating the Contract record in Salesforce.', bridge: 'Like your Rannlab workflow mapping—every exception needs a tracked ticket lifecycle.' },
+      { id: 'sap', step: '02', name: 'SAP (ERP)', role: 'System of Record & Settlement', objects: 'Customer/Material Master, Sales Order, Delivery (GRN), Billing Invoice, Credit/Debit Memo', duties: 'Source of Sell-In truth for 2/3-Way Match and final Credit Memo payout execution.', failure: 'SKU active in Partner catalog but blocked/missing in SAP Material Master, causing claim rejects.', bridge: 'Your PostgreSQL PO-vs-Invoice reconciliation mirrors SAP 3-Way Match financial controls.' },
+      { id: 'pos', step: '03', name: 'Excel & SQL Conditioning', role: 'POS Ingestion & Hygiene', objects: 'TRIM/XLOOKUP/SUMIFS grids + PostgreSQL Staging & CTE Deduplication', duties: 'Standardize dates/SKUs/UoMs, deduplicate batches via ROW_NUMBER(), flag unmapped items.', failure: 'VLOOKUP silently fails due to trailing spaces or numbers stored as text; M:M join inflates sales.', bridge: 'Directly leverages your 60,000+ order-log cleaning & PostgreSQL CTE experience.' },
+      { id: 'bi', step: '04', name: 'Power BI Governance', role: 'KPI & Executive Reporting', objects: 'Star Schema (Fact POS/Claims + Dim Customer/Product/Date), DAX Measures', duties: 'Track SLA Compliance %, First-Pass Yield %, Rebate % of Net Sales, and Margin Erosion %.', failure: 'Bi-directional filters or Calculated Columns instead of SUMX Measures misreport totals vs. SAP.', bridge: 'Matches your Project 2 Star Schema + 15+ DAX measures & Rannlab executive UI skills.' },
+      { id: 'auto', step: '05', name: 'Automation Layer', role: 'n8n / Power Automate / VBA', objects: 'Webhooks, REST APIs, Scheduled Triggers, Exception Alerts, Audit Logs', duties: 'Eliminate repetitive manual reconciliations (6 hrs/wk -> 5 mins) with automated discrepancy alerts.', failure: 'Automating a broken/unvalidated process spreads bad payouts faster without tolerance gates.', bridge: 'Your #1 differentiator: n8n invoice recovery + audit logging maps directly to Genpact automation.' }
+    ];
+
+    const RESUME_ITEMS = [
+      { tag: 'Project 1', title: 'Autonomous Invoice Reconciliation & Payment Recovery', stack: 'n8n · PostgreSQL · Excel · Webhooks', mapping: 'Maps directly to CIP 3-Way Match, automated discrepancy alerts, and audit trail governance.', questions: ['How did you handle partial deliveries (PO 100 vs GRN 95)?', 'How did audit logs prevent duplicate alerts?'] },
+      { tag: 'Project 2', title: 'Quick-Commerce Dark Store & Delivery SLA Leakage', stack: 'Power BI · DAX · SQL · Python · 60k+ rows', mapping: 'Proves POS Data Conditioning at scale, Star Schema modeling, and Margin Erosion % DAX accuracy.', questions: ['Walk through your Star Schema & Margin Erosion DAX.', 'How did you reconcile Power BI totals back to SQL?'] },
+      { tag: 'Project 3', title: 'Competitor SKU Pricing & Commercial Margin Intelligence', stack: 'Excel · SQL · Python · Power BI', mapping: 'Demonstrates commercial acumen on Pricing Masters, promo windows, and protecting net margins.', questions: ['How do you separate promo-driven volume from margin health?', 'How did you model date-effective SKU price shifts?'] },
+      { tag: 'Internship', title: 'UI/UX Design Intern — Rannlab Technologies', stack: 'Executive KPI Dashboards · Workflow Mapping · Funnel RCA', mapping: 'Shows stakeholder empathy for Sales/Finance dashboards and structured Root-Cause Analysis.', questions: ['Walk through a funnel drop-off RCA you led.', 'How do you keep executive KPI views clutter-free?'] }
+    ];
+
+    // STATE
+    const STORAGE_KEY = 'genpact_study_completed_v2';
+    let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let activeTrack = 'all';
+    let posMode = 'raw';
+    let tierMode = 'retro';
+    let activeArch = 'sfdc';
+    let fcIndex = 0;
+    let quizAnswers = {};
+
+    // TABS
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+    const panels = {
+      'tab-outlines': document.getElementById('panel-outlines'),
+      'tab-novatech': document.getElementById('panel-novatech'),
+      'tab-practice': document.getElementById('panel-practice'),
+      'tab-architecture': document.getElementById('panel-architecture'),
+      'tab-resume': document.getElementById('panel-resume')
+    };
+
+    function activateTab(tabId) {
+      tabBtns.forEach(btn => {
+        const isTarget = btn.id === tabId;
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        btn.className = isTarget
+          ? 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)]';
+        panels[btn.id].classList.toggle('hidden', !isTarget);
+      });
+    }
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateTab(btn.id));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') activateTab(tabBtns[(idx + 1) % tabBtns.length].id);
+        if (e.key === 'ArrowLeft') activateTab(tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length].id);
+      });
+    });
+
+    // MODULES
+    function renderModules() {
+      const grid = document.getElementById('modules-grid');
+      const filtered = activeTrack === 'all' ? MODULES : MODULES.filter(m => m.tracks.includes(activeTrack));
+      document.getElementById('prep-count').textContent = `${completed.size}/${MODULES.length}`;
+      grid.innerHTML = filtered.map(m => {
+        const isChecked = completed.has(m.id);
+        return `
+          <article class="bg-[var(--card)] border ${isChecked ? 'border-[var(--success)]' : 'border-[var(--card-border)]'} rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--primary)]">${m.badge}</span>
+                    <span class="text-xs font-mono text-[var(--muted-foreground)]">${m.metrics}</span>
+                  </div>
+                  <h3 class="text-sm font-bold text-[var(--foreground)]">${m.title}</h3>
+                  <a href="./${m.file}" class="text-xs font-mono text-[var(--primary)] underline">./${m.file}</a>
+                </div>
+                <label class="flex items-center gap-1.5 text-xs cursor-pointer shrink-0 select-none">
+                  <input type="checkbox" data-mod="${m.id}" ${isChecked ? 'checked' : ''} class="mod-check accent-[var(--primary)]" />
+                  <span class="text-[var(--muted-foreground)]">Done</span>
+                </label>
+              </div>
+              <ul class="space-y-1 text-xs text-[var(--muted-foreground)] pl-4 list-disc">
+                ${m.sections.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+          </article>`;
+      }).join('');
+
+      document.querySelectorAll('.mod-check').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.mod;
+          if (e.target.checked) completed.add(id); else completed.delete(id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed]));
+          renderModules();
+        });
+      });
+    }
+
+    document.querySelectorAll('.track-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTrack = btn.dataset.track;
+        document.querySelectorAll('.track-btn').forEach(b => {
+          const active = b.dataset.track === activeTrack;
+          b.className = active
+            ? 'track-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'track-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]';
+        });
+        renderModules();
+      });
+    });
+
+    // POS TABLE & SIMULATOR
+    function renderPosTable() {
+      const rows = posMode === 'raw' ? RAW_POS : CLEAN_POS;
+      document.getElementById('pos-table-body').innerHTML = rows.map(r => `
+        <tr>
+          <td class="py-2 px-2.5">${r.inv}</td>
+          <td class="py-2 px-2.5 whitespace-pre">${r.partner}</td>
+          <td class="py-2 px-2.5">${r.sku}</td>
+          <td class="py-2 px-2.5">${r.date}</td>
+          <td class="py-2 px-2.5">${r.qty}</td>
+          <td class="py-2 px-2.5">${r.price}</td>
+          <td class="py-2 px-2.5 font-sans font-medium ${r.ok ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${r.status}</td>
+        </tr>`).join('');
+      const rawBtn = document.getElementById('btn-raw-pos');
+      const cleanBtn = document.getElementById('btn-clean-pos');
+      rawBtn.className = posMode === 'raw' ? 'px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--warning)] text-[var(--background)]' : 'px-3 py-1.5 rounded-md text-xs font-semibold text-[var(--muted-foreground)]';
+      cleanBtn.className = posMode === 'clean' ? 'px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--success)] text-[var(--background)]' : 'px-3 py-1.5 rounded-md text-xs font-semibold text-[var(--muted-foreground)]';
+    }
+    document.getElementById('btn-raw-pos').addEventListener('click', () => { posMode = 'raw'; renderPosTable(); });
+    document.getElementById('btn-clean-pos').addEventListener('click', () => { posMode = 'clean'; renderPosTable(); });
+
+    function calcRebate(amount, mode) {
+      if (amount <= 0) return { payout: 0, tierLabel: 'None (0%)', formula: '$0' };
+      if (mode === 'retro') {
+        const rate = amount > 100000 ? 0.06 : amount > 50000 ? 0.04 : 0.02;
+        const tierLabel = amount > 100000 ? 'Tier 3 Gold (6.0%)' : amount > 50000 ? 'Tier 2 Silver (4.0%)' : 'Tier 1 Bronze (2.0%)';
+        return { payout: Math.round(amount * rate), tierLabel, formula: `$${amount.toLocaleString()} × ${(rate * 100).toFixed(0)}% = $${Math.round(amount * rate).toLocaleString()}` };
+      }
+      const b1 = Math.min(amount, 50000);
+      const b2 = Math.max(0, Math.min(amount - 50000, 50000));
+      const b3 = Math.max(0, amount - 100000);
+      const payout = Math.round(b1 * 0.02 + b2 * 0.04 + b3 * 0.06);
+      const tierLabel = amount > 100000 ? 'Bracket 3 (6% top)' : amount > 50000 ? 'Bracket 2 (4% top)' : 'Bracket 1 (2%)';
+      return { payout, tierLabel, formula: `($${b1.toLocaleString()}×2%) + ($${b2.toLocaleString()}×4%) + ($${b3.toLocaleString()}×6%) = $${payout.toLocaleString()}` };
+    }
+
+    function updateSimulator() {
+      const sales = Number(document.getElementById('sim-sales').value);
+      const returns = Math.min(sales, Number(document.getElementById('sim-returns').value));
+      const cbUnits = Number(document.getElementById('sim-cb-units').value);
+      document.getElementById('sim-sales-val').textContent = `$${sales.toLocaleString()}`;
+      document.getElementById('sim-returns-val').textContent = `$${returns.toLocaleString()}`;
+      document.getElementById('sim-cb-val').textContent = `${cbUnits} units`;
+      document.getElementById('sim-cb-total').textContent = `$${(cbUnits * 50).toLocaleString()}`;
+
+      const init = calcRebate(sales, tierMode);
+      const revSales = Math.max(0, sales - returns);
+      const rev = calcRebate(revSales, tierMode);
+      const clawback = Math.max(0, init.payout - rev.payout);
+
+      document.getElementById('out-initial').textContent = `$${init.payout.toLocaleString()}`;
+      document.getElementById('out-initial-tier').textContent = init.tierLabel;
+      document.getElementById('out-rev-sales').textContent = `$${revSales.toLocaleString()}`;
+      document.getElementById('out-rev-tier').textContent = `Post-return ${rev.tierLabel}`;
+      document.getElementById('out-rev-payout').textContent = `$${rev.payout.toLocaleString()}`;
+      document.getElementById('out-clawback').textContent = `$${clawback.toLocaleString()}`;
+      document.getElementById('out-clawback-note').textContent = init.tierLabel !== rev.tierLabel && returns > 0 ? 'Tier-Drop Clawback triggered!' : 'Recover via Debit Memo / next payout offset';
+      document.getElementById('out-formula').textContent = `Initial: ${init.formula}  |  Revised: ${rev.formula}`;
+    }
+
+    document.getElementById('sim-sales').addEventListener('input', updateSimulator);
+    document.getElementById('sim-returns').addEventListener('input', updateSimulator);
+    document.getElementById('sim-cb-units').addEventListener('input', updateSimulator);
+    document.getElementById('mode-retro').addEventListener('click', () => {
+      tierMode = 'retro';
+      document.getElementById('mode-retro').className = 'px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
+      document.getElementById('mode-inc').className = 'px-2.5 py-1 rounded text-xs font-semibold text-[var(--muted-foreground)]';
+      updateSimulator();
+    });
+    document.getElementById('mode-inc').addEventListener('click', () => {
+      tierMode = 'inc';
+      document.getElementById('mode-inc').className = 'px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
+      document.getElementById('mode-retro').className = 'px-2.5 py-1 rounded text-xs font-semibold text-[var(--muted-foreground)]';
+      updateSimulator();
+    });
+    document.getElementById('preset-apex').addEventListener('click', () => {
+      document.getElementById('sim-sales').value = 120000; document.getElementById('sim-returns').value = 17500; document.getElementById('sim-cb-units').value = 100; updateSimulator();
+    });
+    document.getElementById('preset-metro').addEventListener('click', () => {
+      document.getElementById('sim-sales').value = 55000; document.getElementById('sim-returns').value = 10000; document.getElementById('sim-cb-units').value = 0; updateSimulator();
+    });
+
+    // TAB 3: FLASHCARDS & QUIZ
+    function renderFlashcard(flipped = false) {
+      const c = FLASHCARDS[fcIndex];
+      document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${FLASHCARDS.length}`;
+      document.getElementById('fc-tag').textContent = c.tag;
+      document.getElementById('fc-front').textContent = c.q;
+      const back = document.getElementById('fc-back');
+      back.textContent = c.a;
+      back.classList.toggle('hidden', !flipped);
+    }
+    document.getElementById('fc-card').addEventListener('click', () => {
+      const back = document.getElementById('fc-back');
+      back.classList.toggle('hidden');
+    });
+    document.getElementById('fc-prev').addEventListener('click', () => { fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length; renderFlashcard(false); });
+    document.getElementById('fc-next').addEventListener('click', () => { fcIndex = (fcIndex + 1) % FLASHCARDS.length; renderFlashcard(false); });
+
+    function renderQuiz() {
+      let score = 0;
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ.map((item, qi) => {
+        const chosen = quizAnswers[qi];
+        if (chosen === item.ans) score++;
+        return `
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3.5 space-y-2 text-xs">
+            <div class="font-semibold text-[var(--foreground)]">${item.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${item.opts.map((opt, oi) => {
+                let cls = 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]';
+                if (chosen !== undefined) {
+                  if (oi === item.ans) cls = 'border-[var(--success)] bg-[var(--card)] text-[var(--success)] font-semibold';
+                  else if (oi === chosen) cls = 'border-[var(--error)] bg-[var(--card)] text-[var(--error)]';
+                }
+                return `<button data-qi="${qi}" data-oi="${oi}" class="q-opt text-left px-3 py-2 rounded border ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${chosen !== undefined ? `<div class="pt-1 text-xs ${chosen === item.ans ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${chosen === item.ans ? 'Correct! ' : 'Trap caught! '}${item.exp}</div>` : ''}
+          </div>`;
+      }).join('');
+      document.getElementById('quiz-score').textContent = `${score} / ${QUIZ.length}`;
+      document.querySelectorAll('.q-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quizAnswers[Number(btn.dataset.qi)] = Number(btn.dataset.oi);
+          renderQuiz();
+        });
+      });
+    }
+    document.getElementById('quiz-reset').addEventListener('click', () => { quizAnswers = {}; renderQuiz(); });
+
+    document.getElementById('check-math').addEventListener('click', () => {
+      const checks = [
+        ['m-q16a', 'f-q16a', 8400, '$140k × 6% = $8,400'],
+        ['m-q16b', 'f-q16b', 5400, '($50k×2%)+($50k×4%)+($40k×6%) = $5,400'],
+        ['m-q17', 'f-q17', 8000, '($950 - $850 approved) × 80 = $8,000 ($2,400 rejected)'],
+        ['m-q18', 'f-q18', 2700, '$3,600 - ($45k × 2% = $900) = $2,700'],
+        ['m-q19a', 'f-q19a', 19800, '180 GRN × $110 PO = $19,800'],
+        ['m-q19b', 'f-q19b', 3200, '$23,000 Inv - $19,800 Payable = $3,200']
+      ];
+      checks.forEach(([inId, fbId, expected, note]) => {
+        const val = Number(document.getElementById(inId).value);
+        const fb = document.getElementById(fbId);
+        if (val === expected) { fb.className = 'text-xs text-[var(--success)]'; fb.textContent = `✓ Correct! ${note}`; }
+        else { fb.className = 'text-xs text-[var(--error)]'; fb.textContent = `✗ Expected $${expected.toLocaleString()} (${note})`; }
+      });
+    });
+
+    // TAB 4 & 5
+    function renderArchitecture() {
+      document.getElementById('arch-nodes').innerHTML = ARCH_NODES.map(n => {
+        const selected = n.id === activeArch;
+        return `
+          <button data-node="${n.id}" class="arch-btn text-left p-3 rounded-xl border transition-colors ${selected ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'}">
+            <div class="text-xs font-mono opacity-80">STAGE ${n.step}</div>
+            <div class="text-sm font-bold mt-0.5">${n.name}</div>
+            <div class="text-xs opacity-90 mt-0.5">${n.role}</div>
+          </button>`;
+      }).join('');
+      const cur = ARCH_NODES.find(n => n.id === activeArch);
+      document.getElementById('arch-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Stage ${cur.step}: ${cur.name} — ${cur.role}</h3>
+          <span class="text-xs font-mono text-[var(--primary)]">Module 5</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div><span class="font-semibold text-[var(--foreground)]">Core Objects / Tools:</span> <span class="text-[var(--muted-foreground)]">${cur.objects}</span></div>
+          <div><span class="font-semibold text-[var(--foreground)]">Analyst Ownership:</span> <span class="text-[var(--muted-foreground)]">${cur.duties}</span></div>
+          <div><span class="font-semibold text-[var(--warning)]">Common Failure Mode:</span> <span class="text-[var(--muted-foreground)]">${cur.failure}</span></div>
+          <div><span class="font-semibold text-[var(--success)]">Your Resume Bridge:</span> <span class="text-[var(--muted-foreground)]">${cur.bridge}</span></div>
+        </div>`;
+      document.querySelectorAll('.arch-btn').forEach(btn => {
+        btn.addEventListener('click', () => { activeArch = btn.dataset.node; renderArchitecture(); });
+      });
+    }
+
+    function renderResumeCards() {
+      document.getElementById('resume-cards').innerHTML = RESUME_ITEMS.map(item => `
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">${item.tag}</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">${item.stack}</span>
+          </div>
+          <h3 class="text-sm font-bold text-[var(--foreground)]">${item.title}</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">${item.mapping}</p>
+          <div class="pt-2 border-t border-[var(--card-border)]">
+            <div class="text-xs font-semibold text-[var(--foreground)] mb-1">Cross-Questions Covered in Module 6:</div>
+            <ul class="list-disc pl-4 space-y-0.5 text-xs text-[var(--muted-foreground)]">
+              ${item.questions.map(q => `<li>${q}</li>`).join('')}
+            </ul>
+          </div>
+        </div>`).join('');
+    }
+
+    renderModules();
+    renderPosTable();
+    updateSimulator();
+    renderFlashcard(false);
+    renderQuiz();
+    renderArchitecture();
+    renderResumeCards();
+  </script>
+</body>
+</html>
