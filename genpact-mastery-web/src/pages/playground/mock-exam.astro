@@ -1,0 +1,1123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Timed 25-Question Mock Exam" activePath="/playground/mock-exam">
+  <div class="max-w-5xl mx-auto space-y-8 pb-16">
+    <!-- Header & Sticky Exam Control Bar -->
+    <div class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-xs font-semibold text-blue-700 dark:text-blue-300 mb-2">
+            <span>Module 7 Simulation</span>
+            <span>•</span>
+            <span>100 Points Total</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-zinc-50">
+            Timed 25-Question Mock Exam
+          </h1>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 mt-1">
+            Closed-book NovaTech Electronics Inc. Commercial Ops assessment: MCQs, Excel &amp; PostgreSQL, Commercial Math, and 90-second Live Interview Scenarios.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start md:self-auto">
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-medium cursor-pointer select-none">
+            <input id="instant-mode-toggle" type="checkbox" checked class="rounded text-blue-600 focus:ring-blue-500" />
+            <span>Instant MCQ Grading</span>
+          </label>
+          <button id="grade-save-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+            Grade &amp; Save Score
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky Timer & Progress HUD -->
+      <div class="sticky top-16 z-30 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur p-3.5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- 60-Minute Countdown -->
+          <div class="flex items-center gap-2.5">
+            <div class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 flex items-center gap-2">
+              <span id="exam-timer-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+              <span id="exam-timer-display" class="font-mono text-base md:text-lg font-bold text-slate-900 dark:text-zinc-50">60:00</span>
+            </div>
+            <button id="exam-timer-start" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+              Start
+            </button>
+            <button id="exam-timer-pause" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-xs font-medium transition-colors cursor-pointer">
+              Pause
+            </button>
+            <button id="exam-timer-reset" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-xs font-medium transition-colors cursor-pointer">
+              Reset
+            </button>
+          </div>
+
+          <!-- Score & Progress Readout -->
+          <div class="flex items-center gap-4 text-xs">
+            <div>
+              <span class="text-slate-500 dark:text-zinc-400">Progress:</span>
+              <span id="exam-progress-text" class="font-mono font-bold text-slate-900 dark:text-zinc-100 ml-1">0/25</span>
+            </div>
+            <div>
+              <span class="text-slate-500 dark:text-zinc-400">Live Score:</span>
+              <span id="live-score-text" class="font-mono font-bold text-blue-600 dark:text-blue-400 ml-1">0 / 100</span>
+            </div>
+            <div class="hidden sm:block">
+              <span class="text-slate-500 dark:text-zinc-400">Best Saved:</span>
+              <span id="best-score-text" class="font-mono font-bold text-emerald-600 dark:text-emerald-400 ml-1">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+          <div id="exam-progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Quick Section Jump -->
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+          <a href="#part-a" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-blue-50 dark:hover:bg-blue-950/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Part A: MCQs (10 pts)</a>
+          <a href="#part-b" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-blue-50 dark:hover:bg-blue-950/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Part B: Excel &amp; SQL (20 pts)</a>
+          <a href="#part-c" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-blue-50 dark:hover:bg-blue-950/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Part C: Commercial Math (30 pts)</a>
+          <a href="#part-d" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-blue-50 dark:hover:bg-blue-950/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Part D: 90s Scenarios (40 pts)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PART A: Q1-Q10 MCQs -->
+    <section id="part-a" class="scroll-mt-44 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-zinc-100">Part A (Q1–Q10): Multiple-Choice Questions</h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">1 point each (10 points total). Tests Domain, Excel, PostgreSQL, and DAX traps.</p>
+        </div>
+        <span id="part-a-score" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 font-mono text-xs font-bold">0 / 10</span>
+      </div>
+      <div id="mcq-container" class="space-y-4"></div>
+    </section>
+
+    <!-- PART B: Q11-Q15 Excel & SQL Scratchpads -->
+    <section id="part-b" class="scroll-mt-44 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-zinc-100">Part B (Q11–Q15): Hands-On Excel &amp; PostgreSQL Writing</h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">4 points each (20 points total). Write your formula/query, then reveal the model solution &amp; score your rubric.</p>
+        </div>
+        <span id="part-b-score" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 font-mono text-xs font-bold">0 / 20</span>
+      </div>
+      <div id="part-b-container" class="space-y-5"></div>
+    </section>
+
+    <!-- PART C: Q16-Q20 Commercial Math -->
+    <section id="part-c" class="scroll-mt-44 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-zinc-100">Part C (Q16–Q20): Commercial Math &amp; Rebate Calculations</h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">6 points each (30 points total). Auto-graded numeric inputs with step-by-step workings.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="check-all-math-btn" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+            Check All Math
+          </button>
+          <span id="part-c-score" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 font-mono text-xs font-bold">0 / 30</span>
+        </div>
+      </div>
+      <div id="part-c-container" class="space-y-5"></div>
+    </section>
+
+    <!-- PART D: Q21-Q25 Live Interview Scenarios -->
+    <section id="part-d" class="scroll-mt-44 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-zinc-100">Part D (Q21–Q25): Live Technical Interview Scenarios</h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">8 points each (40 points total). Use the built-in 90-second verbal timer, answer aloud, then check the rubric.</p>
+        </div>
+        <span id="part-d-score" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 font-mono text-xs font-bold">0 / 40</span>
+      </div>
+      <div id="part-d-container" class="space-y-5"></div>
+    </section>
+
+    <!-- Final Score Summary & Readiness Band -->
+    <section id="score-summary-card" class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-zinc-100">Assessment Score Summary</h2>
+          <p id="readiness-band-text" class="text-xs text-slate-600 dark:text-zinc-400 mt-1">
+            Complete questions across Parts A–D and click "Grade &amp; Save Score" to update your dashboard readiness.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 dark:text-zinc-500 font-semibold">Total Score</div>
+            <div id="summary-total-score" class="text-3xl font-extrabold font-mono text-blue-600 dark:text-blue-400">0 / 100</div>
+          </div>
+          <button id="summary-save-btn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+            Save to Dashboard
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-100 dark:border-zinc-800 text-xs">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+          <div class="text-slate-500 dark:text-zinc-400">Part A (MCQs)</div>
+          <div id="sum-a" class="font-mono font-bold text-base mt-0.5">0 / 10</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+          <div class="text-slate-500 dark:text-zinc-400">Part B (Excel/SQL)</div>
+          <div id="sum-b" class="font-mono font-bold text-base mt-0.5">0 / 20</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+          <div class="text-slate-500 dark:text-zinc-400">Part C (Math)</div>
+          <div id="sum-c" class="font-mono font-bold text-base mt-0.5">0 / 30</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+          <div class="text-slate-500 dark:text-zinc-400">Part D (Scenarios)</div>
+          <div id="sum-d" class="font-mono font-bold text-base mt-0.5">0 / 40</div>
+        </div>
+      </div>
+      <div id="save-toast" class="hidden text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-3 py-2 rounded-xl"></div>
+    </section>
+  </div>
+
+  <script is:inline>
+    // =========================================================================
+    // DATA: Module 7 25-Question Mock Exam (NovaTech Electronics Inc.)
+    // =========================================================================
+    const MCQS = [
+      {
+        id: 'Q1', tag: 'Domain / POS',
+        prompt: 'NovaTech ships 100 × SKU-NT-202 to Apex (CUST-101) at $350 wholesale. Apex resells 80 to NIT University under CON-NIT-2026. Which pair correctly labels the two events?',
+        options: {
+          A: 'Sell-In = 100 units; Sell-Out = 80 units (POS-proven)',
+          B: 'Sell-In = 80 units; Sell-Out = 100 units (SAP-proven)',
+          C: 'Both are Sell-Out because both leave NovaTech’s warehouse',
+          D: 'Sell-In = 100 units; Sell-Out = 100 units until POS arrives'
+        },
+        correct: 'A',
+        whyRight: 'Sell-In = NovaTech → distributor (SAP-proven, 100 units at $350); Sell-Out = distributor → end buyer (POS-proven, 80 units to NIT University). Incentives pay only on the 80 POS-proven, eligible Sell-Out units.',
+        whyTrap: 'B swaps Sell-In and Sell-Out; C blurs both; D assumes unsold 20 units are Sell-Out before POS arrives.'
+      },
+      {
+        id: 'Q2', tag: 'Domain / POS',
+        prompt: 'POS line INV-2026-8802 arrives as partner "  metro   wholesale ", SKU "sku-nt-202", qty "QTY: 5 pcs", price "350". What is the correct first-pass conditioning sequence?',
+        options: {
+          A: 'SUM the qty, then fix the partner name for display only',
+          B: 'TRIM/UPPER the SKU and partner, strip text to numeric qty/price, then match to masters; quarantine if unmapped',
+          C: 'Reject the whole Metro batch because any messy line fails FPY for all',
+          D: 'Leave text as-is; Power BI will coerce it during visualisation'
+        },
+        correct: 'B',
+        whyRight: 'Line-by-line conditioning first — TRIM/UPPER names and SKU, strip "QTY:"/"pcs" and text price to numbers, map to masters, and quarantine unmapped SKUs (e.g. SKU-NT-999) for MDM.',
+        whyTrap: 'A SUMs text (returns 0); C punishes clean lines for one bad line; D delegates coercion to Power BI, where text silently drops out of SUMs.'
+      },
+      {
+        id: 'Q3', tag: 'Domain / CIP',
+        prompt: 'A partner’s Net Eligible Sales fall after a post-payout return, and the partner drops from Silver (4%) to Bronze (2%). The clawback must be calculated as:',
+        options: {
+          A: 'Return value × 4%',
+          B: 'Amount originally paid − (revised net sales × 2%)',
+          C: 'Return value × 2%',
+          D: 'No clawback, because the rebate was already paid in good faith'
+        },
+        correct: 'B',
+        whyRight: 'Tier-drop clawback = amount originally paid minus revised entitlement at the NEW tier: paid − (revised net sales × 2%). Recompute the whole entitlement, then recover the difference.',
+        whyTrap: 'A (return × 4%) and C (return × 2%) both price only the returned dollars and miss repricing every surviving dollar from 4% to 2% (a $900 under-recovery in Q18).'
+      },
+      {
+        id: 'Q4', tag: 'Excel',
+        prompt: 'In Excel, =SUM(B2:B10) returns 0 even though B2:B10 visibly shows 10, 5, 20. The most likely cause and fix are:',
+        options: {
+          A: 'Range too large; shorten the range',
+          B: 'Cells are text ("QTY: 5 pcs", "$950"); convert with VALUE/SUBSTITUTE or Text-to-Columns, then SUM',
+          C: 'Calculation is manual; press F9 permanently and move on',
+          D: 'Column B needs currency formatting; formatting fixes stored text'
+        },
+        correct: 'B',
+        whyRight: 'SUM ignores text. "QTY: 5 pcs", "$950", "350" are stored as text, so =SUM(B2:B10) = 0. Convert with VALUE(SUBSTITUTE(...)) or Text-to-Columns, then SUM.',
+        whyTrap: 'D formatting never converts stored text; C F9 recalculates the same text faster; A range size is irrelevant. Classic interviewer trap #1.'
+      },
+      {
+        id: 'Q5', tag: 'Excel',
+        prompt: 'Which formula returns the approved contract price for the SKU in A2, or the text "UNMAPPED" if the SKU is not in the master?',
+        options: {
+          A: '=VLOOKUP(A2, Master!$A:$B, 2, TRUE)',
+          B: '=XLOOKUP(A2, Master!$A:$A, Master!$F:$F, "UNMAPPED", 0)',
+          C: '=INDEX(A2, MATCH("UNMAPPED", Master!$A:$A, 0))',
+          D: '=IF(A2="SKU-NT-999", 0, VLOOKUP(A2, Master!$A:$F, 6, FALSE))'
+        },
+        correct: 'B',
+        whyRight: '=XLOOKUP(A2, Master!$A:$A, Master!$F:$F, "UNMAPPED", 0) — exact match (0), returns "UNMAPPED" instead of #N/A, locked ranges ($), and no column-index brittleness.',
+        whyTrap: 'A uses TRUE (approximate) — returns nearest lower match, silently wrong on SKU-NT-999. D hard-codes one bad SKU and returns $0. C looks up the wrong value.'
+      },
+      {
+        id: 'Q6', tag: 'Excel',
+        prompt: 'Net eligible sales are in cell H2. Which formula gives the RETROACTIVE rebate under CIP-2026-Q1 (2% to $50,000; 4% to $100,000; 6% above $100,000.01), applied to the full amount?',
+        options: {
+          A: '=H2*IF(H2>=100000.01,0.06,IF(H2>=50000.01,0.04,0.02))',
+          B: '=H2*0.02 + H2*0.04 + H2*0.06',
+          C: '=IF(H2>=100000.01,H2*0.06,0)',
+          D: '=MIN(H2,50000)*0.02+MAX(MIN(H2,100000)-50000,0)*0.04+MAX(H2-100000,0)*0.06'
+        },
+        correct: 'A',
+        whyRight: 'Picks ONE rate from the achieved tier and applies it to ALL of H2 — retroactive. Boundaries (>=100000.01 / >=50000.01) match CIP-2026-Q1 exactly.',
+        whyTrap: 'D is the INCREMENTAL formula — correct maths, wrong question. B sums all three rates (12%). C pays nothing below Gold.'
+      },
+      {
+        id: 'Q7', tag: 'SQL (PostgreSQL)',
+        prompt: 'Which PostgreSQL query correctly totals Net Eligible Sales (SALE positive, RETURN negative) from partner_pos_submissions?',
+        options: {
+          A: 'SELECT SUM(reported_qty) FROM partner_pos_submissions;',
+          B: "SELECT SUM(CASE WHEN tx_type='SALE' THEN reported_qty*reported_unit_price WHEN tx_type='RETURN' THEN -reported_qty*reported_unit_price END) FROM partner_pos_submissions;",
+          C: "SELECT SUM(reported_qty*reported_unit_price) FROM partner_pos_submissions WHERE tx_type IN ('SALE','RETURN');",
+          D: "SELECT SUM(reported_qty*reported_unit_price) FROM partner_pos_submissions WHERE tx_type='SALE';"
+        },
+        correct: 'B',
+        whyRight: 'Sign-aware CASE — SALE adds qty × price, RETURN subtracts it — the only option that nets returns against sales in the tier base.',
+        whyTrap: 'C sums RETURN lines as positive (inflates base). D ignores returns entirely. A sums units, not dollars.'
+      },
+      {
+        id: 'Q8', tag: 'SQL (PostgreSQL)',
+        prompt: 'Horizon uploaded INV-2026-8809 in BATCH-2026-04A (10:00) and again in BATCH-2026-04B (16:30). Which query finds such duplicates across partner_pos_submissions?',
+        options: {
+          A: "SELECT invoice_id FROM partner_pos_submissions WHERE batch_id='BATCH-2026-04B';",
+          B: 'SELECT invoice_id, COUNT(*) FROM partner_pos_submissions GROUP BY invoice_id HAVING COUNT(*)>1;',
+          C: 'SELECT DISTINCT invoice_id FROM partner_pos_submissions;',
+          D: 'SELECT * FROM partner_pos_submissions ORDER BY submitted_at DESC LIMIT 1;'
+        },
+        correct: 'B',
+        whyRight: 'GROUP BY invoice_id HAVING COUNT(*) > 1 finds every invoice_id submitted more than once, regardless of batch — catches INV-2026-8809 across BATCH-2026-04A and 04B.',
+        whyTrap: 'A lists one batch (no duplication test). C DISTINCT hides dupes. D shows latest row only.'
+      },
+      {
+        id: 'Q9', tag: 'Power BI / DAX',
+        prompt: 'Which DAX measure safely computes SLA Compliance % (= On-Time lines / Total lines) with no DIV/0! error?',
+        options: {
+          A: 'SLA % = CALCULATE(COUNTROWS(POS), POS[SLAStatus]="On-Time") / COUNTROWS(POS)',
+          B: 'SLA % = DIVIDE(CALCULATE(COUNTROWS(POS), POS[SLAStatus]="On-Time"), COUNTROWS(POS))',
+          C: 'SLA % = SUM(POS[OnTimeFlag])',
+          D: 'SLA % = AVERAGE(POS[SubmittedDate])'
+        },
+        correct: 'B',
+        whyRight: 'DIVIDE(numerator, denominator) returns BLANK on zero denominator instead of erroring the whole visual — demo-safe on empty months/partners.',
+        whyTrap: 'A plain "/" throws #DIV/0! when COUNTROWS(POS) = 0. C returns a count, not a %. D averages dates.'
+      },
+      {
+        id: 'Q10', tag: 'Power BI / DAX',
+        prompt: 'A card must show Apex’s Net Eligible Sales only for eligible SALE lines in the selected month. The correct measure pattern is:',
+        options: {
+          A: '= SUM(POS[Amount]) with a visual-level filter typed by hand',
+          B: 'Net Eligible Sales = CALCULATE(SUM(POS[NetAmount]), POS[PartnerID]="CUST-101", POS[Eligible]="Y", POS[TxType]="SALE")',
+          C: 'Net Eligible Sales = SUMX(POS, POS[PartnerID])',
+          D: 'Net Eligible Sales = TOTALYTD(SUM(POS[Amount]), POS[TxDate]) with no filters'
+        },
+        correct: 'B',
+        whyRight: 'CALCULATE resets filter context in the measure itself: Apex only (CUST-101), eligible only, SALE only, within the selected month.',
+        whyTrap: 'A hand-typed visual filter breaks reuse/slicing. D TOTALYTD changes time grain instead of filtering.'
+      }
+    ];
+
+    const PART_B = [
+      {
+        id: 'Q11',
+        title: 'Q11 — Excel: Chargeback Credit per Line (Chargeback_Calc!G2:H5)',
+        prompt: 'Grid Chargeback_Calc (headers row 1): A=SKU_ID, B=Qty_Sold, C=Wholesale_Unit, D=Contract_Unit, E=Claimed_Contract, F=Tx_Type, G=Approved_Chargeback, H=Overclaim_Rejected.\nRows 2–5: (2) SKU-NT-202 | 100 | 350 | 300 | 280 | SALE; (3) SKU-NT-101 | 80 | 950 | 850 | 820 | SALE; (4) SKU-NT-202 | 5 | 350 | 300 | 300 | RETURN; (5) SKU-NT-999 | 10 | 900 | (blank) | 800 | SALE.\nWrite G2 (approved credit for SALE only, 0 for RETURN, "CHECK" if D2 blank) and H2 (overclaim rejected per unit × qty, floored at 0, SALE only).',
+        placeholder: '=IF(D2="","CHECK", ...)\n=IF(F2<>"SALE",0, ...)',
+        solution: `G2 (copy down G2:G5):
+=IF(D2="","CHECK",IF(F2<>"SALE",0,(C2-D2)*B2))
+
+H2 (copy down H2:H5):
+=IF(F2<>"SALE",0,MAX((D2-E2),0)*B2)`,
+        notes: 'Expected: Row 2 G2=$5,000, H2=$2,000; Row 3 G3=$8,000, H3=$2,400; Row 4 G4=0, H4=0; Row 5 G5="CHECK", H5=0. Trap avoided: using Claimed_Contract (E) in G would overpay.',
+        rubric: [
+          { label: 'Checks blank Contract_Unit -> "CHECK" & non-SALE -> 0', pts: 2 },
+          { label: 'Exact cell coordinates (C2-D2)*B2 & MAX((D2-E2),0)*B2', pts: 1 },
+          { label: 'Correct expected values ($5,000 / $8,000 / CHECK)', pts: 1 }
+        ]
+      },
+      {
+        id: 'Q12',
+        title: 'Q12 — Excel: Condition One Messy POS Row + SLA Flag (POS_Raw!G2:J2)',
+        prompt: 'Grid POS_Raw row 2: A2="  metro   wholesale ", B2="sku-nt-202", C2="14/04/2026", D2="QTY: 5 pcs", E2="350", F2=2026-04-08.\nWrite G2 (clean UPPER+TRIM partner), H2 (numeric qty from D2), I2 (true Excel date from C2 that cannot swap DD/MM), J2 ("Late" if F2 > 5th of month else "On-Time"). State why DATEVALUE alone is unsafe.',
+        placeholder: 'G2: =...\nH2: =...\nI2: =...\nJ2: =...\nWhy DATEVALUE unsafe: ...',
+        solution: `G2: =TRIM(UPPER(A2))  -> METRO WHOLESALE
+H2: =VALUE(TRIM(SUBSTITUTE(SUBSTITUTE(D2,"QTY:",""),"pcs","")))  -> 5
+I2: =DATE(VALUE(INDEX(TEXTSPLIT(C2,"/"),3)),VALUE(INDEX(TEXTSPLIT(C2,"/"),2)),VALUE(INDEX(TEXTSPLIT(C2,"/"),1)))  -> 2026-04-14
+J2: =IF(F2>DATE(YEAR(F2),MONTH(F2),5),"Late","On-Time")  -> "Late" (3 days late)`,
+        notes: 'Why DATEVALUE is unsafe: DATEVALUE uses system/workbook locale. For "04/05/2026" it silently swaps month & day, landing the sale in the wrong incentive period.',
+        rubric: [
+          { label: 'TRIM(UPPER) & VALUE(SUBSTITUTE(...)) strip text to numeric', pts: 2 },
+          { label: 'Explicit DATE(TEXTSPLIT) + 5th-of-month SLA IF formula', pts: 1 },
+          { label: 'Explains DATEVALUE locale day/month swap risk', pts: 1 }
+        ]
+      },
+      {
+        id: 'Q13',
+        title: 'Q13 — PostgreSQL: Net Eligible Sales & Tier by Partner (CIP-2026-Q1)',
+        prompt: 'Using partner_pos_submissions and incentive_tiers, write one PostgreSQL query returning per partner_id: partner_id, net_eligible_sales (SALE positive, RETURN negative), matched tier_name, and retroactive_rebate = net × rebate_pct. Restrict to program_id = \'CIP-2026-Q1\' and Q1 2026 (2026-01-01 to 2026-03-31). Order by net_eligible_sales DESC.',
+        placeholder: 'WITH net AS (\n  SELECT partner_id, ...\n)\nSELECT ...',
+        solution: `WITH net AS (
+    SELECT partner_id,
+           SUM(CASE WHEN tx_type = 'SALE'
+                    THEN reported_qty * reported_unit_price
+                    WHEN tx_type = 'RETURN'
+                    THEN -reported_qty * reported_unit_price
+                    END) AS net_eligible_sales
+    FROM partner_pos_submissions
+    WHERE tx_date BETWEEN '2026-01-01' AND '2026-03-31'
+    GROUP BY partner_id
+)
+SELECT n.partner_id,
+       n.net_eligible_sales,
+       t.tier_name,
+       n.net_eligible_sales * t.rebate_pct AS retroactive_rebate
+FROM net n
+JOIN incentive_tiers t
+  ON n.net_eligible_sales BETWEEN t.min_net_sales AND t.max_net_sales
+ AND t.program_id = 'CIP-2026-Q1'
+ORDER BY n.net_eligible_sales DESC;`,
+        notes: 'Trap avoided: joining incentive_tiers BEFORE aggregating causes row-grain fan-out; omitting CASE on RETURN inflates the tier base.',
+        rubric: [
+          { label: 'Aggregates first in CTE with sign-aware CASE (SALE + / RETURN -)', pts: 2 },
+          { label: 'Range-joins incentive_tiers on BETWEEN + program_id', pts: 1 },
+          { label: 'Filters Q1 2026 dates & orders DESC', pts: 1 }
+        ]
+      },
+      {
+        id: 'Q14',
+        title: 'Q14 — PostgreSQL: Approved vs Claimed Chargebacks (Apex / CUST-101)',
+        prompt: 'Using sap_invoices joined to product_master, write one PostgreSQL query for partner CUST-101, tx_type=\'SALE\', returning per sku_id: sku_id, units_sold (SUM shipped_qty), approved_chargeback = SUM((wholesale_price − contract_price) × shipped_qty), and avg_wholesale. Exclude SKUs where contract_price >= wholesale_price. Group by sku_id.',
+        placeholder: 'SELECT s.sku_id, ...\nFROM sap_invoices s\nJOIN product_master m ...',
+        solution: `SELECT s.sku_id,
+       SUM(s.shipped_qty) AS units_sold,
+       SUM((m.wholesale_price - m.contract_price) * s.shipped_qty)
+           AS approved_chargeback,
+       AVG(m.wholesale_price) AS avg_wholesale
+FROM sap_invoices s
+JOIN product_master m
+  ON m.sku_id = s.sku_id
+WHERE s.partner_id = 'CUST-101'
+  AND s.tx_type = 'SALE'
+  AND m.contract_price < m.wholesale_price
+GROUP BY s.sku_id
+ORDER BY s.sku_id;`,
+        notes: 'Uses product_master approved contract_price — never a partner-claimed price. SKU-NT-101 = $100/unit gap; SKU-NT-202 = $50/unit gap.',
+        rubric: [
+          { label: 'Approved gap (wholesale - contract) × shipped_qty, never claimed', pts: 2 },
+          { label: 'Filters CUST-101, SALE, contract_price < wholesale_price', pts: 1 },
+          { label: 'Correct GROUP BY s.sku_id & aggregates', pts: 1 }
+        ]
+      },
+      {
+        id: 'Q15',
+        title: 'Q15 — PostgreSQL: Duplicate & Unmapped POS Audit',
+        prompt: 'Write two PostgreSQL statements: (a) every invoice_id appearing >1 time in partner_pos_submissions with row_count and batch_ids; (b) every row whose UPPER(TRIM(sku_id)) has no match in product_master using an anti-join (not NOT IN).',
+        placeholder: '-- (a) Duplicates\nSELECT invoice_id, ...\n\n-- (b) Unmapped SKUs\nSELECT p.submission_id, ...',
+        solution: `-- (a) Duplicates
+SELECT invoice_id,
+       COUNT(*) AS row_count,
+       STRING_AGG(DISTINCT batch_id, ', ' ORDER BY batch_id) AS batch_ids
+FROM partner_pos_submissions
+GROUP BY invoice_id
+HAVING COUNT(*) > 1
+ORDER BY invoice_id;
+
+-- (b) Unmapped SKUs (Anti-Join)
+SELECT p.submission_id, p.invoice_id, p.sku_id, p.partner_id
+FROM partner_pos_submissions p
+LEFT JOIN product_master m
+  ON UPPER(TRIM(p.sku_id)) = UPPER(TRIM(m.sku_id))
+WHERE m.sku_id IS NULL
+ORDER BY p.submission_id;`,
+        notes: 'Catches Horizon INV-2026-8809 (BATCH-2026-04A, BATCH-2026-04B) and Vertex SKU-NT-999. Why not NOT IN: a single NULL in subquery makes NOT IN return 0 rows.',
+        rubric: [
+          { label: 'GROUP BY invoice_id HAVING COUNT(*)>1 + STRING_AGG', pts: 2 },
+          { label: 'LEFT JOIN ... WHERE m.sku_id IS NULL with UPPER(TRIM)', pts: 1 },
+          { label: 'Explains why NOT IN fails silently on NULLs', pts: 1 }
+        ]
+      }
+    ];
+
+    const PART_C = [
+      {
+        id: 'Q16',
+        title: 'Q16. Retroactive vs Incremental Rebate ($140,000 Net Eligible Sales)',
+        prompt: 'CIP-2026-Q1 tiers: 0–50k = 2%; 50k–100k = 4%; 100k+ = 6%. Partner Net Eligible Sales = $140,000.',
+        inputs: [
+          { key: 'q16a', label: '(a) Retroactive (all-dollar) Rebate ($)', expected: 8400, placeholder: 'e.g. 8400' },
+          { key: 'q16b', label: '(b) Incremental (marginal-bracket) Rebate ($)', expected: 5400, placeholder: 'e.g. 5400' }
+        ],
+        workings: `(a) Retroactive: $140,000 is in Gold (> $100,000.01) → 6% on ALL dollars = $140,000 × 6% = $8,400.00.
+(b) Incremental: ($50,000 × 2% = $1,000) + ($50,000 × 4% = $2,000) + ($40,000 × 6% = $2,400) = $5,400.00 (effective 3.86%).
+(c) Variance = $8,400 − $5,400 = $3,000.00 (contract-wording / method-mismatch failure). Note: Apex Q1 ($120,000) has the exact same $3,000 variance ($7,200 vs $4,200).`
+      },
+      {
+        id: 'Q17',
+        title: 'Q17. Chargeback Credit Memo (80 × SKU-NT-101)',
+        prompt: 'Wholesale = $950/unit. Approved NIT Contract (CON-NIT-2026) = $850/unit. Partner claims $820/unit.',
+        inputs: [
+          { key: 'q17a', label: '(a) Approved Chargeback Credit Memo ($)', expected: 8000, placeholder: 'e.g. 8000' },
+          { key: 'q17b', label: '(b) Rejected Overclaim Amount ($)', expected: 2400, placeholder: 'e.g. 2400' }
+        ],
+        workings: `(a) Approved Credit Memo = ($950 − $850) × 80 = $100 × 80 = $8,000.00 (Credit Memo in partner's favour).
+(b) Claimed = ($950 − $820) × 80 = $10,400.00 → Rejected Overclaim = $10,400 − $8,000 = $2,400.00 ($30/unit gap).
+(c) Issue Credit Memo for $8,000 and reject $2,400 in writing citing CON-NIT-2026 ($850).`
+      },
+      {
+        id: 'Q18',
+        title: 'Q18. Tier-Drop Clawback (Paid $3,600 Silver → $45,000 Returns)',
+        prompt: 'Partner was paid $3,600 (4% Silver on $90,000). Later returns of $45,000 reduce Net Eligible Sales to $45,000 (2% Bronze).',
+        inputs: [
+          { key: 'q18a', label: '(a) Revised Entitlement at Bronze 2% ($)', expected: 900, placeholder: 'e.g. 900' },
+          { key: 'q18b', label: '(b) Clawback Due / Debit Memo ($)', expected: 2700, placeholder: 'e.g. 2700' }
+        ],
+        workings: `(a) Revised Entitlement = $45,000 × 2% (Bronze) = $900.00.
+(b) Clawback Due (Debit Memo in NovaTech's favour) = $3,600 − $900 = $2,700.00.
+(c) Trap: "4% × $45,000 = $1,800" misses repricing the surviving $45,000 from 4% to 2%, under-recovering by $900.00 ($2,700 − $1,800).`
+      },
+      {
+        id: 'Q19',
+        title: 'Q19. 3-Way Match Payable & Blocked Variance',
+        prompt: 'PO = 200 units @ $110. GRN = 180 units received intact. Supplier Invoice = 200 units @ $115.',
+        inputs: [
+          { key: 'q19a', label: '(a) Approved Payable Amount ($)', expected: 19800, placeholder: 'e.g. 19800' },
+          { key: 'q19b', label: '(b) Total Blocked Variance ($)', expected: 3200, placeholder: 'e.g. 3200' }
+        ],
+        workings: `(a) Approved Payable = matched GRN qty × PO price = 180 × $110 = $19,800.00.
+(b) Invoice Total = 200 × $115 = $23,000.00 → Blocked Variance = $23,000 − $19,800 = $3,200.00.
+(c) Decomposition: Qty variance = (200 − 180) × $110 = $2,200.00; Price variance = ($115 − $110) × 200 = $1,000.00. ($2,200 + $1,000 = $3,200 ✓).`
+      },
+      {
+        id: 'Q20',
+        title: 'Q20. Margin Erosion % after Chargeback (SKU-NT-202, 100 units)',
+        prompt: 'Wholesale = $350, COGS = $220, Approved Contract = $300 (CON-NIT-2026). Enter percentages to 2 decimal places (without % sign).',
+        inputs: [
+          { key: 'q20a', label: '(a) Gross Margin % at Wholesale (%)', expected: 37.14, placeholder: 'e.g. 37.14' },
+          { key: 'q20b', label: '(b) Realized Margin % on $300 Price (%)', expected: 26.67, placeholder: 'e.g. 26.67' }
+        ],
+        workings: `(a) Wholesale GM % = ($350 − $220) / $350 = $130 / $350 = 37.14% ($13,000 margin on $35,000).
+(b) Realized GM % on $300 realized price = ($300 − $220) / $300 = $80 / $300 = 26.67% (or $8,000 / $35,000 = 22.86% of original wholesale billings).
+(c) Margin Erosion = 37.14% − 26.67% = 10.48 percentage points = 1,048 bps ($5,000 chargeback cost).`
+      }
+    ];
+
+    const PART_D = [
+      {
+        id: 'Q21',
+        title: 'Q21. "Dashboard shows Apex at Gold tier, but Finance says rebate accrual is overstated by $3,000 — find it in 10 minutes."',
+        prompt: 'State which two rebate methods you recompute, on which sales base ($120,000), and what you show Finance.',
+        modelAnswer: '1. Freeze the payout run and take the exact Net Eligible Sales base ($120,000 clean Sell-Out for Apex Q1).\n2. Recompute BOTH methods on $120,000: Retroactive (6% Gold) = $7,200; Incremental ($50k×2% + $50k×4% + $20k×6%) = $4,200.\n3. The $3,000 difference matches Finance exactly — the dashboard used retroactive math on an incremental contract.\n4. Show Finance a 1-row bridge ($7,200 accrued vs $4,200 due = $3,000 true-up) and lock the method in DAX/Excel with Commercial Ops sign-off before Gold payouts.',
+        rubric: [
+          { label: 'Both methods recomputed (Retroactive vs Incremental)', pts: 2 },
+          { label: 'Same $120,000 Net Eligible Sales base', pts: 2 },
+          { label: '$7,200 vs $4,200 = $3,000 bridge quantified', pts: 2 },
+          { label: 'Accrual true-up shown to Finance', pts: 1 },
+          { label: 'Named preventive control (lock method + sign-off)', pts: 1 }
+        ]
+      },
+      {
+        id: 'Q22',
+        title: 'Q22. "Metro Wholesale’s POS arrives with text quantities, mixed dates, and padded names every month, worst FPY — fix this week, escalate what?"',
+        prompt: 'Cover concrete Excel/SQL conditioning fixes, FPY/SLA tracking, and commercial escalation.',
+        modelAnswer: 'This week: TRIM/UPPER partner & SKU, VALUE(SUBSTITUTE) for "QTY: 5 pcs", DATE(TEXTSPLIT) for DD/MM/YYYY instead of DATEVALUE, XLOOKUP with "UNMAPPED" quarantine, dedupe on invoice_id, and 5th-of-month SLA flag (Metro 8th = Late). In SQL: anti-join unmapped audit + sign-aware SUM(CASE).\nCommercially escalate: locked partner template with validation, 5th-of-month SLA, and holding tier payout if FPY chronically fails — fix at source, not monthly Excel heroics.',
+        rubric: [
+          { label: 'Concrete Excel/SQL conditioning fixes (TRIM, VALUE, DATE, anti-join)', pts: 3 },
+          { label: 'FPY & SLA % quantified and tracked weekly', pts: 2 },
+          { label: 'Partner template + SLA escalation commercially', pts: 2 },
+          { label: 'Source fix prioritized over manual cleanup', pts: 1 }
+        ]
+      },
+      {
+        id: 'Q23',
+        title: 'Q23. "Partner claims $820 vs approved $850 on SKU-NT-101, threatens to withhold full payment — respond?"',
+        prompt: 'State what you pay, what you block, what documents evidence each, and how you de-escalate.',
+        modelAnswer: 'Stay factual and split the invoice on 80 units: approved chargeback = ($950 − $850) × 80 = $8,000 Credit Memo in partner’s favour under CON-NIT-2026. Claimed = $10,400, so reject the $2,400 overclaim ($30/unit) in writing citing the signed $850 contract price.\nUndisputed balance remains payable on normal terms. Offer same-day POS review, and escalate to Commercial Ops lead + Finance before any goodwill exception.',
+        rubric: [
+          { label: 'Pays approved $8,000 only', pts: 3 },
+          { label: 'Blocks/rejects $2,400 ($30/unit) explicitly', pts: 2 },
+          { label: 'Names Credit Memo + written rejection as evidence', pts: 2 },
+          { label: 'De-escalation + escalation path, no unauthorized concession', pts: 1 }
+        ]
+      },
+      {
+        id: 'Q24',
+        title: 'Q24. "Horizon’s duplicates doubled one April invoice; month-end pack already circulated — correction order?"',
+        prompt: 'Give your contain → correct → restate → communicate → control sequence in exact order.',
+        modelAnswer: '1. Contain: freeze April POS processing, snapshot BATCH-2026-04A/B, quantify INV-2026-8809 (20 × SKU-NT-305 @ $90 = $1,800 doubled).\n2. Correct: dedupe keeping deterministic submission (DISTINCT ON invoice_id), restate April Net Eligible Sales, FPY, and reverse accrual on phantom $1,800.\n3. Restate: reissue pack pages labeled "Restated" with old→new bridge.\n4. Communicate same day: what doubled, $1,800 impact, confirm no payout was made on duplicate.\n5. Control: unique constraint/validation on invoice_id + monthly duplicate audit.',
+        rubric: [
+          { label: 'Exact order: contain → correct → restate → communicate', pts: 3 },
+          { label: '$1,800 / INV-2026-8809 quantified with dedupe', pts: 3 },
+          { label: 'No payout on duplicate explicitly stated', pts: 1 },
+          { label: 'Preventive ingestion control (unique check)', pts: 1 }
+        ]
+      },
+      {
+        id: 'Q25',
+        title: 'Q25. "Hardest data-quality or stakeholder conflict — $/% impact, proof of root cause, recurrence control?"',
+        prompt: 'Use STAR + Control (S-T-A-R-C) with quantified $/% impact, reproducible proof, and prevention.',
+        modelAnswer: 'Situation: Month-end Gold-tier accrual overstated by $3,000 (2.5% of $120k eligible sales), Finance & Sales quoting different numbers.\nAction: Froze payout, recomputed retroactive ($7,200) vs incremental ($4,200) on identical $120k base, proved method mismatch via bridge table.\nResult: $3,000 accrual true-up booked pre-payout, partner paid contracted $4,200, zero clawback needed.\nControl: Mandatory method field on CIP, locked formula, pre-payout Finance + Commercial Ops sign-off.',
+        rubric: [
+          { label: 'Real quantified example in $ or %', pts: 3 },
+          { label: 'Reproducible proof (formula/query/bridge)', pts: 2 },
+          { label: 'Stakeholder alignment/handling shown', pts: 2 },
+          { label: 'Specific preventive control added', pts: 1 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const state = {
+      mcqSelected: {},     // { Q1: 'A', ... }
+      mcqRevealed: {},     // { Q1: true, ... }
+      partBChecked: {},    // { 'Q11-0': true, ... }
+      partBRevealed: {},   // { Q11: true, ... }
+      mathValues: {},      // { q16a: '8400', ... }
+      mathChecked: {},     // { Q16: true, ... }
+      partDChecked: {},    // { 'Q21-0': true, ... }
+      examSubmitted: false
+    };
+
+    // =========================================================================
+    // 60-MINUTE EXAM TIMER
+    // =========================================================================
+    let examSecs = 3600;
+    let examInterval = null;
+
+    function renderExamTimer() {
+      const m = String(Math.floor(examSecs / 60)).padStart(2, '0');
+      const s = String(examSecs % 60).padStart(2, '0');
+      const disp = document.getElementById('exam-timer-display');
+      const dot = document.getElementById('exam-timer-dot');
+      if (disp) {
+        disp.textContent = `${m}:${s}`;
+        disp.classList.remove('text-amber-600', 'dark:text-amber-400', 'text-red-600', 'dark:text-red-400');
+        if (examSecs <= 180) disp.classList.add('text-red-600', 'dark:text-red-400');
+        else if (examSecs <= 600) disp.classList.add('text-amber-600', 'dark:text-amber-400');
+      }
+      if (dot) {
+        dot.className = `w-2.5 h-2.5 rounded-full ${examInterval ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`;
+      }
+    }
+
+    document.getElementById('exam-timer-start')?.addEventListener('click', () => {
+      if (examInterval || examSecs <= 0) return;
+      examInterval = setInterval(() => {
+        if (examSecs > 0) {
+          examSecs--;
+          renderExamTimer();
+        } else {
+          clearInterval(examInterval);
+          examInterval = null;
+          renderExamTimer();
+        }
+      }, 1000);
+      renderExamTimer();
+    });
+
+    document.getElementById('exam-timer-pause')?.addEventListener('click', () => {
+      if (examInterval) {
+        clearInterval(examInterval);
+        examInterval = null;
+        renderExamTimer();
+      }
+    });
+
+    document.getElementById('exam-timer-reset')?.addEventListener('click', () => {
+      if (examInterval) {
+        clearInterval(examInterval);
+        examInterval = null;
+      }
+      examSecs = 3600;
+      renderExamTimer();
+    });
+
+    // =========================================================================
+    // RENDER PART A (MCQs)
+    // =========================================================================
+    function renderMCQs() {
+      const instant = document.getElementById('instant-mode-toggle')?.checked ?? true;
+      const container = document.getElementById('mcq-container');
+      if (!container) return;
+
+      container.innerHTML = MCQS.map((q) => {
+        const chosen = state.mcqSelected[q.id];
+        const showFeedback = Boolean(state.mcqRevealed[q.id] || state.examSubmitted);
+
+        const optionsHtml = Object.entries(q.options).map(([key, text]) => {
+          const isChosen = chosen === key;
+          const isCorrect = q.correct === key;
+          let cls = 'border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-400 dark:hover:border-blue-500 text-slate-800 dark:text-zinc-200';
+          if (showFeedback) {
+            if (isCorrect) {
+              cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200';
+            } else if (isChosen && !isCorrect) {
+              cls = 'border-red-500 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200';
+            }
+          } else if (isChosen) {
+            cls = 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200';
+          }
+
+          return `
+            <button type="button" data-mcq="${q.id}" data-opt="${key}"
+              class="mcq-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs md:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${cls}">
+              <span class="font-mono font-bold shrink-0 mt-0.5">${key}.</span>
+              <span class="font-mono-safe">${escapeHtml(text)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = showFeedback && chosen ? `
+          <div class="mt-3 p-3 rounded-xl text-xs space-y-1 border ${chosen === q.correct ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-amber-50/80 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200'}">
+            <div class="font-bold">${chosen === q.correct ? 'Correct (+1 pt)' : `Incorrect — Correct option is ${q.correct}`}</div>
+            <div><strong>Why right:</strong> ${escapeHtml(q.whyRight)}</div>
+            <div><strong>Trap avoided:</strong> ${escapeHtml(q.whyTrap)}</div>
+          </div>
+        ` : '';
+
+        return `
+          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 md:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">${q.id}</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-[11px] font-medium text-slate-600 dark:text-zinc-400">${q.tag}</span>
+            </div>
+            <p class="text-sm font-medium text-slate-900 dark:text-zinc-100 leading-relaxed">${escapeHtml(q.prompt)}</p>
+            <div class="space-y-2">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.mcq-opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-mcq');
+          const opt = btn.getAttribute('data-opt');
+          state.mcqSelected[qid] = opt;
+          if (instant) state.mcqRevealed[qid] = true;
+          renderMCQs();
+          recalcScores();
+        });
+      });
+    }
+
+    document.getElementById('instant-mode-toggle')?.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        Object.keys(state.mcqSelected).forEach((k) => { state.mcqRevealed[k] = true; });
+      }
+      renderMCQs();
+      recalcScores();
+    });
+
+    // =========================================================================
+    // RENDER PART B (Excel & SQL Scratchpads)
+    // =========================================================================
+    function renderPartB() {
+      const container = document.getElementById('part-b-container');
+      if (!container) return;
+
+      container.innerHTML = PART_B.map((q) => {
+        const rubricHtml = q.rubric.map((r, idx) => `
+          <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-zinc-300 cursor-pointer">
+            <input type="checkbox" class="part-b-check rounded text-blue-600" data-key="${q.id}-${idx}" data-pts="${r.pts}" ${state.partBChecked[`${q.id}-${idx}`] ? 'checked' : ''} />
+            <span>${escapeHtml(r.label)} <span class="font-mono text-slate-400">(+${r.pts})</span></span>
+          </label>
+        `).join('');
+
+        return `
+          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 md:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm md:text-base font-bold text-slate-900 dark:text-zinc-100">${escapeHtml(q.title)}</h3>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 font-mono text-[11px] font-semibold">4 pts</span>
+            </div>
+            <p class="text-xs md:text-sm text-slate-600 dark:text-zinc-300 whitespace-pre-line leading-relaxed">${escapeHtml(q.prompt)}</p>
+            <textarea data-scratch="${q.id}" rows="4" placeholder="${escapeHtml(q.placeholder)}"
+              class="part-b-textarea w-full rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 p-3 font-mono text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-toggle-sol="${q.id}"
+                class="toggle-sol-btn px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors cursor-pointer">
+                Reveal Model Solution &amp; Rubric
+              </button>
+            </div>
+            <div id="sol-${q.id}" class="hidden rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-4 space-y-3">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1.5">Model Solution</div>
+                <pre class="bg-slate-900 text-slate-100 dark:bg-zinc-900 border border-slate-800 rounded-lg p-3 overflow-x-auto font-mono text-xs leading-relaxed">${escapeHtml(q.solution)}</pre>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-zinc-400"><strong>Key Check:</strong> ${escapeHtml(q.notes)}</p>
+              <div class="pt-2 border-t border-slate-200 dark:border-zinc-800 space-y-1.5">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Self-Check Rubric (4 pts)</div>
+                ${rubricHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.toggle-sol-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-toggle-sol');
+          const el = document.getElementById(`sol-${qid}`);
+          const isHidden = el?.classList.toggle('hidden');
+          btn.textContent = isHidden ? 'Reveal Model Solution & Rubric' : 'Hide Model Solution & Rubric';
+          state.partBRevealed[qid] = true;
+          recalcScores();
+        });
+      });
+
+      container.querySelectorAll('.part-b-textarea').forEach((ta) => {
+        ta.addEventListener('input', () => recalcScores());
+      });
+
+      container.querySelectorAll('.part-b-check').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          state.partBChecked[cb.getAttribute('data-key')] = cb.checked;
+          recalcScores();
+        });
+      });
+    }
+
+    // =========================================================================
+    // RENDER PART C (Commercial Math Auto-Graded)
+    // =========================================================================
+    function parseNumericInput(raw) {
+      if (raw === null || raw === undefined) return NaN;
+      const cleaned = String(raw).replace(/[$,%\s]/g, '');
+      if (!cleaned) return NaN;
+      return Number(cleaned);
+    }
+
+    function isMathMatch(val, expected) {
+      const n = parseNumericInput(val);
+      if (Number.isNaN(n)) return false;
+      return Math.abs(n - expected) <= 0.02;
+    }
+
+    function renderPartC() {
+      const container = document.getElementById('part-c-container');
+      if (!container) return;
+
+      container.innerHTML = PART_C.map((q) => {
+        const inputsHtml = q.inputs.map((inp) => `
+          <div class="space-y-1">
+            <label for="input-${inp.key}" class="block text-xs font-medium text-slate-700 dark:text-zinc-300">${escapeHtml(inp.label)}</label>
+            <div class="flex items-center gap-2">
+              <input id="input-${inp.key}" type="text" inputmode="decimal" data-math-key="${inp.key}" data-expected="${inp.expected}" data-q="${q.id}"
+                value="${escapeHtml(state.mathValues[inp.key] || '')}" placeholder="${escapeHtml(inp.placeholder)}"
+                class="math-input w-full rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 px-3 py-2 font-mono text-sm text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <span id="badge-${inp.key}" class="shrink-0 text-xs font-mono font-bold px-2 py-1 rounded-lg hidden"></span>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 md:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm md:text-base font-bold text-slate-900 dark:text-zinc-100">${escapeHtml(q.title)}</h3>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 font-mono text-[11px] font-semibold">6 pts</span>
+            </div>
+            <p class="text-xs md:text-sm text-slate-600 dark:text-zinc-300">${escapeHtml(q.prompt)}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${inputsHtml}</div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" data-check-math="${q.id}"
+                class="check-math-btn px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+                Check ${q.id}
+              </button>
+              <button type="button" data-toggle-work="${q.id}"
+                class="toggle-work-btn px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-medium hover:bg-slate-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer">
+                Reveal Step-by-Step Workings
+              </button>
+            </div>
+            <div id="work-${q.id}" class="hidden rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-3.5 text-xs text-slate-700 dark:text-zinc-300 whitespace-pre-line font-mono leading-relaxed">${escapeHtml(q.workings)}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.math-input').forEach((el) => {
+        el.addEventListener('input', () => {
+          const key = el.getAttribute('data-math-key');
+          state.mathValues[key] = el.value;
+          recalcScores();
+        });
+      });
+
+      container.querySelectorAll('.check-math-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-check-math');
+          gradeMathQuestion(qid);
+          recalcScores();
+        });
+      });
+
+      container.querySelectorAll('.toggle-work-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-toggle-work');
+          const el = document.getElementById(`work-${qid}`);
+          const isHidden = el?.classList.toggle('hidden');
+          btn.textContent = isHidden ? 'Reveal Step-by-Step Workings' : 'Hide Workings';
+        });
+      });
+    }
+
+    function gradeMathQuestion(qid) {
+      const q = PART_C.find((item) => item.id === qid);
+      if (!q) return;
+      state.mathChecked[qid] = true;
+      q.inputs.forEach((inp) => {
+        const inputEl = document.getElementById(`input-${inp.key}`);
+        const badge = document.getElementById(`badge-${inp.key}`);
+        if (!inputEl || !badge) return;
+        const ok = isMathMatch(inputEl.value, inp.expected);
+        badge.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-700', 'dark:bg-emerald-950', 'dark:text-emerald-300', 'bg-red-100', 'text-red-700', 'dark:bg-red-950', 'dark:text-red-300');
+        if (ok) {
+          badge.textContent = '✓ +3';
+          badge.classList.add('bg-emerald-100', 'text-emerald-700', 'dark:bg-emerald-950', 'dark:text-emerald-300');
+        } else {
+          badge.textContent = `✗ (${inp.expected})`;
+          badge.classList.add('bg-red-100', 'text-red-700', 'dark:bg-red-950', 'dark:text-red-300');
+        }
+      });
+    }
+
+    document.getElementById('check-all-math-btn')?.addEventListener('click', () => {
+      PART_C.forEach((q) => gradeMathQuestion(q.id));
+      recalcScores();
+    });
+
+    // =========================================================================
+    // RENDER PART D (90-Second Verbal Scenarios)
+    // =========================================================================
+    const scenarioTimers = {}; // { Q21: { secs: 90, interval: null } }
+
+    function renderPartD() {
+      const container = document.getElementById('part-d-container');
+      if (!container) return;
+
+      container.innerHTML = PART_D.map((q) => {
+        scenarioTimers[q.id] = { secs: 90, interval: null };
+        const rubricHtml = q.rubric.map((r, idx) => `
+          <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-zinc-300 cursor-pointer">
+            <input type="checkbox" class="part-d-check rounded text-blue-600" data-key="${q.id}-${idx}" data-pts="${r.pts}" />
+            <span>${escapeHtml(r.label)} <span class="font-mono text-slate-400">(+${r.pts})</span></span>
+          </label>
+        `).join('');
+
+        return `
+          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 md:p-5 shadow-xs space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-sm md:text-base font-bold text-slate-900 dark:text-zinc-100">${escapeHtml(q.title)}</h3>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 font-mono text-[11px] font-semibold self-start sm:self-auto shrink-0">8 pts</span>
+            </div>
+            <p class="text-xs md:text-sm text-slate-600 dark:text-zinc-300">${escapeHtml(q.prompt)}</p>
+
+            <!-- 90-Second Verbal Timer -->
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">90s Verbal Timer</span>
+                <span id="stimer-${q.id}" class="font-mono text-sm font-bold text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700">01:30</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-st-action="start" data-st-id="${q.id}" class="st-btn px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">Start</button>
+                <button type="button" data-st-action="pause" data-st-id="${q.id}" class="st-btn px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-medium cursor-pointer">Pause</button>
+                <button type="button" data-st-action="reset" data-st-id="${q.id}" class="st-btn px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-medium cursor-pointer">Reset</button>
+              </div>
+            </div>
+
+            <!-- Rubric Self-Check -->
+            <div class="rounded-xl border border-slate-200 dark:border-zinc-800 p-3 space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Rubric Self-Check (8 pts)</div>
+              ${rubricHtml}
+            </div>
+
+            <div>
+              <button type="button" data-toggle-model="${q.id}"
+                class="toggle-model-btn px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors cursor-pointer">
+                Reveal 90-Second Model Answer
+              </button>
+              <div id="model-${q.id}" class="hidden mt-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-3.5 text-xs text-slate-700 dark:text-zinc-300 whitespace-pre-line leading-relaxed">${escapeHtml(q.modelAnswer)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.st-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-st-id');
+          const action = btn.getAttribute('data-st-action');
+          const t = scenarioTimers[id];
+          const disp = document.getElementById(`stimer-${id}`);
+          if (!t || !disp) return;
+
+          const updateDisp = () => {
+            const m = String(Math.floor(t.secs / 60)).padStart(2, '0');
+            const s = String(t.secs % 60).padStart(2, '0');
+            disp.textContent = t.secs === 0 ? '00:00 (Time!)' : `${m}:${s}`;
+            disp.classList.toggle('text-red-600', t.secs <= 15);
+            disp.classList.toggle('dark:text-red-400', t.secs <= 15);
+          };
+
+          if (action === 'start') {
+            if (t.interval || t.secs <= 0) return;
+            t.interval = setInterval(() => {
+              if (t.secs > 0) {
+                t.secs--;
+                updateDisp();
+              } else {
+                clearInterval(t.interval);
+                t.interval = null;
+                updateDisp();
+              }
+            }, 1000);
+          } else if (action === 'pause') {
+            if (t.interval) { clearInterval(t.interval); t.interval = null; }
+          } else if (action === 'reset') {
+            if (t.interval) { clearInterval(t.interval); t.interval = null; }
+            t.secs = 90;
+            updateDisp();
+          }
+        });
+      });
+
+      container.querySelectorAll('.part-d-check').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          state.partDChecked[cb.getAttribute('data-key')] = cb.checked;
+          recalcScores();
+        });
+      });
+
+      container.querySelectorAll('.toggle-model-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle-model');
+          const el = document.getElementById(`model-${id}`);
+          const isHidden = el?.classList.toggle('hidden');
+          btn.textContent = isHidden ? 'Reveal 90-Second Model Answer' : 'Hide 90-Second Model Answer';
+        });
+      });
+    }
+
+    // =========================================================================
+    // SCORING, PROGRESS & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    function recalcScores() {
+      // Part A: 1 pt per correct MCQ (if revealed or submitted)
+      let scoreA = 0;
+      let doneA = 0;
+      MCQS.forEach((q) => {
+        if (state.mcqSelected[q.id]) doneA++;
+        if ((state.mcqRevealed[q.id] || state.examSubmitted) && state.mcqSelected[q.id] === q.correct) {
+          scoreA += 1;
+        }
+      });
+
+      // Part B: Rubric checkboxes (4 pts each = 20)
+      let scoreB = 0;
+      document.querySelectorAll('.part-b-check:checked').forEach((cb) => {
+        scoreB += Number(cb.getAttribute('data-pts') || 0);
+      });
+      let doneB = 0;
+      PART_B.forEach((q) => {
+        const ta = document.querySelector(`[data-scratch="${q.id}"]`);
+        const hasChecked = q.rubric.some((_, idx) => state.partBChecked[`${q.id}-${idx}`]);
+        if ((ta && ta.value.trim().length > 0) || state.partBRevealed[q.id] || hasChecked) doneB++;
+      });
+
+      // Part C: 3 pts per math input (30 pts total)
+      let scoreC = 0;
+      let doneC = 0;
+      PART_C.forEach((q) => {
+        let qFilled = false;
+        q.inputs.forEach((inp) => {
+          const val = state.mathValues[inp.key] || '';
+          if (val.trim().length > 0) qFilled = true;
+          if (isMathMatch(val, inp.expected)) scoreC += 3;
+        });
+        if (qFilled) doneC++;
+      });
+
+      // Part D: Rubric checkboxes (8 pts each = 40)
+      let scoreD = 0;
+      document.querySelectorAll('.part-d-check:checked').forEach((cb) => {
+        scoreD += Number(cb.getAttribute('data-pts') || 0);
+      });
+      let doneD = 0;
+      PART_D.forEach((q) => {
+        const hasChecked = q.rubric.some((_, idx) => state.partDChecked[`${q.id}-${idx}`]);
+        if (hasChecked) doneD++;
+      });
+
+      const total = scoreA + scoreB + scoreC + scoreD;
+      const doneTotal = doneA + doneB + doneC + doneD;
+
+      document.getElementById('part-a-score').textContent = `${scoreA} / 10`;
+      document.getElementById('part-b-score').textContent = `${scoreB} / 20`;
+      document.getElementById('part-c-score').textContent = `${scoreC} / 30`;
+      document.getElementById('part-d-score').textContent = `${scoreD} / 40`;
+
+      document.getElementById('sum-a').textContent = `${scoreA} / 10`;
+      document.getElementById('sum-b').textContent = `${scoreB} / 20`;
+      document.getElementById('sum-c').textContent = `${scoreC} / 30`;
+      document.getElementById('sum-d').textContent = `${scoreD} / 40`;
+
+      document.getElementById('live-score-text').textContent = `${total} / 100`;
+      document.getElementById('summary-total-score').textContent = `${total} / 100`;
+      document.getElementById('exam-progress-text').textContent = `${doneTotal}/25`;
+      document.getElementById('exam-progress-bar').style.width = `${Math.round((doneTotal / 25) * 100)}%`;
+
+      const band = document.getElementById('readiness-band-text');
+      if (band) {
+        if (total >= 90) band.textContent = 'Readiness Band: 90–100 (Interview-Ready). Rehearse Q21–Q25 aloud once more at 90s each.';
+        else if (total >= 75) band.textContent = 'Readiness Band: 75–89 (Pass Standard). Drill any missed Part B SQL or Part C denominators.';
+        else if (total >= 60) band.textContent = 'Readiness Band: 60–74 (Needs Drill). Revisit Module 7 Cheat Sheet and redo Q11–Q15.';
+        else band.textContent = 'Readiness Band: Below 60. Review 15 Domain Terms & core methods before timing yourself again.';
+      }
+
+      return total;
+    }
+
+    function syncBestScoreBadge() {
+      const saved = localStorage.getItem('gp_best_mock_score');
+      const el = document.getElementById('best-score-text');
+      if (el) el.textContent = saved !== null ? `${saved} / 100` : '—';
+    }
+
+    function gradeAndSave() {
+      state.examSubmitted = true;
+      MCQS.forEach((q) => { state.mcqRevealed[q.id] = true; });
+      renderMCQs();
+      PART_C.forEach((q) => gradeMathQuestion(q.id));
+      const total = recalcScores();
+
+      const prevRaw = localStorage.getItem('gp_best_mock_score');
+      const prev = prevRaw !== null ? Number(prevRaw) : 0;
+      const best = Math.max(prev, total);
+      localStorage.setItem('gp_best_mock_score', String(best));
+      syncBestScoreBadge();
+      window.dispatchEvent(new Event('gp-progress-updated'));
+
+      const toast = document.getElementById('save-toast');
+      if (toast) {
+        toast.textContent = `Saved! Current exam score: ${total}/100. Best saved score on Home Dashboard: ${best}/100.`;
+        toast.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('grade-save-btn')?.addEventListener('click', gradeAndSave);
+    document.getElementById('summary-save-btn')?.addEventListener('click', gradeAndSave);
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Init
+    renderExamTimer();
+    renderMCQs();
+    renderPartB();
+    renderPartC();
+    renderPartD();
+    syncBestScoreBadge();
+    recalcScores();
+  </script>
+</BaseLayout>

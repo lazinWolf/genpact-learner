@@ -1,0 +1,5 @@
+partner_id,partner_name,partner_tier,region,sla_due_day,active_contract_id
+CUST-101,Apex Distributors,Tier-1 National,North,5,CON-NIT-2026
+CUST-102,Metro Wholesale,Tier-2 Regional,South,5,
+CUST-103,Vertex Retail Group,Tier-1 E-Commerce,West,5,CON-AM-2026
+CUST-104,Horizon Tech Solutions,Tier-2 B2B,East,5,CON-EDU-2026

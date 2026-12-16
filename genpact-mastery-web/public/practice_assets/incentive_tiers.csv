@@ -1,0 +1,4 @@
+tier_id,program_id,tier_name,min_net_sales,max_net_sales,rebate_pct
+T1,CIP-2026-Q1,Bronze,0.00,50000.00,0.02
+T2,CIP-2026-Q1,Silver,50000.01,100000.00,0.04
+T3,CIP-2026-Q1,Gold,100000.01,999999999.00,0.06

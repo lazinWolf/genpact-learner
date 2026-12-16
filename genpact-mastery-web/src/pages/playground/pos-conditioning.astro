@@ -1,0 +1,566 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="POS Conditioning & Excel Recon Lab" activePath="/playground/pos-conditioning">
+  <div class="max-w-6xl mx-auto space-y-8">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-zinc-800 pb-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 mb-3">
+          INTERACTIVE LAB 02 · POS CONDITIONING &amp; EXCEL RECON
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
+          POS Data Conditioning &amp; 2-Way Recon Workbench
+        </h1>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 max-w-2xl">
+          Watch raw partner POS submissions (<span class="font-mono">BATCH-2026-04A/B</span>) transform step-by-step into clean Gold records, then inspect live Excel <span class="font-mono">XLOOKUP</span>, <span class="font-mono">IF</span>, <span class="font-mono">SUMIFS</span>, <span class="font-mono">IFS</span>, and <span class="font-mono">SUMPRODUCT</span> evaluations.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-mono">
+        <span class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300">
+          8 Raw Rows → 6 Gold Rows
+        </span>
+      </div>
+    </div>
+
+    <!-- Section 1: 6-Step POS Conditioning Pipeline -->
+    <section class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 md:p-6 space-y-5 shadow-xs">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-zinc-50">
+            1. 6-Step POS Data Conditioning Pipeline (<span class="font-mono text-sm">BATCH-2026-04A/B</span>)
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
+            Toggle steps individually or step through sequentially to observe how dirty partner files are normalized before SAP reconciliation.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="pos-reset" type="button"
+            class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:border-blue-500 cursor-pointer">
+            Reset to Raw
+          </button>
+          <button id="pos-next" type="button"
+            class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer">
+            Apply Next Step →
+          </button>
+          <button id="pos-all" type="button"
+            class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 cursor-pointer">
+            Run All Steps
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Step Pipeline Toggles -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="pipeline-steps">
+        <button type="button" data-step="0"
+          class="step-btn text-left p-2.5 rounded-xl border border-blue-500 bg-blue-50 dark:bg-blue-950/40 text-xs transition-all cursor-pointer">
+          <div class="font-mono font-bold text-blue-700 dark:text-blue-300">0 · Raw POS</div>
+          <div class="text-[11px] text-slate-600 dark:text-zinc-400 mt-0.5">Dirty baseline</div>
+        </button>
+
+        <label class="step-check flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs cursor-pointer hover:border-blue-400">
+          <input type="checkbox" id="chk-step-1" class="mt-0.5 accent-blue-600 cursor-pointer" />
+          <div>
+            <div class="font-mono font-bold text-slate-800 dark:text-zinc-200">1 · TRIM/UPPER</div>
+            <div class="text-[11px] text-slate-500 dark:text-zinc-400">Clean text &amp; IDs</div>
+          </div>
+        </label>
+
+        <label class="step-check flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs cursor-pointer hover:border-blue-400">
+          <input type="checkbox" id="chk-step-2" class="mt-0.5 accent-blue-600 cursor-pointer" />
+          <div>
+            <div class="font-mono font-bold text-slate-800 dark:text-zinc-200">2 · Parse Qty/$</div>
+            <div class="text-[11px] text-slate-500 dark:text-zinc-400">Units, FX → USD</div>
+          </div>
+        </label>
+
+        <label class="step-check flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs cursor-pointer hover:border-blue-400">
+          <input type="checkbox" id="chk-step-3" class="mt-0.5 accent-blue-600 cursor-pointer" />
+          <div>
+            <div class="font-mono font-bold text-slate-800 dark:text-zinc-200">3 · ISO Dates</div>
+            <div class="text-[11px] text-slate-500 dark:text-zinc-400">YYYY-MM-DD</div>
+          </div>
+        </label>
+
+        <label class="step-check flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs cursor-pointer hover:border-blue-400">
+          <input type="checkbox" id="chk-step-4" class="mt-0.5 accent-blue-600 cursor-pointer" />
+          <div>
+            <div class="font-mono font-bold text-slate-800 dark:text-zinc-200">4 · Deduplicate</div>
+            <div class="text-[11px] text-slate-500 dark:text-zinc-400">Latest submitted</div>
+          </div>
+        </label>
+
+        <label class="step-check flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs cursor-pointer hover:border-blue-400">
+          <input type="checkbox" id="chk-step-5" class="mt-0.5 accent-blue-600 cursor-pointer" />
+          <div>
+            <div class="font-mono font-bold text-slate-800 dark:text-zinc-200">5 · Quarantine</div>
+            <div class="text-[11px] text-slate-500 dark:text-zinc-400">Flag SKU-NT-999</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Status Summary Bar -->
+      <div id="pos-status-bar" class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+        <span class="font-semibold text-slate-700 dark:text-zinc-300">Pipeline State: <span id="pos-state-label" class="font-mono text-blue-600 dark:text-blue-400">Raw Messy POS (Unconditioned)</span></span>
+        <span id="pos-row-counts" class="font-mono text-slate-500 dark:text-zinc-400">Active: 8 rows · Dropped: 0 · Quarantined: 0</span>
+      </div>
+
+      <!-- Live Data Table -->
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-800">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+          <thead class="bg-slate-100 dark:bg-zinc-950 text-slate-600 dark:text-zinc-400 border-b border-slate-200 dark:border-zinc-800">
+            <tr>
+              <th class="px-3 py-2.5">Batch</th>
+              <th class="px-3 py-2.5">Partner ID</th>
+              <th class="px-3 py-2.5">Partner Name</th>
+              <th class="px-3 py-2.5">Invoice ID</th>
+              <th class="px-3 py-2.5">SKU ID</th>
+              <th class="px-3 py-2.5">Tx Date</th>
+              <th class="px-3 py-2.5">Qty</th>
+              <th class="px-3 py-2.5">Unit Price</th>
+              <th class="px-3 py-2.5">Type / Status</th>
+            </tr>
+          </thead>
+          <tbody id="pos-table-body" class="divide-y divide-slate-100 dark:divide-zinc-800/80">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Excel Formula & 2-Way Recon Workbench -->
+    <section class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 md:p-6 space-y-6 shadow-xs">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-zinc-50">
+          2. Interactive Excel Formula &amp; 2-Way Recon Workbench
+        </h2>
+        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
+          Click any formula below (or click highlighted recon cells) to inspect the exact Excel syntax, live row evaluation, and common interviewer traps.
+        </p>
+      </div>
+
+      <!-- Formula Selector Pills -->
+      <div class="flex flex-wrap gap-2" id="formula-tabs">
+        <button type="button" data-formula="xlookup"
+          class="f-tab px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-blue-500 bg-blue-600 text-white cursor-pointer">
+          1. XLOOKUP (SAP Qty &amp; Price)
+        </button>
+        <button type="button" data-formula="if_flag"
+          class="f-tab px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:border-blue-400 cursor-pointer">
+          2. IF (Recon Status Flag)
+        </button>
+        <button type="button" data-formula="sumifs"
+          class="f-tab px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:border-blue-400 cursor-pointer">
+          3. SUMIFS (Net Eligible Sales)
+        </button>
+        <button type="button" data-formula="ifs_retro"
+          class="f-tab px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:border-blue-400 cursor-pointer">
+          4. IFS (Retroactive Tier)
+        </button>
+        <button type="button" data-formula="sumproduct"
+          class="f-tab px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:border-blue-400 cursor-pointer">
+          5. SUMPRODUCT (Incremental)
+        </button>
+      </div>
+
+      <!-- Formula Inspector Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-900 dark:bg-zinc-950 p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400">
+            <span id="fx-title">Formula Bar · Partner_POS!F2</span>
+            <span id="fx-result-badge" class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">Result: 10</span>
+          </div>
+          <div id="fx-code" class="font-mono text-xs md:text-sm text-sky-300 break-all leading-relaxed">
+            =XLOOKUP(A2, SAP_Master!$A$2:$A$7, SAP_Master!$C$2:$C$7, 0)
+          </div>
+          <p id="fx-explain" class="text-xs text-slate-300 leading-relaxed pt-1 border-t border-slate-800">
+            Pulls SAP shipped quantity for each POS invoice using exact match. Defaulting missing invoices to 0 prevents #N/A from breaking downstream IF/SUMIFS math.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 p-4 space-y-1.5 text-xs">
+          <div class="font-bold text-amber-900 dark:text-amber-300">Interviewer Trap Warning</div>
+          <p id="fx-trap" class="text-amber-800 dark:text-amber-200/90 leading-relaxed">
+            Never omit the 4th argument ([if_not_found]) in XLOOKUP! If an invoice is missing in SAP, #N/A will propagate into SUMIFS and break your entire rebate model.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dual Excel Grids: Partner_POS & SAP_Master -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <!-- Partner_POS (A1:I7) -->
+        <div class="xl:col-span-7 space-y-2">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="font-bold text-slate-800 dark:text-zinc-200">Sheet 1: Partner_POS (A1:E7 + Recon F:I)</span>
+            <span class="text-slate-400">Click rows to inspect</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-800">
+            <table class="w-full text-left border-collapse text-[11px] font-mono">
+              <thead class="bg-slate-100 dark:bg-zinc-950 text-slate-500 dark:text-zinc-400 border-b border-slate-200 dark:border-zinc-800">
+                <tr>
+                  <th class="px-2 py-1.5 border-r border-slate-200 dark:border-zinc-800">#</th>
+                  <th class="px-2 py-1.5">A: Invoice</th>
+                  <th class="px-2 py-1.5">B: SKU</th>
+                  <th class="px-2 py-1.5">C: Qty</th>
+                  <th class="px-2 py-1.5">D: Price</th>
+                  <th class="px-2 py-1.5">E: Type</th>
+                  <th class="px-2 py-1.5 bg-blue-50/60 dark:bg-blue-950/30">F: SAP Qty</th>
+                  <th class="px-2 py-1.5 bg-blue-50/60 dark:bg-blue-950/30">G: SAP $</th>
+                  <th class="px-2 py-1.5 bg-blue-50/60 dark:bg-blue-950/30">H: Ext $</th>
+                  <th class="px-2 py-1.5 bg-blue-50/60 dark:bg-blue-950/30">I: Flag</th>
+                </tr>
+              </thead>
+              <tbody id="excel-pos-body" class="divide-y divide-slate-100 dark:divide-zinc-800/80">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SAP_Master (A1:E7) -->
+        <div class="xl:col-span-5 space-y-2">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="font-bold text-slate-800 dark:text-zinc-200">Sheet 2: SAP_Master (A1:E7)</span>
+            <span class="text-slate-400">System of Record</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-800">
+            <table class="w-full text-left border-collapse text-[11px] font-mono">
+              <thead class="bg-slate-100 dark:bg-zinc-950 text-slate-500 dark:text-zinc-400 border-b border-slate-200 dark:border-zinc-800">
+                <tr>
+                  <th class="px-2 py-1.5 border-r border-slate-200 dark:border-zinc-800">#</th>
+                  <th class="px-2 py-1.5">A: SAP Inv</th>
+                  <th class="px-2 py-1.5">B: SKU</th>
+                  <th class="px-2 py-1.5">C: Ship Qty</th>
+                  <th class="px-2 py-1.5">D: Whls $</th>
+                  <th class="px-2 py-1.5">E: Type</th>
+                </tr>
+              </thead>
+              <tbody id="excel-sap-body" class="divide-y divide-slate-100 dark:divide-zinc-800/80">
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Summary Output Cell K2 -->
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-3 text-xs font-mono space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-slate-500 dark:text-zinc-400">K2 (Net Eligible Sales, MATCH only):</span>
+              <span class="font-bold text-emerald-600 dark:text-emerald-400">$14,610.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500 dark:text-zinc-400">L2 (Apex Q1 Example $120k Retro vs Inc):</span>
+              <span class="font-bold text-blue-600 dark:text-blue-400">$7,200 vs $4,200</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // --- Part 1: 6-Step POS Conditioning Pipeline ---
+    interface PosRow {
+      id: number;
+      batch: string;
+      partnerId: string;
+      partnerName: string;
+      invoiceId: string;
+      skuId: string;
+      txDate: string;
+      submittedAt: string;
+      qty: string;
+      price: string;
+      txType: string;
+    }
+
+    const rawRows: PosRow[] = [
+      { id: 1, batch: 'BATCH-2026-04A', partnerId: 'CUST-101', partnerName: 'Apex Distributors', invoiceId: 'INV-2026-8801', skuId: 'SKU-NT-101', txDate: '2026-04-03', submittedAt: '2026-04-04 09:15', qty: '10', price: '950.00', txType: 'SALE' },
+      { id: 2, batch: 'BATCH-2026-04A', partnerId: '(blank)', partnerName: '  metro   wholesale ', invoiceId: 'INV-2026-8802', skuId: 'sku-nt-202', txDate: '14/04/2026', submittedAt: '2026-04-15 11:20', qty: 'QTY: 5 pcs', price: '350', txType: 'SALE' },
+      { id: 3, batch: 'BATCH-2026-04A', partnerId: 'CUST-103', partnerName: 'Vertex Retail Group', invoiceId: 'INV-2026-8803', skuId: 'SKU-NT-999', txDate: 'Apr 04, 26', submittedAt: '2026-04-06 08:40', qty: '1 Box (10)', price: '$900', txType: 'SALE' },
+      { id: 4, batch: 'BATCH-2026-04A', partnerId: 'CUST-102', partnerName: 'Metro Wholesale', invoiceId: 'INV-2026-8804', skuId: 'SKU-NT-409', txDate: '2026-04-08', submittedAt: '2026-04-08 17:05', qty: '-4', price: '110.00', txType: 'RETURN' },
+      { id: 5, batch: 'BATCH-2026-04A', partnerId: 'CUST-101', partnerName: 'Apex Distributors', invoiceId: 'INV-2026-8805', skuId: 'SKU-NT-101', txDate: '2026-04-10', submittedAt: '2026-04-10 17:05', qty: '95', price: '950.00', txType: 'SALE' },
+      { id: 6, batch: 'BATCH-2026-04A', partnerId: 'CUST-104', partnerName: 'Horizon Tech Solutions', invoiceId: 'INV-2026-8809', skuId: 'SKU-NT-305', txDate: '2026-04-05', submittedAt: '2026-04-05 10:00', qty: '20', price: '90.00', txType: 'SALE' },
+      { id: 7, batch: 'BATCH-2026-04B', partnerId: 'CUST-104', partnerName: 'Horizon Tech Solutions', invoiceId: 'INV-2026-8809', skuId: 'SKU-NT-305', txDate: '2026-04-05', submittedAt: '2026-04-05 16:30', qty: '20', price: '90.00', txType: 'SALE' },
+      { id: 8, batch: 'BATCH-2026-04A', partnerId: 'CUST-101', partnerName: 'Apex Distributors', invoiceId: 'INV-2026-8811', skuId: 'SKU-NT-512', txDate: '2026-04-04', submittedAt: '2026-04-04 13:25', qty: '50', price: '€68.75', txType: 'SALE' },
+    ];
+
+    const chk1 = document.getElementById('chk-step-1') as HTMLInputElement;
+    const chk2 = document.getElementById('chk-step-2') as HTMLInputElement;
+    const chk3 = document.getElementById('chk-step-3') as HTMLInputElement;
+    const chk4 = document.getElementById('chk-step-4') as HTMLInputElement;
+    const chk5 = document.getElementById('chk-step-5') as HTMLInputElement;
+    const checkboxes = [chk1, chk2, chk3, chk4, chk5];
+
+    function renderPosPipeline() {
+      const s1 = chk1.checked;
+      const s2 = chk2.checked;
+      const s3 = chk3.checked;
+      const s4 = chk4.checked;
+      const s5 = chk5.checked;
+
+      const activeSteps = [s1, s2, s3, s4, s5].filter(Boolean).length;
+      const tbody = document.getElementById('pos-table-body') as HTMLElement;
+      let activeCount = 0;
+      let droppedCount = 0;
+      let quarantinedCount = 0;
+
+      const html = rawRows.map(r => {
+        let partnerId = r.partnerId;
+        let partnerName = r.partnerName;
+        let skuId = r.skuId;
+        let qty = r.qty;
+        let price = r.price;
+        let txDate = r.txDate;
+        let statusBadge = `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300">${r.txType}</span>`;
+        let rowCls = 'bg-white dark:bg-zinc-900/40';
+
+        const changed = (val: string, orig: string) =>
+          val !== orig
+            ? `<span class="px-1 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-semibold">${val}</span>`
+            : val;
+
+        if (s1) {
+          if (r.id === 2) {
+            partnerId = 'CUST-102';
+            partnerName = 'METRO WHOLESALE';
+            skuId = 'SKU-NT-202';
+          }
+        }
+
+        if (s2) {
+          if (r.id === 2) { qty = '5'; price = '350.00'; }
+          if (r.id === 3) { qty = '10'; price = '900.00'; }
+          if (r.id === 4) { qty = '4'; }
+          if (r.id === 8) { price = '75.00 (USD)'; }
+        }
+
+        if (s3) {
+          if (r.id === 2) txDate = '2026-04-14';
+          if (r.id === 3) txDate = '2026-04-04';
+        }
+
+        const isDupDropped = s4 && r.id === 6;
+        const isQuarantined = s5 && r.id === 3;
+
+        if (isDupDropped) {
+          droppedCount++;
+          rowCls = 'bg-rose-50/50 dark:bg-rose-950/20 opacity-55 line-through';
+          statusBadge = `<span class="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 no-underline inline-block">DROPPED (DUP)</span>`;
+        } else if (isQuarantined) {
+          quarantinedCount++;
+          rowCls = 'bg-amber-50/60 dark:bg-amber-950/20';
+          statusBadge = `<span class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">QUARANTINED</span>`;
+        } else {
+          activeCount++;
+          if (s1 && s2 && s3 && s4 && s5) {
+            statusBadge = `<span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">${r.txType} · GOLD</span>`;
+          }
+        }
+
+        return `
+          <tr class="${rowCls}">
+            <td class="px-3 py-2 whitespace-nowrap text-slate-500 dark:text-zinc-400">${r.batch}</td>
+            <td class="px-3 py-2 whitespace-nowrap">${changed(partnerId, r.partnerId)}</td>
+            <td class="px-3 py-2 whitespace-nowrap">${changed(partnerName, r.partnerName)}</td>
+            <td class="px-3 py-2 whitespace-nowrap font-semibold text-slate-800 dark:text-zinc-200">${r.invoiceId}</td>
+            <td class="px-3 py-2 whitespace-nowrap">${changed(skuId, r.skuId)}</td>
+            <td class="px-3 py-2 whitespace-nowrap">${changed(txDate, r.txDate)}</td>
+            <td class="px-3 py-2 whitespace-nowrap">${changed(qty, r.qty)}</td>
+            <td class="px-3 py-2 whitespace-nowrap">${changed(price, r.price)}</td>
+            <td class="px-3 py-2 whitespace-nowrap">${statusBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.innerHTML = html;
+
+      const labelEl = document.getElementById('pos-state-label') as HTMLElement;
+      if (activeSteps === 0) labelEl.textContent = 'Raw Messy POS (Unconditioned)';
+      else if (activeSteps === 5) labelEl.textContent = 'Step 6 · Final Clean Gold POS (Recon Ready)';
+      else labelEl.textContent = `${activeSteps} of 5 Conditioning Steps Active`;
+
+      (document.getElementById('pos-row-counts') as HTMLElement).textContent =
+        `Active: ${activeCount} rows · Dropped: ${droppedCount} · Quarantined: ${quarantinedCount}`;
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', renderPosPipeline));
+    document.getElementById('pos-reset')?.addEventListener('click', () => {
+      checkboxes.forEach(cb => (cb.checked = false));
+      renderPosPipeline();
+    });
+    document.getElementById('pos-all')?.addEventListener('click', () => {
+      checkboxes.forEach(cb => (cb.checked = true));
+      renderPosPipeline();
+    });
+    document.getElementById('pos-next')?.addEventListener('click', () => {
+      const next = checkboxes.find(cb => !cb.checked);
+      if (next) next.checked = true;
+      renderPosPipeline();
+    });
+
+    // --- Part 2: Excel Formula & 2-Way Recon Workbench ---
+    const posGrid = [
+      { row: 2, inv: 'INV-2026-8801', sku: 'SKU-NT-101', qty: 10, price: 950, type: 'SALE', sapQty: 10, sapPrice: 950, ext: 9500, flag: 'MATCH' },
+      { row: 3, inv: 'INV-2026-8802', sku: 'SKU-NT-202', qty: 5, price: 350, type: 'SALE', sapQty: 5, sapPrice: 350, ext: 1750, flag: 'MATCH' },
+      { row: 4, inv: 'INV-2026-8804', sku: 'SKU-NT-409', qty: 4, price: 110, type: 'RETURN', sapQty: 4, sapPrice: 110, ext: 440, flag: 'MATCH' },
+      { row: 5, inv: 'INV-2026-8805', sku: 'SKU-NT-101', qty: 95, price: 950, type: 'SALE', sapQty: 100, sapPrice: 965, ext: 90250, flag: 'VARIANCE' },
+      { row: 6, inv: 'INV-2026-8809', sku: 'SKU-NT-305', qty: 20, price: 90, type: 'SALE', sapQty: 20, sapPrice: 90, ext: 1800, flag: 'MATCH' },
+      { row: 7, inv: 'INV-2026-8811', sku: 'SKU-NT-512', qty: 50, price: 75, type: 'SALE', sapQty: 50, sapPrice: 75, ext: 3750, flag: 'MATCH' },
+    ];
+
+    const sapGrid = [
+      { row: 2, inv: 'INV-2026-8801', sku: 'SKU-NT-101', qty: 10, price: 950, type: 'SALE' },
+      { row: 3, inv: 'INV-2026-8802', sku: 'SKU-NT-202', qty: 5, price: 350, type: 'SALE' },
+      { row: 4, inv: 'INV-2026-8804', sku: 'SKU-NT-409', qty: 4, price: 110, type: 'RETURN' },
+      { row: 5, inv: 'INV-2026-8805', sku: 'SKU-NT-101', qty: 100, price: 965, type: 'SALE' },
+      { row: 6, inv: 'INV-2026-8809', sku: 'SKU-NT-305', qty: 20, price: 90, type: 'SALE' },
+      { row: 7, inv: 'INV-2026-8811', sku: 'SKU-NT-512', qty: 50, price: 75, type: 'SALE' },
+    ];
+
+    type FormulaKey = 'xlookup' | 'if_flag' | 'sumifs' | 'ifs_retro' | 'sumproduct';
+
+    const formulas: Record<FormulaKey, {
+      title: string;
+      badge: string;
+      code: string;
+      explain: string;
+      trap: string;
+      highlightRows: number[];
+      highlightCols: string[];
+    }> = {
+      xlookup: {
+        title: 'Formula Bar · Partner_POS!F2 & G2',
+        badge: 'F2 = 10 | F5 = 100',
+        code: '=XLOOKUP(A2, SAP_Master!$A$2:$A$7, SAP_Master!$C$2:$C$7, 0)',
+        explain: 'Looks up each Partner_POS Invoice ID (A2) in SAP_Master!A2:A7 and returns SAP Shipped Qty (C2:C7), or 0 if not found. Use $D$2:$D$7 in Column G for SAP Wholesale Price.',
+        trap: 'Always supply the 4th argument (0) in XLOOKUP and lock lookup arrays with $. Otherwise missing invoices return #N/A and break SUMIFS.',
+        highlightRows: [2, 5],
+        highlightCols: ['A', 'F', 'G']
+      },
+      if_flag: {
+        title: 'Formula Bar · Partner_POS!I2:I7',
+        badge: '5 MATCH · 1 VARIANCE',
+        code: '=IF(F2=0, "NOT IN SAP", IF(AND(C2=F2, D2=G2), "MATCH", "VARIANCE"))',
+        explain: 'First checks if SAP Qty is 0 ("NOT IN SAP"). Next checks if both Qty (C2=F2) and Price (D2=G2) match exactly. Row 5 (INV-2026-8805) flags VARIANCE (95 vs 100 qty, $950 vs $965).',
+        trap: 'Never compare only Extended Amount (Qty × Price) in a 2-way recon! Price and Qty variances can offset each other and hide a real dispute.',
+        highlightRows: [5],
+        highlightCols: ['C', 'D', 'F', 'G', 'I']
+      },
+      sumifs: {
+        title: 'Formula Bar · Summary!K2 (Net Eligible Sales)',
+        badge: 'Result: $16,360 - $440 = $15,920? Wait: $16,800 - $440',
+        code: '=SUMIFS(H2:H7, E2:E7, "SALE", I2:I7, "MATCH") - SUMIFS(H2:H7, E2:E7, "RETURN", I2:I7, "MATCH")',
+        explain: 'Sums MATCHed SALE rows ($9,500 + $1,750 + $1,800 + $3,750 = $16,800) and subtracts MATCHed RETURN rows ($440) = $16,360. Excludes Row 5 ($90,250 VARIANCE) until resolved!',
+        trap: 'If you forget to filter I2:I7="MATCH", disputed VARIANCE rows inflate rebate payouts. Also ensure RETURN rows are subtracted, not added!',
+        highlightRows: [2, 3, 4, 6, 7],
+        highlightCols: ['E', 'H', 'I']
+      },
+      ifs_retro: {
+        title: 'Formula Bar · Payout!L2 (Retroactive Cliff)',
+        badge: '$120,000 → $7,200 (6%)',
+        code: '=IFS(K2>100000, K2*0.06, K2>50000, K2*0.04, TRUE, K2*0.02)',
+        explain: 'Evaluates highest tier first. For Apex Q1 ($120,000), all dollars earn 6% = $7,200. Order matters: if K2>50000 came first, $120k would wrongly match 4%!',
+        trap: 'IFS evaluates top-to-bottom and stops at the first TRUE condition. Always order thresholds descending (>100000, >50000, TRUE).',
+        highlightRows: [],
+        highlightCols: []
+      },
+      sumproduct: {
+        title: 'Formula Bar · Payout!M2 (Incremental Marginal)',
+        badge: '$120,000 → $4,200',
+        code: '=SUMPRODUCT(--(K2>{0;50000;100000}), K2-{0;50000;100000}, {0.02;0.02;0.02})',
+        explain: 'Calculates marginal brackets in one cell: all $120k earns base 2% ($2,400) + $70k above $50k earns extra 2% ($1,400) + $20k above $100k earns extra 2% ($400) = $4,200.',
+        trap: 'The incremental rate array uses marginal deltas {0.02; 0.02; 0.02}, NOT cumulative rates {0.02; 0.04; 0.06}!',
+        highlightRows: [],
+        highlightCols: []
+      }
+    };
+
+    // Fix exact SUMIFS badge calculation dynamically
+    const matchedSales = posGrid.filter(r => r.type === 'SALE' && r.flag === 'MATCH').reduce((a, b) => a + b.ext, 0);
+    const matchedReturns = posGrid.filter(r => r.type === 'RETURN' && r.flag === 'MATCH').reduce((a, b) => a + b.ext, 0);
+    const netEligible = matchedSales - matchedReturns;
+    formulas.sumifs.badge = `Result: $${matchedSales.toLocaleString()} - $${matchedReturns.toLocaleString()} = $${netEligible.toLocaleString()}`;
+
+    let activeFormula: FormulaKey = 'xlookup';
+    let selectedRow = 2;
+
+    function renderExcelTables() {
+      const f = formulas[activeFormula];
+
+      (document.getElementById('fx-title') as HTMLElement).textContent = f.title;
+      (document.getElementById('fx-result-badge') as HTMLElement).textContent = f.badge;
+      (document.getElementById('fx-code') as HTMLElement).textContent = f.code;
+      (document.getElementById('fx-explain') as HTMLElement).textContent = f.explain;
+      (document.getElementById('fx-trap') as HTMLElement).textContent = f.trap;
+
+      const posBody = document.getElementById('excel-pos-body') as HTMLElement;
+      posBody.innerHTML = posGrid.map(r => {
+        const isRowHi = f.highlightRows.includes(r.row) || r.row === selectedRow;
+        const rowBg = isRowHi ? 'bg-blue-50/70 dark:bg-blue-950/30' : 'bg-white dark:bg-zinc-900/40';
+        const cellHi = (col: string) => f.highlightCols.includes(col) && isRowHi ? 'ring-1 ring-inset ring-blue-500 font-bold' : '';
+        const flagCls = r.flag === 'MATCH'
+          ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
+          : 'text-rose-700 dark:text-rose-400 font-bold';
+
+        return `
+          <tr data-row="${r.row}" class="${rowBg} cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-800/60">
+            <td class="px-2 py-1.5 border-r border-slate-200 dark:border-zinc-800 text-slate-400">${r.row}</td>
+            <td class="px-2 py-1.5 ${cellHi('A')}">${r.inv}</td>
+            <td class="px-2 py-1.5 ${cellHi('B')}">${r.sku}</td>
+            <td class="px-2 py-1.5 ${cellHi('C')}">${r.qty}</td>
+            <td class="px-2 py-1.5 ${cellHi('D')}">$${r.price}</td>
+            <td class="px-2 py-1.5 ${cellHi('E')}">${r.type}</td>
+            <td class="px-2 py-1.5 bg-blue-50/30 dark:bg-blue-950/10 ${cellHi('F')}">${r.sapQty}</td>
+            <td class="px-2 py-1.5 bg-blue-50/30 dark:bg-blue-950/10 ${cellHi('G')}">$${r.sapPrice}</td>
+            <td class="px-2 py-1.5 bg-blue-50/30 dark:bg-blue-950/10 ${cellHi('H')}">$${r.ext.toLocaleString()}</td>
+            <td class="px-2 py-1.5 bg-blue-50/30 dark:bg-blue-950/10 ${flagCls} ${cellHi('I')}">${r.flag}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const sapBody = document.getElementById('excel-sap-body') as HTMLElement;
+      sapBody.innerHTML = sapGrid.map(r => {
+        const isRowHi = f.highlightRows.includes(r.row) || r.row === selectedRow;
+        const rowBg = isRowHi ? 'bg-emerald-50/60 dark:bg-emerald-950/25' : 'bg-white dark:bg-zinc-900/40';
+        return `
+          <tr class="${rowBg}">
+            <td class="px-2 py-1.5 border-r border-slate-200 dark:border-zinc-800 text-slate-400">${r.row}</td>
+            <td class="px-2 py-1.5">${r.inv}</td>
+            <td class="px-2 py-1.5">${r.sku}</td>
+            <td class="px-2 py-1.5">${r.qty}</td>
+            <td class="px-2 py-1.5">$${r.price}</td>
+            <td class="px-2 py-1.5">${r.type}</td>
+          </tr>
+        `;
+      }).join('');
+
+      posBody.querySelectorAll('tr').forEach(tr => {
+        tr.addEventListener('click', () => {
+          selectedRow = Number(tr.getAttribute('data-row') || '2');
+          renderExcelTables();
+        });
+      });
+
+      // Update K2 display dynamically
+      const k2Parent = document.querySelector('#excel-sap-body')?.closest('.xl\\:col-span-5');
+      const k2Val = k2Parent?.querySelector('.text-emerald-600');
+      if (k2Val) k2Val.textContent = `$${netEligible.toLocaleString()}.00`;
+    }
+
+    document.querySelectorAll('.f-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-formula') as FormulaKey;
+        activeFormula = key;
+        document.querySelectorAll('.f-tab').forEach(b => {
+          const isAct = b.getAttribute('data-formula') === key;
+          b.className = isAct
+            ? 'f-tab px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-blue-500 bg-blue-600 text-white cursor-pointer'
+            : 'f-tab px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:border-blue-400 cursor-pointer';
+        });
+        renderExcelTables();
+      });
+    });
+
+    // Initial renders
+    renderPosPipeline();
+    renderExcelTables();
+  </script>
+</BaseLayout>

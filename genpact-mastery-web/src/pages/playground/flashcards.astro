@@ -1,0 +1,656 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Spaced-Repetition Flashcards & Trap Deck" activePath="/playground/flashcards">
+  <div class="max-w-4xl mx-auto space-y-6 pb-16">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-xs font-semibold text-blue-700 dark:text-blue-300 mb-2">
+          <span>Active Recall &amp; Trap Deck</span>
+          <span>•</span>
+          <span>30 High-Signal Cards</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-zinc-50">
+          Spaced-Repetition Flashcards
+        </h1>
+        <p class="text-sm text-slate-600 dark:text-zinc-400 mt-1">
+          Drill the 15 NovaTech Domain Terms, Excel Formulas &amp; Traps, PostgreSQL Patterns, and DAX KPIs.
+        </p>
+      </div>
+
+      <button id="reset-progress-btn" class="self-start sm:self-auto px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-red-400 text-xs font-medium text-slate-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer">
+        Reset Mastery
+      </button>
+    </div>
+
+    <!-- Mastery Progress Bar -->
+    <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 shadow-xs space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="font-semibold text-slate-800 dark:text-zinc-200">
+          Overall Deck Mastery: <span id="mastery-count" class="font-mono text-emerald-600 dark:text-emerald-400 font-bold">0 / 30</span>
+        </div>
+        <div id="mastery-pct" class="font-mono font-bold text-slate-600 dark:text-zinc-400">0%</div>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+        <div id="mastery-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div id="category-stats" class="flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-zinc-400 pt-1"></div>
+    </div>
+
+    <!-- Category Filters & Deck Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div id="category-filters" class="flex flex-wrap items-center gap-1.5">
+        {['All', 'Domain Terms', 'Excel Formulas & Traps', 'SQL Patterns', 'DAX & KPIs'].map((cat) => (
+          <button type="button" data-cat={cat}
+            class={`cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${cat === 'All' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-blue-400'}`}>
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-medium cursor-pointer select-none">
+          <input id="unmastered-only-toggle" type="checkbox" class="rounded text-blue-600" />
+          <span>Unmastered Only</span>
+        </label>
+        <button id="shuffle-btn" type="button"
+          class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-500 text-xs font-semibold transition-colors cursor-pointer">
+          Shuffle
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Flashcard Stage -->
+    <div id="card-stage" class="space-y-4">
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
+        <span id="card-counter" class="font-mono font-semibold">Card 1 of 30</span>
+        <span id="card-status-pill" class="px-2.5 py-0.5 rounded-full font-semibold">Needs Review</span>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div id="flashcard-scene" class="perspective-1000 cursor-pointer select-none" tabindex="0" role="button" aria-label="Flip flashcard">
+        <div id="flashcard-inner" class="relative w-full min-h-[290px] md:min-h-[320px] transition-transform duration-500 transform-style-3d">
+          <!-- Front -->
+          <div class="absolute inset-0 backface-hidden rounded-2xl border-2 border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 md:p-8 shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="front-cat" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-semibold"></span>
+              <span id="front-id" class="font-mono text-xs text-slate-400 dark:text-zinc-500"></span>
+            </div>
+            <div class="my-auto py-4 text-center space-y-2">
+              <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 dark:text-zinc-500">Prompt / Term</div>
+              <h2 id="front-title" class="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-zinc-50 leading-snug"></h2>
+              <p id="front-sub" class="text-xs md:text-sm text-slate-500 dark:text-zinc-400 max-w-xl mx-auto"></p>
+            </div>
+            <div class="text-center text-[11px] text-slate-400 dark:text-zinc-500">
+              Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 font-mono">Space</kbd> to flip
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border-2 border-blue-500/60 dark:border-blue-500/40 bg-slate-50 dark:bg-zinc-950 p-6 md:p-8 shadow-sm flex flex-col justify-between overflow-y-auto">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">Answer &amp; Pattern</span>
+              <span id="back-id" class="font-mono text-xs text-slate-400 dark:text-zinc-500"></span>
+            </div>
+            <div class="my-auto py-3 space-y-3">
+              <p id="back-answer" class="text-sm md:text-base text-slate-800 dark:text-zinc-100 leading-relaxed font-medium"></p>
+              <pre id="back-code" class="hidden bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-3 font-mono text-xs overflow-x-auto leading-relaxed"></pre>
+              <div id="back-trap" class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200"></div>
+            </div>
+            <div class="text-center text-[11px] text-slate-400 dark:text-zinc-500">
+              Press <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 font-mono">M</kbd> Mastered • <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 font-mono">R</kbd> Needs Review
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State (when Unmastered Only has 0 left) -->
+      <div id="empty-deck-state" class="hidden rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 p-8 text-center space-y-3">
+        <div class="text-xl font-extrabold text-emerald-800 dark:text-emerald-200">All cards in this filter are mastered!</div>
+        <p class="text-xs text-emerald-700 dark:text-emerald-300">Toggle off "Unmastered Only" or switch category to keep reviewing.</p>
+      </div>
+
+      <!-- Action Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2">
+          <button id="prev-btn" type="button"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-500 text-xs font-semibold transition-colors cursor-pointer">
+            ← Prev
+          </button>
+          <button id="flip-btn" type="button"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-500 text-xs font-semibold transition-colors cursor-pointer">
+            Flip (Space)
+          </button>
+          <button id="next-btn" type="button"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-500 text-xs font-semibold transition-colors cursor-pointer">
+            Next →
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="review-btn" type="button"
+            class="px-4 py-2 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-xs font-semibold transition-colors cursor-pointer">
+            Needs Review (R)
+          </button>
+          <button id="mastered-btn" type="button"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer">
+            Mastered — Got It (M)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Browse All Cards in Current Filter -->
+    <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-zinc-100">Quick Jump Deck</h3>
+        <span class="text-[11px] text-slate-400 dark:text-zinc-500">Click any card to jump directly</span>
+      </div>
+      <div id="quick-jump-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+    </div>
+  </div>
+
+  <style>
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+
+  <script is:inline>
+    // =========================================================================
+    // 30 HIGH-SIGNAL FLASHCARDS (15 Domain + 5 Excel + 5 SQL + 5 DAX & KPIs)
+    // =========================================================================
+    const CARDS = [
+      // --- 15 DOMAIN TERMS ---
+      {
+        id: 'DOM-01', category: 'Domain Terms',
+        front: 'Sell-In vs. Sell-Out',
+        sub: 'Which event triggers NovaTech channel incentives and which system proves each?',
+        answer: 'Sell-In is NovaTech selling to the distributor (SAP invoice, e.g. Apex CUST-101 at $950 wholesale for SKU-NT-101). Sell-Out is the distributor reselling onward to an end buyer (proven by POS, e.g. END-901 NIT University). Incentives pay ONLY on POS-proven Sell-Out.',
+        trap: 'Trap: Paying rebates on SAP Sell-In encourages channel stuffing before end-buyer demand exists.'
+      },
+      {
+        id: 'DOM-02', category: 'Domain Terms',
+        front: 'Data Conditioning',
+        sub: 'What is the exact sequence before any POS math runs?',
+        answer: 'Clean raw partner POS line-by-line: TRIM/UPPER names and SKUs, strip text from quantities ("QTY: 5 pcs") and prices ("$950"), parse mixed DD/MM dates explicitly, deduplicate batches, and flag unmapped SKUs (SKU-NT-999) for MDM review.',
+        trap: 'Trap: Delegating coercion to Power BI or running SUM() on text quantities (returns 0).'
+      },
+      {
+        id: 'DOM-03', category: 'Domain Terms',
+        front: 'First-Pass Yield (FPY)',
+        sub: 'Formula and NovaTech commercial meaning',
+        answer: 'FPY = Clean Lines Accepted with Zero Manual Rework / Total Lines Received. Measures partner POS submission quality on first upload.',
+        trap: 'Trap: Rejecting an entire partner batch for one messy row — quarantine the bad line and track FPY by partner (Metro lags).'
+      },
+      {
+        id: 'DOM-04', category: 'Domain Terms',
+        front: 'Net Eligible Sales',
+        sub: 'What is included and excluded from the incentive tier base?',
+        answer: 'Gross eligible Sell-Out sales minus returns, cancellations, and ineligible/out-of-contract lines for the program period. It is the ONLY base on which a tier or rebate % may be applied.',
+        trap: 'Trap: Ignoring RETURN rows or summing them as positive inflates the partner into a higher tier.'
+      },
+      {
+        id: 'DOM-05', category: 'Domain Terms',
+        front: 'Retroactive vs. Incremental Tier',
+        sub: 'Explain the $120,000 Apex Q1 Gold-tier dispute ($7,200 vs $4,200)',
+        answer: 'Retroactive applies the achieved tier % to EVERY dollar ($120,000 × 6% = $7,200). Incremental applies each tier % only to dollars inside that bracket ($50k×2% + $50k×4% + $20k×6% = $4,200).',
+        trap: 'Trap: Mixing the two methods creates the classic $3,000 Apex Q1 accrual overstatement!'
+      },
+      {
+        id: 'DOM-06', category: 'Domain Terms',
+        front: 'Chargeback (Approved vs. Claimed)',
+        sub: 'How does NovaTech calculate a distributor chargeback credit?',
+        answer: 'Credits the gap between wholesale price paid and approved contract price charged to the end buyer: (Wholesale − Approved Contract) × Eligible Units. Example: ($350 − $300) × 100 = $5,000 NIT chargeback on SKU-NT-202 under CON-NIT-2026.',
+        trap: 'Trap: Paying the partner’s claimed price ($280 or $820) instead of the signed contract price ($300 or $850).'
+      },
+      {
+        id: 'DOM-07', category: 'Domain Terms',
+        front: 'Tier-Drop Clawback',
+        sub: 'How do you recover rebate after post-payout returns drop a partner’s tier?',
+        answer: 'Recompute FULL entitlement at the revised tier: Clawback Due = Amount Originally Paid − (Revised Net Eligible Sales × New Tier %). Example: Metro tier-drop clawback of $1,300 (or Q18: $3,600 paid − $900 revised = $2,700 Debit Memo).',
+        trap: 'Trap: Computing Return Value × Old Tier % misses repricing the surviving sales at the lower tier ($900 under-recovery in Q18).'
+      },
+      {
+        id: 'DOM-08', category: 'Domain Terms',
+        front: '3-Way Match (P2P)',
+        sub: 'Which document governs quantity and which governs price?',
+        answer: 'PO (price/qty) must match GRN (received qty) and Supplier Invoice before payment. Approved Payable = Matched GRN Qty × PO Price. Block any variance for investigation (e.g. $6,250 3-way match variance, or Q19 $3,200 blocked variance).',
+        trap: 'Trap: Paying the supplier invoice total when GRN is short or invoice unit price exceeds PO price.'
+      },
+      {
+        id: 'DOM-09', category: 'Domain Terms',
+        front: 'Credit Memo vs. Debit Memo',
+        sub: 'Direction of each commercial document',
+        answer: 'Credit Memo reduces what the partner/vendor owes NovaTech or refunds them (used for approved Chargebacks, e.g. $5,000 NIT / $8,000 Q17). Debit Memo increases what they owe NovaTech (used for Clawback recovery, e.g. $1,300 Metro / $2,700 Q18).',
+        trap: 'Trap: Issuing a Credit Memo when recovering a clawback, or netting a rejected overclaim silently.'
+      },
+      {
+        id: 'DOM-10', category: 'Domain Terms',
+        front: 'MDM (Master Data Management)',
+        sub: 'What happens to unmapped values like SKU-NT-999?',
+        answer: 'MDM is the governed single source for partner, SKU, buyer, and contract masters. Unmapped values like SKU-NT-999 are quarantined to the MDM review queue—never invented, guessed, or silently dropped.',
+        trap: 'Trap: Using INNER JOIN in SQL or approximate VLOOKUP, which silently deletes or misprices unmapped SKUs.'
+      },
+      {
+        id: 'DOM-11', category: 'Domain Terms',
+        front: 'O2C vs. P2P',
+        sub: 'Compare Order-to-Cash and Procure-to-Pay',
+        answer: 'O2C (Order-to-Cash) is NovaTech selling: quote → SAP invoice → cash (POS/CIP world). P2P (Procure-to-Pay) is NovaTech buying: PO → GRN → vendor invoice → pay (3-Way Match world). Same match discipline, opposite direction.',
+        trap: 'Trap: Confusing customer chargeback Credit Memos (O2C) with supplier 3-Way Match payables (P2P).'
+      },
+      {
+        id: 'DOM-12', category: 'Domain Terms',
+        front: 'Accrual True-Up',
+        sub: 'How does Finance prevent margin overstatement mid-quarter?',
+        answer: 'Monthly provision booked at estimated entitlement vs. actual payout at period-end. True-Up = Actual Paid − Accrued, booked as a P&L adjustment (e.g. reversing the $3,000 Apex Gold accrual overstatement before payout).',
+        trap: 'Trap: Discovering rebate/chargeback costs only at quarter-end payout instead of accruing at Sell-Out.'
+      },
+      {
+        id: 'DOM-13', category: 'Domain Terms',
+        front: 'SLA Compliance %',
+        sub: 'NovaTech POS submission deadline rule',
+        answer: 'SLA Compliance % = POS lines submitted by the 5th of the following month / total lines due × 100. Metro’s habit of submitting on the 8th is an SLA breach (3 days late).',
+        trap: 'Trap: Comparing timestamps carelessly or treating late partner submissions as normal.'
+      },
+      {
+        id: 'DOM-14', category: 'Domain Terms',
+        front: 'Margin Erosion % (pp vs. bps)',
+        sub: 'How to measure channel program cost on margin',
+        answer: 'Gross Margin % at wholesale minus Realized Margin % after chargebacks/rebates. Expressed in percentage points (pp) and basis points (1 pp = 100 bps). Example (Q20): 37.14% → 26.67% = 10.48 pp (1,048 bps).',
+        trap: 'Trap: Mixing denominators—realized margin on $300 contract price (26.67%) vs. retained margin on $350 original wholesale (22.86%).'
+      },
+      {
+        id: 'DOM-15', category: 'Domain Terms',
+        front: 'CIP (Channel Incentive Program)',
+        sub: 'Structure of NovaTech’s CIP-2026-Q1 scheme',
+        answer: 'NovaTech’s quarterly rebate scheme on Net Eligible Sales: Bronze (0–$50k: 2%), Silver ($50k–$100k: 4%), Gold ($100k+: 6%), governed by POS proof, contract dates, and clawback rules.',
+        trap: 'Trap: Applying CIP-2026-Q1 tiers to expired contracts (e.g. CON-AM-2026 after 2026-06-30).'
+      },
+
+      // --- 5 EXCEL FORMULAS & TRAPS ---
+      {
+        id: 'XLS-01', category: 'Excel Formulas & Traps',
+        front: 'Trap: =SUM(B2:B10) returns 0 despite visible numbers',
+        sub: 'Why does it happen on raw POS ("QTY: 5 pcs", "$950") and how do you fix it?',
+        answer: 'SUM() ignores text values. Currency formatting does NOT convert stored text to numbers. Strip labels/symbols and wrap in VALUE().',
+        code: '=VALUE(TRIM(SUBSTITUTE(SUBSTITUTE(D2,"QTY:",""),"pcs","")))',
+        trap: 'Trap: Pressing F9 or changing cell Number Format to Currency—neither converts text to numeric.'
+      },
+      {
+        id: 'XLS-02', category: 'Excel Formulas & Traps',
+        front: 'Trap: DATEVALUE() on "14/04/2026" or "04/05/2026"',
+        sub: 'Why is DATEVALUE unsafe for partner POS dates and what is the safe formula?',
+        answer: 'DATEVALUE relies on system/workbook locale: "14/04/2026" errors on US locale, and "04/05/2026" silently swaps day & month (Apr 5 vs May 4), putting sales in the wrong incentive quarter.',
+        code: '=DATE(VALUE(INDEX(TEXTSPLIT(C2,"/"),3)),VALUE(INDEX(TEXTSPLIT(C2,"/"),2)),VALUE(INDEX(TEXTSPLIT(C2,"/"),1)))',
+        trap: 'Trap: Silent day/month swap is worse than #VALUE! because the row still sums into the wrong period.'
+      },
+      {
+        id: 'XLS-03', category: 'Excel Formulas & Traps',
+        front: 'XLOOKUP with MDM Quarantine Guard',
+        sub: 'Look up contract price for SKU in A2; return "UNMAPPED" if missing',
+        answer: 'Use XLOOKUP with exact match (0) and the 4th argument "UNMAPPED" so missing SKUs like SKU-NT-999 route to MDM instead of #N/A or a $0 price.',
+        code: '=XLOOKUP(UPPER(TRIM(A2)), Master!$A:$A, Master!$F:$F, "UNMAPPED", 0)',
+        trap: 'Trap: VLOOKUP(..., TRUE) approximate match returns the nearest lower SKU price silently.'
+      },
+      {
+        id: 'XLS-04', category: 'Excel Formulas & Traps',
+        front: 'Excel: Retroactive vs. Incremental Tier Formula',
+        sub: 'Write both CIP-2026-Q1 formulas for Net Eligible Sales in H2',
+        answer: 'Retroactive picks ONE rate for all of H2; Incremental slices H2 across marginal brackets using MIN/MAX(..., 0).',
+        code: 'Retro: =H2*IF(H2>=100000.01,0.06,IF(H2>=50000.01,0.04,0.02))\nIncr:  =MIN(H2,50000)*0.02+MAX(MIN(H2,100000)-50000,0)*0.04+MAX(H2-100000,0)*0.06',
+        trap: 'Trap: Applying the Retroactive formula to an Incremental contract causes the $3,000 Apex overstatement.'
+      },
+      {
+        id: 'XLS-05', category: 'Excel Formulas & Traps',
+        front: 'Excel: Approved Chargeback & Overclaim Floor',
+        sub: 'Credit (Wholesale − Contract) × Qty for SALE only; "CHECK" if Contract blank',
+        answer: 'Check blank Contract_Unit first so you never credit full wholesale. Floor Overclaim_Rejected at 0 with MAX(..., 0).',
+        code: 'Approved: =IF(D2="","CHECK",IF(F2<>"SALE",0,(C2-D2)*B2))\nRejected: =IF(F2<>"SALE",0,MAX((D2-E2),0)*B2)',
+        trap: 'Trap: Using Claimed_Contract (E2) in Approved Chargeback pays the partner’s assertion instead of the contract.'
+      },
+
+      // --- 5 SQL PATTERNS ---
+      {
+        id: 'SQL-01', category: 'SQL Patterns',
+        front: 'PostgreSQL: Sign-Aware Net Eligible Sales',
+        sub: 'How to aggregate SALE and RETURN rows accurately',
+        answer: 'Use CASE WHEN inside SUM() so SALE adds qty × price and RETURN subtracts qty × price.',
+        code: "SUM(CASE WHEN tx_type='SALE' THEN reported_qty*reported_unit_price\n         WHEN tx_type='RETURN' THEN -reported_qty*reported_unit_price END) AS net_eligible_sales",
+        trap: 'Trap: Filtering WHERE tx_type=\'SALE\' or summing RETURN positively inflates Net Eligible Sales.'
+      },
+      {
+        id: 'SQL-02', category: 'SQL Patterns',
+        front: 'PostgreSQL: Avoiding the Fan-Out Trap on Tier Joins',
+        sub: 'Why must you aggregate in a CTE before joining incentive_tiers?',
+        answer: 'Aggregate net_eligible_sales per partner_id in a CTE first, THEN range-join incentive_tiers on BETWEEN min_net_sales AND max_net_sales.',
+        code: "WITH net AS (SELECT partner_id, SUM(...) AS net_sales FROM partner_pos_submissions GROUP BY 1)\nSELECT n.*, t.tier_name FROM net n JOIN incentive_tiers t ON n.net_sales BETWEEN t.min_net_sales AND t.max_net_sales;",
+        trap: 'Trap: Joining tiers at row-grain before GROUP BY fans out rows and double-counts sales.'
+      },
+      {
+        id: 'SQL-03', category: 'SQL Patterns',
+        front: 'PostgreSQL: Duplicate Batch Audit (Horizon INV-2026-8809)',
+        sub: 'Detect invoices submitted across multiple batches',
+        answer: 'Group by invoice_id, filter HAVING COUNT(*) > 1, and list batches with STRING_AGG.',
+        code: "SELECT invoice_id, COUNT(*) AS row_count,\n       STRING_AGG(DISTINCT batch_id, ', ' ORDER BY batch_id) AS batch_ids\nFROM partner_pos_submissions GROUP BY invoice_id HAVING COUNT(*) > 1;",
+        trap: 'Trap: Using SELECT DISTINCT hides the duplicate audit trail instead of surfacing which batches collided.'
+      },
+      {
+        id: 'SQL-04', category: 'SQL Patterns',
+        front: 'PostgreSQL: Unmapped SKU Anti-Join (vs. NOT IN)',
+        sub: 'Find SKU-NT-999 without risking a silent empty result',
+        answer: 'Use LEFT JOIN with UPPER(TRIM(...)) on both keys and filter WHERE m.sku_id IS NULL.',
+        code: "SELECT p.submission_id, p.invoice_id, p.sku_id\nFROM partner_pos_submissions p\nLEFT JOIN product_master m ON UPPER(TRIM(p.sku_id)) = UPPER(TRIM(m.sku_id))\nWHERE m.sku_id IS NULL;",
+        trap: 'Trap: NOT IN (subquery) evaluates to UNKNOWN for ALL rows if a single NULL exists in the subquery.'
+      },
+      {
+        id: 'SQL-05', category: 'SQL Patterns',
+        front: 'PostgreSQL: Exact ID Lookup & Deterministic Dedupe',
+        sub: 'Why never LIKE on SKU keys, and how to dedupe with DISTINCT ON',
+        answer: 'Use = with UPPER(TRIM()) for IDs, and DISTINCT ON (invoice_id) with a deterministic ORDER BY submitted_at DESC (latest resubmission) or ASC (first valid).',
+        code: "SELECT DISTINCT ON (invoice_id) *\nFROM partner_pos_submissions\nORDER BY invoice_id, submitted_at DESC;",
+        trap: 'Trap: LIKE \'%101%\' pulls lookalike SKUs into a chargeback claim.'
+      },
+
+      // --- 5 DAX & KPIs ---
+      {
+        id: 'DAX-01', category: 'DAX & KPIs',
+        front: 'DAX: Safe SLA Compliance % & FPY %',
+        sub: 'Prevent #DIV/0! on empty partner/month slices',
+        answer: 'Wrap numerator and denominator in DIVIDE(), which safely returns BLANK() when COUNTROWS(POS) = 0.',
+        code: 'SLA Compliance % = DIVIDE(CALCULATE(COUNTROWS(POS), POS[SLAStatus]="On-Time"), COUNTROWS(POS))',
+        trap: 'Trap: Using the "/" operator throws #DIV/0! errors across KPI cards when a filter has 0 rows.'
+      },
+      {
+        id: 'DAX-02', category: 'DAX & KPIs',
+        front: 'DAX: Retroactive Rebate Accrual with VAR / SWITCH',
+        sub: 'Compute CIP-2026-Q1 tier rate cleanly inside one measure',
+        answer: 'Store the tier rate in a VAR using SWITCH(TRUE(), ...) and multiply [Net Eligible Sales] * r after RETURN.',
+        code: 'Rebate Accrual = [Net Eligible Sales] * VAR r = SWITCH(TRUE(), [Net Eligible Sales]>=100000.01, 0.06, [Net Eligible Sales]>=50000.01, 0.04, 0.02) RETURN r',
+        trap: 'Trap: Applying incremental logic in one visual and retroactive in another without locking the contract method.'
+      },
+      {
+        id: 'DAX-03', category: 'DAX & KPIs',
+        front: 'DAX: Approved Chargeback (SUMX Row Context)',
+        sub: 'Why SUMX beats SUM of a precomputed column',
+        answer: 'SUMX iterates row-by-row over POS so unit price updates in masters/SAP flow dynamically without stale calculated columns.',
+        code: 'Approved Chargeback = SUMX(POS, (POS[WholesalePrice] - POS[ContractPrice]) * POS[Qty])',
+        trap: 'Trap: Precomputed columns drift when SAP wholesale or contract prices are corrected.'
+      },
+      {
+        id: 'DAX-04', category: 'DAX & KPIs',
+        front: 'DAX: Net Eligible Sales (CALCULATE Context)',
+        sub: 'Lock partner, eligibility, and SALE type in the measure',
+        answer: 'Use CALCULATE to enforce Eligible="Y" and TxType="SALE" in the measure itself rather than relying on manual visual filters.',
+        code: 'Net Eligible Sales = CALCULATE(SUM(POS[NetAmount]), POS[Eligible]="Y", POS[TxType]="SALE")',
+        trap: 'Trap: Hand-typed visual-level filters break when measures are reused in other report pages.'
+      },
+      {
+        id: 'DAX-05', category: 'DAX & KPIs',
+        front: 'DAX: Time Intelligence (SAMEPERIODLASTYEAR)',
+        sub: 'Prerequisite for accurate YoY Sell-Out comparisons',
+        answer: 'Requires a dedicated, marked Date table with continuous dates linked to POS[TxDate].',
+        code: 'Net Sales PY = CALCULATE([Net Eligible Sales], SAMEPERIODLASTYEAR(\'Date\'[Date]))',
+        trap: 'Trap: Calling SAMEPERIODLASTYEAR directly on raw POS[TxDate] misaligns months with missing transaction days.'
+      }
+    ];
+
+    const STORAGE_KEY = 'gp_flashcards_mastered';
+    const CATEGORIES = ['All', 'Domain Terms', 'Excel Formulas & Traps', 'SQL Patterns', 'DAX & KPIs'];
+
+    let masteredIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let activeCategory = 'All';
+    let unmasteredOnly = false;
+    let deck = [...CARDS];
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    function saveMastered() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+      window.dispatchEvent(new Event('gp-progress-updated'));
+    }
+
+    function rebuildDeck(preserveOrder = false) {
+      let filtered = CARDS.filter((c) => activeCategory === 'All' || c.category === activeCategory);
+      if (unmasteredOnly) {
+        filtered = filtered.filter((c) => !masteredIds.has(c.id));
+      }
+      if (preserveOrder && deck.length > 0) {
+        const orderMap = new Map(deck.map((c, i) => [c.id, i]));
+        filtered.sort((a, b) => (orderMap.get(a.id) ?? 999) - (orderMap.get(b.id) ?? 999));
+      }
+      deck = filtered;
+      if (currentIndex >= deck.length) currentIndex = Math.max(0, deck.length - 1);
+      isFlipped = false;
+      renderAll();
+    }
+
+    function shuffleDeck() {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      isFlipped = false;
+      renderAll();
+    }
+
+    function renderProgress() {
+      const total = CARDS.length;
+      const done = masteredIds.size;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('mastery-count').textContent = `${done} / ${total}`;
+      document.getElementById('mastery-pct').textContent = `${pct}%`;
+      document.getElementById('mastery-bar').style.width = `${pct}%`;
+
+      const statsEl = document.getElementById('category-stats');
+      if (statsEl) {
+        statsEl.innerHTML = CATEGORIES.filter((c) => c !== 'All').map((cat) => {
+          const catCards = CARDS.filter((x) => x.category === cat);
+          const catDone = catCards.filter((x) => masteredIds.has(x.id)).length;
+          return `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 font-mono">${cat}: <strong class="text-slate-800 dark:text-zinc-200">${catDone}/${catCards.length}</strong></span>`;
+        }).join('');
+      }
+    }
+
+    function renderCard() {
+      const scene = document.getElementById('flashcard-scene');
+      const inner = document.getElementById('flashcard-inner');
+      const emptyState = document.getElementById('empty-deck-state');
+      const counter = document.getElementById('card-counter');
+      const statusPill = document.getElementById('card-status-pill');
+
+      if (deck.length === 0) {
+        scene?.classList.add('hidden');
+        emptyState?.classList.remove('hidden');
+        if (counter) counter.textContent = '0 of 0';
+        if (statusPill) statusPill.textContent = 'Complete';
+        return;
+      }
+
+      scene?.classList.remove('hidden');
+      emptyState?.classList.add('hidden');
+
+      const card = deck[currentIndex];
+      const isMastered = masteredIds.has(card.id);
+
+      if (counter) counter.textContent = `Card ${currentIndex + 1} of ${deck.length}`;
+      if (statusPill) {
+        statusPill.textContent = isMastered ? 'Mastered ✓' : 'Needs Review';
+        statusPill.className = `px-2.5 py-0.5 rounded-full font-semibold ${isMastered ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'}`;
+      }
+
+      document.getElementById('front-cat').textContent = card.category;
+      document.getElementById('front-id').textContent = card.id;
+      document.getElementById('front-title').textContent = card.front;
+      document.getElementById('front-sub').textContent = card.sub;
+
+      document.getElementById('back-id').textContent = card.id;
+      document.getElementById('back-answer').textContent = card.answer;
+
+      const codeEl = document.getElementById('back-code');
+      if (card.code) {
+        codeEl.textContent = card.code;
+        codeEl.classList.remove('hidden');
+      } else {
+        codeEl.classList.add('hidden');
+      }
+
+      document.getElementById('back-trap').textContent = card.trap;
+
+      if (inner) {
+        inner.classList.toggle('rotate-y-180', isFlipped);
+      }
+    }
+
+    function renderQuickJump() {
+      const grid = document.getElementById('quick-jump-grid');
+      if (!grid) return;
+
+      grid.innerHTML = deck.map((c, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isDone = masteredIds.has(c.id);
+        return `
+          <button type="button" data-jump-idx="${idx}"
+            class="jump-btn text-left px-3 py-2 rounded-xl border text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${isCurrent ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200' : 'border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-950 hover:border-blue-400 text-slate-700 dark:text-zinc-300'}">
+            <span class="truncate"><span class="font-mono text-[10px] opacity-70 mr-1.5">${c.id}</span>${escapeHtml(c.front)}</span>
+            <span class="shrink-0 w-2 h-2 rounded-full ${isDone ? 'bg-emerald-500' : 'bg-amber-400'}"></span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.jump-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentIndex = Number(btn.getAttribute('data-jump-idx'));
+          isFlipped = false;
+          renderCard();
+          renderQuickJump();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderProgress();
+      renderCard();
+      renderQuickJump();
+    }
+
+    function flipCard() {
+      if (deck.length === 0) return;
+      isFlipped = !isFlipped;
+      renderCard();
+    }
+
+    function prevCard() {
+      if (deck.length === 0) return;
+      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      isFlipped = false;
+      renderCard();
+      renderQuickJump();
+    }
+
+    function nextCard() {
+      if (deck.length === 0) return;
+      currentIndex = (currentIndex + 1) % deck.length;
+      isFlipped = false;
+      renderCard();
+      renderQuickJump();
+    }
+
+    function markMastered() {
+      if (deck.length === 0) return;
+      const card = deck[currentIndex];
+      masteredIds.add(card.id);
+      saveMastered();
+      if (unmasteredOnly) {
+        rebuildDeck(true);
+      } else {
+        if (currentIndex < deck.length - 1) currentIndex++;
+        isFlipped = false;
+        renderAll();
+      }
+    }
+
+    function markNeedsReview() {
+      if (deck.length === 0) return;
+      const card = deck[currentIndex];
+      masteredIds.delete(card.id);
+      saveMastered();
+      if (currentIndex < deck.length - 1) currentIndex++;
+      isFlipped = false;
+      renderAll();
+    }
+
+    // Event Listeners
+    document.getElementById('flashcard-scene')?.addEventListener('click', flipCard);
+    document.getElementById('flip-btn')?.addEventListener('click', flipCard);
+    document.getElementById('prev-btn')?.addEventListener('click', prevCard);
+    document.getElementById('next-btn')?.addEventListener('click', nextCard);
+    document.getElementById('mastered-btn')?.addEventListener('click', markMastered);
+    document.getElementById('review-btn')?.addEventListener('click', markNeedsReview);
+    document.getElementById('shuffle-btn')?.addEventListener('click', shuffleDeck);
+
+    document.getElementById('unmastered-only-toggle')?.addEventListener('change', (e) => {
+      unmasteredOnly = e.target.checked;
+      currentIndex = 0;
+      rebuildDeck();
+    });
+
+    document.querySelectorAll('.cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-cat');
+        document.querySelectorAll('.cat-btn').forEach((b) => {
+          const active = b.getAttribute('data-cat') === activeCategory;
+          b.className = `cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${active ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-blue-400'}`;
+        });
+        currentIndex = 0;
+        rebuildDeck();
+      });
+    });
+
+    document.getElementById('reset-progress-btn')?.addEventListener('click', () => {
+      masteredIds.clear();
+      saveMastered();
+      rebuildDeck(true);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target?.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const cmdkOpen = !document.getElementById('cmdk-modal')?.classList.contains('hidden');
+      if (cmdkOpen) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevCard();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextCard();
+      } else if (e.key.toLowerCase() === 'm') {
+        e.preventDefault();
+        markMastered();
+      } else if (e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        markNeedsReview();
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Init
+    rebuildDeck();
+  </script>
+</BaseLayout>

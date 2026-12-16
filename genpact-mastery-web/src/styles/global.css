@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Clean prose styling for rendered Markdown modules */
+.prose-guide h1 { @apply text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-zinc-50 mb-3 mt-2; }
+.prose-guide h2 { @apply text-xl md:text-2xl font-bold text-slate-900 dark:text-zinc-100 mt-10 mb-3 pb-2 border-b border-slate-200 dark:border-zinc-800 scroll-mt-20; }
+.prose-guide h3 { @apply text-lg font-bold text-slate-800 dark:text-zinc-200 mt-6 mb-2 scroll-mt-20; }
+.prose-guide h4 { @apply text-base font-semibold text-slate-800 dark:text-zinc-200 mt-4 mb-1.5; }
+.prose-guide p { @apply text-sm md:text-[15px] leading-relaxed text-slate-700 dark:text-zinc-300 my-3; }
+.prose-guide ul { @apply list-disc pl-6 my-3 space-y-1.5 text-sm md:text-[15px] text-slate-700 dark:text-zinc-300; }
+.prose-guide ol { @apply list-decimal pl-6 my-3 space-y-1.5 text-sm md:text-[15px] text-slate-700 dark:text-zinc-300; }
+.prose-guide blockquote { @apply border-l-4 border-blue-500 bg-blue-50/60 dark:bg-blue-950/30 px-4 py-2.5 rounded-r-lg my-4 text-sm text-slate-700 dark:text-zinc-300; }
+.prose-guide pre { @apply bg-slate-900 text-slate-100 dark:bg-zinc-950 border border-slate-800 rounded-xl p-4 overflow-x-auto text-xs md:text-sm my-4 font-mono leading-relaxed; }
+.prose-guide :not(pre) > code { @apply bg-slate-100 dark:bg-zinc-800 text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded text-[13px] font-mono; }
+.prose-guide table { @apply w-full text-left border-collapse my-5 text-xs md:text-sm block overflow-x-auto; }
+.prose-guide thead th { @apply bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-200 font-semibold px-3 py-2 border border-slate-200 dark:border-zinc-700 whitespace-nowrap; }
+.prose-guide tbody td { @apply px-3 py-2 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 align-top; }
+.prose-guide tbody tr:nth-child(even) { @apply bg-slate-50/70 dark:bg-zinc-900/40; }
+.prose-guide a { @apply text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-500; }
+.prose-guide hr { @apply my-8 border-slate-200 dark:border-zinc-800; }

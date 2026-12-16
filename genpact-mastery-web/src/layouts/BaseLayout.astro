@@ -1,0 +1,254 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  activePath?: string;
+}
+
+const { title = 'Genpact Analyst Mastery Platform', activePath = '' } = Astro.props;
+
+const navModules = [
+  { href: '/modules/00-index', num: '00', label: 'Index & Study Plan' },
+  { href: '/modules/01-domain', num: '01', label: 'Domain & Lifecycles' },
+  { href: '/modules/02-excel', num: '02', label: 'Excel Mastery' },
+  { href: '/modules/03-sql', num: '03', label: 'SQL (PostgreSQL)' },
+  { href: '/modules/04-powerbi', num: '04', label: 'Power BI & DAX' },
+  { href: '/modules/05-enterprise', num: '05', label: 'Enterprise & Auto' },
+  { href: '/modules/06-scenarios', num: '06', label: 'Scenarios & Resume' },
+  { href: '/modules/07-cheatsheet', num: '07', label: 'Cheatsheet & Mock' },
+];
+
+const navPlaygrounds = [
+  { href: '/playground/rebate-simulator', label: 'Rebate & Clawback Lab' },
+  { href: '/playground/pos-conditioning', label: 'POS & Excel Recon Lab' },
+  { href: '/playground/sql-lab', label: 'SQL Schema & 16-Query Lab' },
+  { href: '/playground/mock-exam', label: 'Timed Mock Exam (25 Qs)' },
+  { href: '/playground/flashcards', label: 'Flashcards & Trap Deck' },
+  { href: '/playground/enterprise-flow', label: 'Enterprise Stack & STAR' },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} | NovaTech Commercial Ops</title>
+  <script is:inline>
+    const savedTheme = localStorage.getItem('gp_theme');
+    if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+    else document.documentElement.classList.add('dark');
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen antialiased">
+
+  <!-- Top Utility Header -->
+  <header class="sticky top-0 z-40 h-14 border-b border-slate-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur px-4 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-semibold">Menu</button>
+      <a href="/" class="flex items-center gap-2 font-bold text-sm md:text-base tracking-tight text-slate-900 dark:text-zinc-50">
+        <span class="w-7 h-7 rounded-lg bg-blue-600 text-white grid place-items-center text-xs font-mono">NT</span>
+        <span>Genpact POS &amp; CIP Mastery</span>
+      </a>
+    </div>
+
+    <!-- Search Trigger (Ctrl+K) -->
+    <button id="cmdk-open" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-100/70 dark:bg-zinc-900 text-xs text-slate-500 dark:text-zinc-400 hover:border-blue-500 transition-colors">
+      <span>Jump to module, formula, SQL, or scenario...</span>
+      <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 font-mono text-[11px]">Ctrl K</kbd>
+    </button>
+
+    <!-- Productivity Bar: Pomodoro + Zen + Theme -->
+    <div class="flex items-center gap-2">
+      <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-100/70 dark:bg-zinc-900 text-xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-500" id="pomo-dot"></span>
+        <span id="pomo-display" class="font-mono font-semibold">25:00</span>
+        <button id="pomo-toggle" class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[11px] font-medium">Start</button>
+        <button id="pomo-reset" class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-zinc-800 text-[11px]">Reset</button>
+      </div>
+      <button id="zen-toggle" title="Toggle Focus/Zen Mode" class="hidden lg:inline-flex px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-medium hover:border-blue-500">
+        Zen
+      </button>
+      <button id="theme-toggle" title="Toggle Dark/Light Mode" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-medium hover:border-blue-500">
+        Theme
+      </button>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto flex">
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:block w-68 shrink-0 border-r border-slate-200 dark:border-zinc-800 min-h-[calc(100vh-3.5rem)] p-4 space-y-6 bg-white/50 dark:bg-zinc-950">
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-2">
+          <span>Study Modules</span>
+          <span id="sidebar-progress-badge" class="font-mono text-blue-600 dark:text-blue-400">0/8</span>
+        </div>
+        <nav class="space-y-1">
+          {navModules.map(m => (
+            <a href={m.href} data-nav-slug={m.num}
+              class={`flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-colors ${activePath === m.href ? 'bg-blue-600 text-white' : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-900'}`}>
+              <span class="truncate"><span class="font-mono opacity-75 mr-1.5">{m.num}</span>{m.label}</span>
+              <span class="mod-done-dot hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0" data-dot={m.num}></span>
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-2">
+          Interactive Labs &amp; Practice
+        </div>
+        <nav class="space-y-1">
+          {navPlaygrounds.map(p => (
+            <a href={p.href}
+              class={`block px-2.5 py-2 rounded-lg text-xs font-medium transition-colors ${activePath === p.href ? 'bg-blue-600 text-white' : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-900'}`}>
+              {p.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-100/70 dark:bg-zinc-900/70 p-3 text-xs space-y-2">
+        <div class="font-semibold text-slate-800 dark:text-zinc-200">Practice Downloads</div>
+        <div class="flex flex-col gap-1">
+          <a href="/practice_assets/novatech_postgres_seed.sql" download class="text-blue-600 dark:text-blue-400 hover:underline font-mono">novatech_postgres_seed.sql</a>
+          <a href="/practice_assets/partner_pos_raw.csv" download class="text-blue-600 dark:text-blue-400 hover:underline font-mono">partner_pos_raw.csv</a>
+          <a href="/practice_assets/sap_invoices.csv" download class="text-blue-600 dark:text-blue-400 hover:underline font-mono">sap_invoices.csv</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-4 md:p-8">
+      <slot />
+    </main>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div id="cmdk-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-start justify-center pt-20 px-4">
+    <div class="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
+      <div class="p-3 border-b border-slate-200 dark:border-zinc-800 flex items-center gap-2">
+        <input id="cmdk-input" type="text" placeholder="Search modules, topics (clawback, xlookup, window, dax, star)..."
+          class="w-full bg-transparent text-sm outline-none text-slate-900 dark:text-zinc-100 placeholder:text-slate-400" />
+        <button id="cmdk-close" class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-zinc-800">Esc</button>
+      </div>
+      <div id="cmdk-results" class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-zinc-800 text-xs"></div>
+    </div>
+  </div>
+
+  <script is:inline>
+    // Theme toggle
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('gp_theme', isDark ? 'dark' : 'light');
+    });
+
+    // Mobile drawer
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+      const sb = document.getElementById('app-sidebar');
+      sb?.classList.toggle('hidden');
+      sb?.classList.toggle('fixed');
+      sb?.classList.toggle('inset-y-14');
+      sb?.classList.toggle('left-0');
+      sb?.classList.toggle('z-40');
+      sb?.classList.toggle('bg-white');
+      sb?.classList.toggle('dark:bg-zinc-950');
+    });
+
+    // Zen mode
+    document.getElementById('zen-toggle')?.addEventListener('click', () => {
+      document.getElementById('app-sidebar')?.classList.toggle('lg:hidden');
+    });
+
+    // Sync sidebar completion badges
+    function syncSidebarProgress() {
+      const done = JSON.parse(localStorage.getItem('gp_completed_modules') || '[]');
+      const badge = document.getElementById('sidebar-progress-badge');
+      if (badge) badge.textContent = `${done.length}/8`;
+      document.querySelectorAll('.mod-done-dot').forEach(dot => {
+        const num = dot.getAttribute('data-dot');
+        dot.classList.toggle('hidden', !done.includes(num));
+      });
+    }
+    syncSidebarProgress();
+    window.addEventListener('gp-progress-updated', syncSidebarProgress);
+
+    // Pomodoro Timer
+    let pomoSecs = 25 * 60;
+    let pomoTimer = null;
+    function renderPomo() {
+      const m = String(Math.floor(pomoSecs / 60)).padStart(2, '0');
+      const s = String(pomoSecs % 60).padStart(2, '0');
+      const el = document.getElementById('pomo-display');
+      if (el) el.textContent = `${m}:${s}`;
+    }
+    document.getElementById('pomo-toggle')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (pomoTimer) {
+        clearInterval(pomoTimer);
+        pomoTimer = null;
+        btn.textContent = 'Start';
+      } else {
+        btn.textContent = 'Pause';
+        pomoTimer = setInterval(() => {
+          if (pomoSecs > 0) { pomoSecs--; renderPomo(); }
+          else { clearInterval(pomoTimer); pomoTimer = null; btn.textContent = 'Done!'; }
+        }, 1000);
+      }
+    });
+    document.getElementById('pomo-reset')?.addEventListener('click', () => {
+      if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
+      pomoSecs = 25 * 60;
+      const btn = document.getElementById('pomo-toggle');
+      if (btn) btn.textContent = 'Start';
+      renderPomo();
+    });
+
+    // Command Palette (Ctrl+K)
+    const CMD_ITEMS = [
+      { title: 'Home Dashboard & Study Readiness', url: '/', tag: 'Home', kw: 'dashboard progress plan' },
+      { title: '00 — Index, POS vs CIP Role Matrix & Study Plan', url: '/modules/00-index', tag: 'Module', kw: 'index study plan novatech' },
+      { title: '01 — Commercial Ops, POS Conditioning, Chargebacks, Clawbacks, 3-Way Match', url: '/modules/01-domain', tag: 'Module', kw: 'pos cip conditioning chargeback clawback mdm 3-way match o2c p2p' },
+      { title: '02 — Excel Mastery: XLOOKUP, SUMIFS, Tiered Rebates & 10 Traps', url: '/modules/02-excel', tag: 'Module', kw: 'excel vlookup xlookup index match sumifs sumproduct pivot traps' },
+      { title: '03 — SQL Mastery (PostgreSQL): Fan-Out Trap, Joins, CTEs, Window Functions', url: '/modules/03-sql', tag: 'Module', kw: 'sql postgres join cte row_number rank dense_rank lag lead having' },
+      { title: '04 — Power BI, DAX & Commercial KPIs', url: '/modules/04-powerbi', tag: 'Module', kw: 'power bi dax star schema sumx calculate divide kpi margin erosion fpy' },
+      { title: '05 — Enterprise Stack (Salesforce, SAP, Power Automate, n8n)', url: '/modules/05-enterprise', tag: 'Module', kw: 'salesforce sap vba power automate n8n webhook api' },
+      { title: '06 — RCA, 10 Scenarios, Resume Defense & HR Fitment', url: '/modules/06-scenarios', tag: 'Module', kw: 'rca 5 whys fishbone scenarios resume rannlab star hr' },
+      { title: '07 — Quick Revision Cheatsheet & 25-Q Mock Test', url: '/modules/07-cheatsheet', tag: 'Module', kw: 'cheatsheet mock test exam answers' },
+      { title: 'Lab: Rebate, Chargeback & Tier-Drop Clawback Simulator', url: '/playground/rebate-simulator', tag: 'Lab', kw: 'simulator calculator rebate chargeback clawback' },
+      { title: 'Lab: POS Conditioning & Excel Formula Workbench', url: '/playground/pos-conditioning', tag: 'Lab', kw: 'pos conditioning messy clean xlookup formula' },
+      { title: 'Lab: PostgreSQL Schema & 16-Query Explorer', url: '/playground/sql-lab', tag: 'Lab', kw: 'sql schema erd queries fan out' },
+      { title: 'Lab: Timed 25-Question OA & Interview Mock Exam', url: '/playground/mock-exam', tag: 'Practice', kw: 'quiz test timer exam' },
+      { title: 'Lab: Spaced-Repetition Flashcards & Trap Deck', url: '/playground/flashcards', tag: 'Revision', kw: 'flashcards terms traps' },
+      { title: 'Lab: E2E Enterprise Stack & Resume STAR Hub', url: '/playground/enterprise-flow', tag: 'Career', kw: 'enterprise stack star resume' },
+    ];
+
+    const modal = document.getElementById('cmdk-modal');
+    const cmdInput = document.getElementById('cmdk-input');
+    const cmdResults = document.getElementById('cmdk-results');
+
+    function renderCmd(q = '') {
+      const term = q.trim().toLowerCase();
+      const hits = CMD_ITEMS.filter(i => !term || i.title.toLowerCase().includes(term) || i.kw.includes(term));
+      cmdResults.innerHTML = hits.map(i => `
+        <a href="${i.url}" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-100 dark:hover:bg-zinc-800">
+          <span class="font-medium text-slate-800 dark:text-zinc-200">${i.title}</span>
+          <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-[11px] font-mono text-blue-600 dark:text-blue-400">${i.tag}</span>
+        </a>
+      `).join('') || '<div class="p-4 text-slate-400">No matches found.</div>';
+    }
+    function openCmd() { modal?.classList.remove('hidden'); cmdInput.value = ''; renderCmd(''); cmdInput?.focus(); }
+    function closeCmd() { modal?.classList.add('hidden'); }
+
+    document.getElementById('cmdk-open')?.addEventListener('click', openCmd);
+    document.getElementById('cmdk-close')?.addEventListener('click', closeCmd);
+    modal?.addEventListener('click', (e) => { if (e.target === modal) closeCmd(); });
+    cmdInput?.addEventListener('input', (e) => renderCmd(e.target.value));
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape') closeCmd();
+    });
+  </script>
+</body>
+</html>

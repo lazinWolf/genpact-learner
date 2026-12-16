@@ -1,0 +1,984 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Enterprise Stack, RCA & Resume STAR Hub" activePath="/playground/enterprise-flow">
+  <div class="space-y-10 pb-16">
+    <!-- Hero Header -->
+    <section class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-gradient-to-br from-white via-slate-50 to-blue-50/60 dark:from-zinc-900 dark:via-zinc-900 dark:to-blue-950/30 p-6 md:p-8 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 text-xs font-semibold tracking-wide uppercase">
+            <span>Commercial Ops War Room</span>
+            <span>•</span>
+            <span>NovaTech &amp; Candidate Defense</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-zinc-50">
+            Enterprise Stack, RCA Playbook &amp; Resume STAR Hub
+          </h1>
+          <p class="text-sm md:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Trace how commercial data flows from <span class="font-semibold text-slate-800 dark:text-zinc-200">Salesforce CRM</span> to <span class="font-semibold text-slate-800 dark:text-zinc-200">SAP ERP</span>, <span class="font-semibold text-slate-800 dark:text-zinc-200">Excel/PostgreSQL</span>, <span class="font-semibold text-slate-800 dark:text-zinc-200">Power BI</span>, and <span class="font-semibold text-slate-800 dark:text-zinc-200">Automation</span>—then drill root-cause analysis and defend every bullet on your resume.
+          </p>
+        </div>
+
+        <!-- Quick Anchor Pills -->
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a href="#enterprise-stack" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            1. 5-Stage Stack
+          </a>
+          <a href="#rca-explorer" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            2. RCA &amp; 10 Exceptions
+          </a>
+          <a href="#star-hub" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            3. Resume STAR &amp; HR
+          </a>
+        </div>
+      </div>
+
+      <!-- NovaTech Financial Exposure Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-6 pt-6 border-t border-slate-200/80 dark:border-zinc-800">
+        <div class="rounded-xl bg-white/80 dark:bg-zinc-950/70 border border-slate-200 dark:border-zinc-800 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Apex Q1 Exposure</div>
+          <div class="text-lg font-extrabold font-mono text-blue-600 dark:text-blue-400 mt-0.5">$120,000</div>
+          <div class="text-[11px] text-slate-500 dark:text-zinc-500">Tiered Q1 Rebate Accrual</div>
+        </div>
+        <div class="rounded-xl bg-white/80 dark:bg-zinc-950/70 border border-slate-200 dark:border-zinc-800 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Rebate Leakage</div>
+          <div class="text-lg font-extrabold font-mono text-amber-600 dark:text-amber-400 mt-0.5">$7,200 vs $4,200</div>
+          <div class="text-[11px] text-slate-500 dark:text-zinc-500">$3,000 Gross/Net Drift</div>
+        </div>
+        <div class="rounded-xl bg-white/80 dark:bg-zinc-950/70 border border-slate-200 dark:border-zinc-800 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">NIT Chargeback</div>
+          <div class="text-lg font-extrabold font-mono text-rose-600 dark:text-rose-400 mt-0.5">$5,000</div>
+          <div class="text-[11px] text-slate-500 dark:text-zinc-500">Duplicate / Unverified Claim</div>
+        </div>
+        <div class="rounded-xl bg-white/80 dark:bg-zinc-950/70 border border-slate-200 dark:border-zinc-800 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Metro Clawback</div>
+          <div class="text-lg font-extrabold font-mono text-violet-600 dark:text-violet-400 mt-0.5">$1,300</div>
+          <div class="text-[11px] text-slate-500 dark:text-zinc-500">BATCH-2026-04A Tier-Drop</div>
+        </div>
+        <div class="rounded-xl bg-white/80 dark:bg-zinc-950/70 border border-slate-200 dark:border-zinc-800 p-3 col-span-2 sm:col-span-1">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">3-Way Match</div>
+          <div class="text-lg font-extrabold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">$6,250</div>
+          <div class="text-[11px] text-slate-500 dark:text-zinc-500">PO / GRN / Invoice Variance</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: INTERACTIVE 5-STAGE ENTERPRISE STACK FLOW               -->
+    <!-- =================================================================== -->
+    <section id="enterprise-stack" class="scroll-mt-20 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Section 01</span>
+          <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-zinc-50">
+            5-Stage Enterprise Commercial Stack Flow
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-zinc-400">
+            Click any stage node below to inspect its Core Objects, Analyst Duties, Failure Modes, and your n8n/Resume Bridge.
+          </p>
+        </div>
+        <div class="text-xs font-mono text-slate-500 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800">
+          SFDC → SAP → SQL/Excel → Power BI → Automation
+        </div>
+      </div>
+
+      <!-- Flow Stepper Nodes -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="stack-nodes">
+        <button type="button" data-stage="01" class="stack-node text-left rounded-xl border-2 border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 p-4 transition-all cursor-pointer shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-600 text-white">01</span>
+            <span class="text-[11px] font-semibold text-blue-700 dark:text-blue-300">Upstream</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 dark:text-zinc-50">Salesforce CRM</div>
+          <div class="text-xs text-slate-600 dark:text-zinc-400 mt-1">Deals, Rebate Agreements &amp; Partner Master</div>
+        </button>
+
+        <button type="button" data-stage="02" class="stack-node text-left rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:border-blue-400 transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">02</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">System of Record</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 dark:text-zinc-50">SAP ERP</div>
+          <div class="text-xs text-slate-600 dark:text-zinc-400 mt-1">Sales Orders, Billing, FI Ledger &amp; Credit Memos</div>
+        </button>
+
+        <button type="button" data-stage="03" class="stack-node text-left rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:border-blue-400 transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">03</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">Recon Engine</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 dark:text-zinc-50">Excel &amp; PostgreSQL</div>
+          <div class="text-xs text-slate-600 dark:text-zinc-400 mt-1">POS Conditioning, 3-Way Match &amp; SQL Audits</div>
+        </button>
+
+        <button type="button" data-stage="04" class="stack-node text-left rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:border-blue-400 transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">04</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">BI &amp; Control</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 dark:text-zinc-50">Power BI Governance</div>
+          <div class="text-xs text-slate-600 dark:text-zinc-400 mt-1">Star Schema, DAX KPIs, RLS &amp; Executive SLA</div>
+        </button>
+
+        <button type="button" data-stage="05" class="stack-node text-left rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:border-blue-400 transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">05</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">Orchestration</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 dark:text-zinc-50">Power Automate / VBA / n8n</div>
+          <div class="text-xs text-slate-600 dark:text-zinc-400 mt-1">Webhooks, Exception Routing &amp; Auto-Alerts</div>
+        </button>
+      </div>
+
+      <!-- Stage Detail Inspector -->
+      <div id="stack-inspector" class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 md:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-zinc-800">
+          <div class="flex items-center gap-3">
+            <span id="insp-badge" class="font-mono text-sm font-bold px-2.5 py-1 rounded-lg bg-blue-600 text-white">01</span>
+            <div>
+              <h3 id="insp-title" class="text-lg font-bold text-slate-900 dark:text-zinc-50">01 Salesforce CRM — Commercial Intent &amp; Partner Agreements</h3>
+              <p id="insp-sub" class="text-xs text-slate-500 dark:text-zinc-400">Where deals, special pricing authorizations (SPAs), and partner rebate tiers originate.</p>
+            </div>
+          </div>
+          <span id="insp-tag" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">Upstream Master</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <!-- Core Objects -->
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Core Objects &amp; Tables</div>
+            <ul id="insp-objects" class="space-y-1.5 text-xs md:text-sm text-slate-700 dark:text-zinc-300"></ul>
+          </div>
+
+          <!-- Analyst Duties -->
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Analyst Duties</div>
+            <ul id="insp-duties" class="space-y-1.5 text-xs md:text-sm text-slate-700 dark:text-zinc-300"></ul>
+          </div>
+
+          <!-- Failure Modes -->
+          <div class="rounded-xl border border-rose-200/80 dark:border-rose-900/50 bg-rose-50/50 dark:bg-rose-950/20 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-2">Failure Modes (NovaTech Traps)</div>
+            <ul id="insp-failures" class="space-y-1.5 text-xs md:text-sm text-slate-700 dark:text-zinc-300"></ul>
+          </div>
+
+          <!-- n8n / Resume Bridge -->
+          <div class="rounded-xl border border-violet-200/80 dark:border-violet-900/50 bg-violet-50/50 dark:bg-violet-950/20 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-2">Your n8n &amp; Resume Bridge</div>
+            <p id="insp-bridge" class="text-xs md:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: INTERACTIVE RCA & EXCEPTION PLAYBOOK EXPLORER           -->
+    <!-- =================================================================== -->
+    <section id="rca-explorer" class="scroll-mt-20 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Section 02</span>
+          <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-zinc-50">
+            RCA &amp; Exception Playbook Explorer
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-zinc-400">
+            Switch between 5-Whys (<code class="font-mono text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-zinc-800">Metro BATCH-2026-04A</code>), Ishikawa Fishbone (<code class="font-mono text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-zinc-800">35% Chargeback Dispute Spike</code>), and the 10-Scenario Triage Playbook.
+          </p>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="inline-flex rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-900 p-1 self-start">
+          <button type="button" data-rca-tab="five-whys" class="rca-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-50 shadow-sm cursor-pointer">
+            5-Whys (Metro)
+          </button>
+          <button type="button" data-rca-tab="ishikawa" class="rca-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 cursor-pointer">
+            Ishikawa (35% Spike)
+          </button>
+          <button type="button" data-rca-tab="exceptions" class="rca-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 cursor-pointer">
+            10 Exception Cards
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: 5-WHYS (Metro BATCH-2026-04A) -->
+      <div id="rca-panel-five-whys" class="rca-panel rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 md:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-zinc-800">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">5-Whys Root Cause Drill</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-50 mt-0.5">
+              Metro Electronics — <span class="font-mono">BATCH-2026-04A</span> ($1,300 Tier-Drop Clawback)
+            </h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+            Impact: $1,300 Clawback + Partner Escalation
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
+            <span class="shrink-0 w-7 h-7 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold grid place-items-center">W1</span>
+            <div>
+              <div class="text-xs font-bold text-slate-900 dark:text-zinc-100">Why did Metro Electronics receive a $1,300 clawback on BATCH-2026-04A?</div>
+              <p class="text-xs md:text-sm text-slate-600 dark:text-zinc-400 mt-1">Because their Q1 eligible net sell-through fell below the 5% Gold Tier threshold, dropping them retroactively to the 3% Silver Tier after quarter-end payout.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 items-start rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
+            <span class="shrink-0 w-7 h-7 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold grid place-items-center">W2</span>
+            <div>
+              <div class="text-xs font-bold text-slate-900 dark:text-zinc-100">Why did eligible net sell-through drop after the payout was already calculated?</div>
+              <p class="text-xs md:text-sm text-slate-600 dark:text-zinc-400 mt-1">A late-arriving SAP Credit Memo (RMA return batch) and an unlinked Partner Sub-ID in <code class="font-mono text-xs">BATCH-2026-04A</code> reduced net units, while 2 valid branches were excluded due to whitespace/ID mismatch.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 items-start rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
+            <span class="shrink-0 w-7 h-7 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold grid place-items-center">W3</span>
+            <div>
+              <div class="text-xs font-bold text-slate-900 dark:text-zinc-100">Why were the late Credit Memos and unlinked Partner Sub-IDs not caught before calculation?</div>
+              <p class="text-xs md:text-sm text-slate-600 dark:text-zinc-400 mt-1">The Excel rebate workbook used raw <code class="font-mono text-xs">XLOOKUP</code> without <code class="font-mono text-xs">TRIM/UPPER</code> normalization and didn't pull SAP <code class="font-mono text-xs">VBRK</code> open credit memos posted during the 5-day close window.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 items-start rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
+            <span class="shrink-0 w-7 h-7 rounded-lg bg-blue-600 text-white font-mono text-xs font-bold grid place-items-center">W4</span>
+            <div>
+              <div class="text-xs font-bold text-slate-900 dark:text-zinc-100">Why was the analyst relying on manual Excel lookups at quarter close?</div>
+              <p class="text-xs md:text-sm text-slate-600 dark:text-zinc-400 mt-1">There was no automated staging check between Salesforce Partner Master, SAP <code class="font-mono text-xs">VBRK/VBRP</code>, and Partner POS CSVs prior to locking the tier attainment snapshot.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 items-start rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 p-4">
+            <span class="shrink-0 w-7 h-7 rounded-lg bg-emerald-600 text-white font-mono text-xs font-bold grid place-items-center">W5</span>
+            <div>
+              <div class="text-xs font-bold text-emerald-900 dark:text-emerald-200">Root Cause &amp; Systemic Fix (Prevent)</div>
+              <p class="text-xs md:text-sm text-emerald-800 dark:text-emerald-300 mt-1">
+                <strong>Root Cause:</strong> Missing pre-close deterministic reconciliation gate &amp; master-data hygiene.<br />
+                <strong>Fix:</strong> Deploy a PostgreSQL/n8n pre-close validation pipeline that normalizes Partner IDs, nets SAP returns/credit memos against POS sell-through, quarantines tier-boundary accounts (&plusmn;3% of threshold), and requires sign-off before payout.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ISHIKAWA FISHBONE (35% Chargeback Dispute Spike) -->
+      <div id="rca-panel-ishikawa" class="rca-panel hidden rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 md:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-zinc-800">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Ishikawa (6M) Fishbone Analysis</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-50 mt-0.5">
+              Problem Statement: 35% Chargeback Dispute Spike Across Channel Partners
+            </h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-xs font-semibold">
+            Key Drivers: $5,000 NIT + $6,250 3-Way Match + $7,200/$4,200 Drift
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">1. Systems &amp; Integration</div>
+            <ul class="text-xs text-slate-700 dark:text-zinc-300 space-y-1.5 list-disc pl-4">
+              <li>SFDC Pricebook2 updates lag 24–48h behind SAP <code class="font-mono">KONV</code> pricing conditions.</li>
+              <li>n8n/EDI webhook drops partial batch files without dead-letter retry.</li>
+              <li>Duplicate invoice ingestion triggers <code class="font-mono">$5,000</code> NIT chargeback double-claims.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">2. Data &amp; Master Data</div>
+            <ul class="text-xs text-slate-700 dark:text-zinc-300 space-y-1.5 list-disc pl-4">
+              <li>Unmapped Partner IDs between SFDC Account and SAP <code class="font-mono">KNA1</code>.</li>
+              <li>Trailing spaces &amp; date format swaps (<code class="font-mono">MM/DD</code> vs <code class="font-mono">DD/MM</code>) in POS CSVs.</li>
+              <li>Serial numbers missing on high-value returns, blocking 3-way match.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">3. Process &amp; Controls</div>
+            <ul class="text-xs text-slate-700 dark:text-zinc-300 space-y-1.5 list-disc pl-4">
+              <li>No automated 3-way match tolerance gate (<code class="font-mono">$6,250</code> PO/GRN/Invoice variance).</li>
+              <li>Manual Excel adjustments overwrite audit trails without reason codes.</li>
+              <li>Quarter-end rush bypasses secondary peer review on <code class="font-mono">$120,000</code> Apex Q1 accruals.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">4. Policy &amp; Contract</div>
+            <ul class="text-xs text-slate-700 dark:text-zinc-300 space-y-1.5 list-disc pl-4">
+              <li>Ambiguous gross vs. net eligible revenue wording (<code class="font-mono">$7,200 vs $4,200</code> rebate gap).</li>
+              <li>Unclear Price Protection effective-date cutoff (ship date vs. invoice date).</li>
+              <li>Retroactive tier-drop clawbacks (<code class="font-mono">$1,300</code> Metro) not pre-communicated.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">5. People &amp; Training</div>
+            <ul class="text-xs text-slate-700 dark:text-zinc-300 space-y-1.5 list-disc pl-4">
+              <li>Partner ops teams submit claims using outdated SKU price lists.</li>
+              <li>New analysts confuse SAP Credit Memo (<code class="font-mono">G2</code>) with Debit Memo (<code class="font-mono">L2</code>).</li>
+              <li>Inconsistent dispute reason-code tagging across regional desks.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">6. Measurement &amp; BI</div>
+            <ul class="text-xs text-slate-700 dark:text-zinc-300 space-y-1.5 list-disc pl-4">
+              <li>Power BI dashboard refreshes weekly instead of daily during close.</li>
+              <li>KPI definition mismatch: Finance tracks booked revenue; Channel tracks POS sell-through.</li>
+              <li>Lack of aging-bucket SLA alerts for disputes &gt;15 days old.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 10 EXCEPTION SCENARIOS QUICK-REFERENCE CARDS -->
+      <div id="rca-panel-exceptions" class="rca-panel hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
+          <div class="text-xs text-slate-600 dark:text-zinc-400">
+            Filter the <strong class="text-slate-900 dark:text-zinc-100">10 NovaTech Exception Scenarios</strong> by keyword or category (<span class="font-mono">Triage → Verify → Resolve → Prevent</span>).
+          </div>
+          <input id="exc-search" type="search" placeholder="Filter exceptions (e.g. $5,000, Metro, 3-way, SKU)..." class="w-full sm:w-72 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-blue-500" />
+        </div>
+
+        <div id="exc-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: PERSONALIZED RESUME STAR DEFENSE HUB                    -->
+    <!-- =================================================================== -->
+    <section id="star-hub" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Section 03</span>
+        <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-zinc-50">
+          Personalized Resume STAR Defense Hub
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-zinc-400">
+          Select any of your 4 resume experiences to review its STAR breakdown, drill tough interviewer cross-questions, and rehearse your Genpact POS &amp; CIP pitch.
+        </p>
+      </div>
+
+      <!-- Project Selector Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="resume-tabs">
+        <button type="button" data-proj="p1" class="proj-tab text-left rounded-xl border-2 border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 p-4 transition-all cursor-pointer">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Project 01</div>
+          <div class="font-bold text-sm text-slate-900 dark:text-zinc-50 mt-0.5">Autonomous Invoice Recon</div>
+          <div class="text-xs text-slate-500 dark:text-zinc-400 mt-1">n8n • PostgreSQL • Excel • Webhooks</div>
+        </button>
+
+        <button type="button" data-proj="p2" class="proj-tab text-left rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:border-blue-400 transition-all cursor-pointer">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Project 02</div>
+          <div class="font-bold text-sm text-slate-900 dark:text-zinc-50 mt-0.5">Quick-Commerce SLA Leakage</div>
+          <div class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Power BI • DAX • SQL • 60k+ rows</div>
+        </button>
+
+        <button type="button" data-proj="p3" class="proj-tab text-left rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:border-blue-400 transition-all cursor-pointer">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Project 03</div>
+          <div class="font-bold text-sm text-slate-900 dark:text-zinc-50 mt-0.5">Competitor SKU &amp; Margin Study</div>
+          <div class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Pricing • Margin • Commercial Ops</div>
+        </button>
+
+        <button type="button" data-proj="p4" class="proj-tab text-left rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:border-blue-400 transition-all cursor-pointer">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Internship</div>
+          <div class="font-bold text-sm text-slate-900 dark:text-zinc-50 mt-0.5">Rannlab Technologies</div>
+          <div class="text-xs text-slate-500 dark:text-zinc-400 mt-1">UI/UX Design Intern • Workflows</div>
+        </button>
+      </div>
+
+      <!-- Active Project STAR Card -->
+      <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 md:p-6 space-y-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-zinc-800">
+          <div>
+            <h3 id="proj-title" class="text-lg font-bold text-slate-900 dark:text-zinc-50">
+              Autonomous Invoice Reconciliation &amp; Payment Recovery
+            </h3>
+            <p id="proj-stack" class="text-xs font-mono text-blue-600 dark:text-blue-400 mt-0.5">
+              Stack: n8n • PostgreSQL • Excel • Webhooks • REST APIs
+            </p>
+          </div>
+          <span id="proj-bridge" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+            Genpact Bridge: Direct 3-Way Match &amp; O2C Automation
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1.5">S — Situation</div>
+            <p id="star-s" class="text-xs md:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1.5">T — Task</div>
+            <p id="star-t" class="text-xs md:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-1.5">A — Action</div>
+            <p id="star-a" class="text-xs md:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">R — Result &amp; Impact</div>
+            <p id="star-r" class="text-xs md:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Expandable Tough Interviewer Cross-Questions for Selected Project -->
+        <div class="pt-2 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-slate-900 dark:text-zinc-100">
+              Tough Interviewer Cross-Questions &amp; Model Answers
+            </h4>
+            <button type="button" id="toggle-all-qa" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
+              Expand All
+            </button>
+          </div>
+          <div id="proj-qa-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- HR Pitch Cards: Why Genpact? & POS vs CIP -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Card 1: Why Genpact? -->
+        <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 md:p-6 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider">HR Pitch 01</span>
+            <span class="text-xs text-slate-500 dark:text-zinc-400 font-mono">60-Second Executive Answer</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-50">
+            "Why Genpact, and why Commercial Operations?"
+          </h3>
+          <p class="text-xs md:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+            "Genpact sits at the intersection of <strong>enterprise process rigor</strong> and <strong>data-driven automation</strong>. In my own projects, I haven't just built dashboards—I've built the upstream reconciliation pipes in <strong>PostgreSQL and n8n</strong> that stop revenue leakage before it hits the ledger, and diagnosed <strong>60k+ row operational bottlenecks</strong> in Power BI and SQL."
+          </p>
+          <p class="text-xs md:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+            "Combined with my <strong>UI/UX internship at Rannlab Technologies</strong>, I design analytical outputs and exception workflows that non-technical stakeholders can act on immediately. Genpact's Commercial Operations practice lets me apply SQL, Excel, Power BI, and automation at global enterprise scale—turning messy channel data into clean, auditable payouts."
+          </p>
+        </div>
+
+        <!-- Card 2: POS vs CIP -->
+        <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 md:p-6 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">HR Pitch 02</span>
+            <span class="text-xs text-slate-500 dark:text-zinc-400 font-mono">Domain Fluency Check</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-50">
+            "Explain POS Conditioning vs. CIP (Channel Incentive Processing)"
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+            <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-3.5 space-y-1.5">
+              <div class="font-bold text-blue-600 dark:text-blue-400">POS Conditioning (Upstream Hygiene)</div>
+              <p class="text-slate-700 dark:text-zinc-300">
+                Ingesting raw distributor/retailer Point-of-Sale files and standardizing SKUs, Partner IDs, dates, currencies, and return flags—removing duplicates and mapping to SAP/SFDC master data so downstream incentives are calculated on <strong>truth, not noise</strong>.
+              </p>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-3.5 space-y-1.5">
+              <div class="font-bold text-emerald-600 dark:text-emerald-400">CIP (Downstream Payout &amp; Governance)</div>
+              <p class="text-slate-700 dark:text-zinc-300">
+                Using conditioned POS + SAP billing (<code class="font-mono">VBRK</code>) to validate tiered rebates (e.g. <code class="font-mono">$120,000</code> Apex Q1), price protection, and chargebacks (e.g. <code class="font-mono">$5,000</code> NIT), prevent gross/net drift (<code class="font-mono">$7,200 vs $4,200</code>), and issue auditable Credit Memos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: 5-STAGE ENTERPRISE STACK
+    // =========================================================================
+    const stackData: Record<string, {
+      badge: string;
+      title: string;
+      sub: string;
+      tag: string;
+      objects: string[];
+      duties: string[];
+      failures: string[];
+      bridge: string;
+    }> = {
+      '01': {
+        badge: '01',
+        title: '01 Salesforce CRM — Commercial Intent & Partner Agreements',
+        sub: 'Where deals, special pricing authorizations (SPAs), and partner rebate tiers originate.',
+        tag: 'Upstream Master',
+        objects: [
+          'Account & Partner_Profile__c (Distributor / Reseller tiering)',
+          'Opportunity & Deal_Registration__c (Protected deal margins)',
+          'Pricebook2 & PricebookEntry (List vs. Promo SKU pricing)',
+          'Rebate_Agreement__c (Q1 thresholds, e.g., Apex $120,000 cap)'
+        ],
+        duties: [
+          'Verify partner tier eligibility & effective start/end dates before quarter close.',
+          'Audit Deal Registration approvals against submitted channel claims.',
+          'Ensure SFDC Partner IDs sync cleanly to SAP Customer Master (KNA1).'
+        ],
+        failures: [
+          'Stale Pricebook2 effective dates cause $5,000 NIT chargeback disputes.',
+          'Partner ID sync lag between SFDC and SAP drops Metro BATCH-2026-04A branches.',
+          'Manual tier overrides in CRM without finance approval create $7,200 vs $4,200 payout drift.'
+        ],
+        bridge: 'Your UI/UX & workflow background (Rannlab) + Competitor SKU Pricing Study directly map here: clean intake validation & structured pricing governance prevent garbage-in before it reaches SAP.'
+      },
+      '02': {
+        badge: '02',
+        title: '02 SAP ERP — Financial System of Record (O2C & FI)',
+        sub: 'Executes sales orders, deliveries, billing documents, credit memos, and 3-way invoice matching.',
+        tag: 'System of Record',
+        objects: [
+          'VBAK / VBAP (Sales Order Header & Line Items)',
+          'VBRK / VBRP (Billing Docs, Invoices & Credit Memos G2/L2)',
+          'KONV / PRCD_ELEMENTS (Pricing Conditions & Rebate Accruals)',
+          'BKPF / BSEG & KNA1 (FI Accounting Ledger & Customer Master)'
+        ],
+        duties: [
+          'Reconcile SAP billed revenue (sell-in) against partner POS sell-through.',
+          'Investigate 3-way match variances (PO vs. GRN vs. Invoice, e.g., $6,250 gap).',
+          'Track late Credit Memos (RMAs) that reduce net eligible rebate units.'
+        ],
+        failures: [
+          'Late-arriving Credit Memo triggers $1,300 Metro tier-drop clawback post-payout.',
+          'Split-shipment creates 2 VBRK docs for 1 PO, causing $6,250 3-way match hold.',
+          'Missing RMA parent invoice reference allows duplicate $5,000 NIT chargebacks.'
+        ],
+        bridge: 'Your Autonomous Invoice Reconciliation project mirrors SAP MIRO/VF01 validation: matching PO, GRN/delivery, and invoice line items deterministically before releasing cash.'
+      },
+      '03': {
+        badge: '03',
+        title: '03 Excel & PostgreSQL — POS Conditioning & Reconciliation Engine',
+        sub: 'Where raw partner CSVs meet SAP exports for deterministic cleansing, joins, and audit.',
+        tag: 'Recon Engine',
+        objects: [
+          'PostgreSQL: pos_transactions, sap_invoices, rebate_tiers, chargeback_claims',
+          'SQL Patterns: CTEs, Window Functions (LAG/RANK), Anti-Joins, ROUND(x, 2)',
+          'Excel: Power Query (M), XLOOKUP, SUMIFS, Pivot Audit & Variance Tabs',
+          'Staging Gate: Deduplication on (partner_id, invoice_no, sku_id, serial_no)'
+        ],
+        duties: [
+          'Condition raw POS files: TRIM/UPPER, ISO date parsing, currency & UOM normalization.',
+          'Run anti-joins to catch orphaned Partner IDs and duplicate serial claims.',
+          'Recompute net eligible revenue (gross minus returns) to stop $7,200 vs $4,200 drift.'
+        ],
+        failures: [
+          'Un-trimmed trailing spaces break XLOOKUP, silently dropping valid Metro POS rows.',
+          'Using Gross instead of Net Revenue inflates Apex/partner rebates ($7,200 vs $4,200).',
+          'Missing ROUND(..., 2) or floating-point drift causes penny variances across 60k+ rows.'
+        ],
+        bridge: 'Directly showcases your PostgreSQL + Excel reconciliation pipeline and your 60k+ row SQL analysis—proving you write production-grade CTEs and Power Query transformations, not fragile manual formulas.'
+      },
+      '04': {
+        badge: '04',
+        title: '04 Power BI Governance — Semantic Layer, DAX & Executive SLA',
+        sub: 'Delivers single-source-of-truth KPIs, dispute aging, and partner performance visibility.',
+        tag: 'BI & Control',
+        objects: [
+          'Star Schema: Fact_POS_Sales, Fact_Chargebacks, Dim_Partner, Dim_SKU, Dim_Date',
+          'DAX: CALCULATE, DIVIDE, SAMEPERIODLASTYEAR, Net Eligible Revenue, Dispute Rate %',
+          'Governance: Row-Level Security (RLS), Incremental Refresh, Deployment Pipelines',
+          'Lineage & SLA: Certified Datasets, Refresh Alerts, Dispute Aging Buckets'
+        ],
+        duties: [
+          'Maintain strict 1-to-many single-direction relationships (no bi-directional ambiguity).',
+          'Monitor 35% chargeback dispute spikes, SLA leakage, and $120,000 Apex Q1 accrual pacing.',
+          'Enforce RLS so regional managers only view their assigned partner portfolios.'
+        ],
+        failures: [
+          'Bi-directional filters create ambiguous paths and inflated SUM totals.',
+          'Using "/" instead of DIVIDE() throws Infinity/NaN errors on zero-shipment SKUs.',
+          'Stale dataset refresh during quarter-end close hides $1,300 tier-boundary risks.'
+        ],
+        bridge: 'Your Quick-Commerce Dark Store & Delivery SLA Leakage project (Power BI, DAX, SQL, 60k+ rows) proves you can build star schemas and DAX measures that pinpoint operational leakage fast.'
+      },
+      '05': {
+        badge: '05',
+        title: '05 Automation — Power Automate, VBA & n8n Orchestration',
+        sub: 'Eliminates repetitive manual file handling, enforces exception routing, and triggers alerts.',
+        tag: 'Orchestration',
+        objects: [
+          'n8n: Webhook Trigger, Postgres Node, IF/Switch Router, HTTP Request, Slack/Email',
+          'Power Automate: SharePoint/Email Attachment Intake, Teams Approval Flows',
+          'Excel VBA: Standardized Macro Formatting, Multi-Tab Export & Validation',
+          'Reliability: Idempotency Keys, Retry with Backoff, Dead-Letter Quarantine Queue'
+        ],
+        duties: [
+          'Automate daily ingestion of partner POS CSVs into PostgreSQL staging tables.',
+          'Route exceptions (>$500 variance, duplicate invoice, tier-drop risk) to analysts.',
+          'Send automated payment-recovery nudges and dispute status updates.'
+        ],
+        failures: [
+          'Silent webhook failure drops a batch without alerting ops, causing missed SLAs.',
+          'Missing idempotency key re-processes the same file twice, duplicating payouts.',
+          'Hardcoded column positions in VBA break when a partner adds a new CSV column.'
+        ],
+        bridge: 'Your Autonomous Invoice Reconciliation & Payment Recovery project (n8n, PostgreSQL, Excel, Webhooks) is a 1:1 match—you already build idempotent, automated exception-handling workflows.'
+      }
+    };
+
+    const stackNodes = document.querySelectorAll<HTMLButtonElement>('.stack-node');
+    const inspBadge = document.getElementById('insp-badge')!;
+    const inspTitle = document.getElementById('insp-title')!;
+    const inspSub = document.getElementById('insp-sub')!;
+    const inspTag = document.getElementById('insp-tag')!;
+    const inspObjects = document.getElementById('insp-objects')!;
+    const inspDuties = document.getElementById('insp-duties')!;
+    const inspFailures = document.getElementById('insp-failures')!;
+    const inspBridge = document.getElementById('insp-bridge')!;
+
+    function renderStackStage(stageId: string) {
+      const data = stackData[stageId];
+      if (!data) return;
+
+      stackNodes.forEach(btn => {
+        const active = btn.dataset.stage === stageId;
+        const badgeEl = btn.querySelector('span');
+        if (active) {
+          btn.className = 'stack-node text-left rounded-xl border-2 border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 p-4 transition-all cursor-pointer shadow-sm';
+          if (badgeEl) badgeEl.className = 'font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-600 text-white';
+        } else {
+          btn.className = 'stack-node text-left rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:border-blue-400 transition-all cursor-pointer';
+          if (badgeEl) badgeEl.className = 'font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300';
+        }
+      });
+
+      inspBadge.textContent = data.badge;
+      inspTitle.textContent = data.title;
+      inspSub.textContent = data.sub;
+      inspTag.textContent = data.tag;
+      inspObjects.innerHTML = data.objects.map(i => `<li class="flex gap-2"><span class="text-blue-500 font-bold">•</span><span>${i}</span></li>`).join('');
+      inspDuties.innerHTML = data.duties.map(i => `<li class="flex gap-2"><span class="text-emerald-500 font-bold">•</span><span>${i}</span></li>`).join('');
+      inspFailures.innerHTML = data.failures.map(i => `<li class="flex gap-2"><span class="text-rose-500 font-bold">•</span><span>${i}</span></li>`).join('');
+      inspBridge.textContent = data.bridge;
+    }
+
+    stackNodes.forEach(btn => {
+      btn.addEventListener('click', () => renderStackStage(btn.dataset.stage || '01'));
+    });
+    renderStackStage('01');
+
+    // =========================================================================
+    // DATA & LOGIC: SECTION 2 (RCA TABS & 10 EXCEPTION PLAYBOOK CARDS)
+    // =========================================================================
+    const rcaTabs = document.querySelectorAll<HTMLButtonElement>('.rca-tab');
+    const rcaPanels: Record<string, HTMLElement | null> = {
+      'five-whys': document.getElementById('rca-panel-five-whys'),
+      'ishikawa': document.getElementById('rca-panel-ishikawa'),
+      'exceptions': document.getElementById('rca-panel-exceptions')
+    };
+
+    rcaTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.rcaTab || 'five-whys';
+        rcaTabs.forEach(t => {
+          const isActive = t.dataset.rcaTab === target;
+          t.className = isActive
+            ? 'rca-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-50 shadow-sm cursor-pointer'
+            : 'rca-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 cursor-pointer';
+        });
+        Object.entries(rcaPanels).forEach(([key, panel]) => {
+          if (!panel) return;
+          panel.classList.toggle('hidden', key !== target);
+        });
+      });
+    });
+
+    const exceptions = [
+      {
+        num: '01',
+        title: 'Duplicate POS Claim / Double-Dipping',
+        tag: '$5,000 NIT Chargeback',
+        triage: 'Flag duplicate (partner_id, invoice_no, sku_id) or repeated serial numbers across batches.',
+        verify: 'Cross-check SAP VBRK billing doc & prior settled claim ledger in PostgreSQL.',
+        resolve: 'Reject duplicate line with Reason Code DUP-01; issue partial credit only for net unique units.',
+        prevent: 'Enforce UNIQUE composite key / idempotency hash on staging ingestion.'
+      },
+      {
+        num: '02',
+        title: 'Rebate Tier-Drop Clawback',
+        tag: '$1,300 Metro BATCH-2026-04A',
+        triage: 'Detect post-payout net sell-through falling below Gold/Silver tier threshold.',
+        verify: 'Audit late SAP Credit Memos (RMAs) and unlinked Partner Sub-IDs in BATCH-2026-04A.',
+        resolve: 'Re-run net attainment after fixing TRIM/ID mapping; issue net clawback or hold memo.',
+        prevent: 'Add pre-close SQL tier-boundary quarantine (±3% of threshold) before payout.'
+      },
+      {
+        num: '03',
+        title: 'Expired / Unapproved Price Protection',
+        tag: 'SFDC vs SAP KONV Drift',
+        triage: 'Isolate claims where claimed promo price != SAP KONV condition on ship/invoice date.',
+        verify: 'Check Salesforce Pricebook2 effective dates & Deal Registration approval timestamp.',
+        resolve: 'Approve only units shipped within valid promo window; deny out-of-window claims.',
+        prevent: 'Automate daily SFDC-to-SAP price condition sync with cutoff validation.'
+      },
+      {
+        num: '04',
+        title: '3-Way Match Variance',
+        tag: '$6,250 PO / GRN / Invoice Gap',
+        triage: 'Hold invoice in SAP MIRO/recon queue when |PO - Invoice| or Qty != GRN.',
+        verify: 'Compare PO unit price, warehouse Goods Receipt (MIGO), and vendor/partner invoice.',
+        resolve: 'Request corrected credit/debit note for $6,250 variance or update GRN if short-received.',
+        prevent: 'Enforce automated tolerance gate (±1% or $50) in n8n/PostgreSQL before posting.'
+      },
+      {
+        num: '05',
+        title: 'Orphaned / Unmapped Partner ID',
+        tag: 'Master Data Hygiene',
+        triage: 'Quarantine POS rows returning #N/A or NULL on Partner Master join.',
+        verify: 'Match partner name/tax ID against SFDC Account & SAP KNA1 KUNNR.',
+        resolve: 'Map alias in Partner_Crosswalk table and re-process quarantined batch.',
+        prevent: 'Require TRIM/UPPER normalization and block unmapped IDs at intake webhook.'
+      },
+      {
+        num: '06',
+        title: 'Cross-Quarter Cutoff Leakage',
+        tag: '$120,000 Apex Q1 Exposure',
+        triage: 'Flag transactions with sell-in date in Q1 but POS sell-through in Q2 (or vice versa).',
+        verify: 'Validate contract basis (Sell-In vs. Sell-Through) and timezone/ISO date format.',
+        resolve: 'Reclassify out-of-period rows to Q2 accrual; protect Q1 $120,000 Apex cap.',
+        prevent: 'Enforce strict ISO-8601 date parsing & period-lock filters in SQL/Power BI.'
+      },
+      {
+        num: '07',
+        title: 'Gross vs. Net Rebate Formula Drift',
+        tag: '$7,200 vs $4,200 Rebate',
+        triage: 'Compare calculated payout against net eligible revenue (Gross - Returns - Freight/Tax).',
+        verify: 'Inspect Excel/DAX formula to confirm returns & non-rebateable SKUs are excluded.',
+        resolve: 'Correct formula to Net Eligible basis ($4,200) and reverse $3,000 over-accrual.',
+        prevent: 'Lock certified DAX/SQL Net Eligible Revenue measure; ban ad-hoc Excel overrides.'
+      },
+      {
+        num: '08',
+        title: 'Return Without Original Invoice (RMA)',
+        tag: 'Negative Inventory Risk',
+        triage: 'Flag negative POS quantities or credit memos lacking parent invoice_no.',
+        verify: 'Trace serial number or 90-day trailing shipment history in SAP VBAP/VBRP.',
+        resolve: 'Apply lowest historical tier rate if parent invoice unverified, or hold pending proof.',
+        prevent: 'Mandate parent_invoice_id on all RMA/Credit Memo submissions.'
+      },
+      {
+        num: '09',
+        title: 'Currency / FX & UOM Mismatch',
+        tag: 'Case vs Each / Rounding',
+        triage: 'Spot 10x–24x unit price spikes or penny variances across multi-currency partners.',
+        verify: 'Check UOM (Case of 12 vs. Each) and SAP TCURR exchange rate on posting date.',
+        resolve: 'Convert quantities to base UOM (EA) and apply ROUND(amount, 2) at line level.',
+        prevent: 'Standardize base UOM & FX rate lookup in PostgreSQL staging view.'
+      },
+      {
+        num: '10',
+        title: 'Split-Shipment / Partial Fulfillment',
+        tag: 'Multi-VBRK Mapping',
+        triage: 'Detect 1 Customer PO linked to multiple SAP delivery/billing documents.',
+        verify: 'Sum partial VBRK billed quantities against original VBAK order & POS receipt.',
+        resolve: 'Link all child VBRK docs to parent PO before closing 3-way match.',
+        prevent: 'Aggregate billing lines by (po_number, sku_id) in SQL recon before matching.'
+      }
+    ];
+
+    const excGrid = document.getElementById('exc-grid')!;
+    const excSearch = document.getElementById('exc-search') as HTMLInputElement;
+
+    function renderExceptions(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const filtered = exceptions.filter(e =>
+        !q ||
+        e.title.toLowerCase().includes(q) ||
+        e.tag.toLowerCase().includes(q) ||
+        e.triage.toLowerCase().includes(q) ||
+        e.verify.toLowerCase().includes(q) ||
+        e.resolve.toLowerCase().includes(q) ||
+        e.prevent.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        excGrid.innerHTML = `<div class="col-span-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 text-center text-xs text-slate-500 dark:text-zinc-400">No exception scenarios match "${filter}".</div>`;
+        return;
+      }
+
+      excGrid.innerHTML = filtered.map(e => `
+        <article class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">${e.num}</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-zinc-50">${e.title}</h4>
+            </div>
+            <span class="shrink-0 font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">${e.tag}</span>
+          </div>
+          <dl class="grid grid-cols-1 gap-1.5 text-xs">
+            <div class="flex gap-2"><dt class="font-bold text-amber-600 dark:text-amber-400 w-16 shrink-0">Triage:</dt><dd class="text-slate-700 dark:text-zinc-300">${e.triage}</dd></div>
+            <div class="flex gap-2"><dt class="font-bold text-blue-600 dark:text-blue-400 w-16 shrink-0">Verify:</dt><dd class="text-slate-700 dark:text-zinc-300">${e.verify}</dd></div>
+            <div class="flex gap-2"><dt class="font-bold text-emerald-600 dark:text-emerald-400 w-16 shrink-0">Resolve:</dt><dd class="text-slate-700 dark:text-zinc-300">${e.resolve}</dd></div>
+            <div class="flex gap-2"><dt class="font-bold text-violet-600 dark:text-violet-400 w-16 shrink-0">Prevent:</dt><dd class="text-slate-700 dark:text-zinc-300">${e.prevent}</dd></div>
+          </dl>
+        </article>
+      `).join('');
+    }
+
+    excSearch.addEventListener('input', () => renderExceptions(excSearch.value));
+    renderExceptions();
+
+    // =========================================================================
+    // DATA & LOGIC: SECTION 3 (RESUME STAR DEFENSE HUB)
+    // =========================================================================
+    const resumeData: Record<string, {
+      title: string;
+      stack: string;
+      bridge: string;
+      s: string;
+      t: string;
+      a: string;
+      r: string;
+      qas: { q: string; a: string }[];
+    }> = {
+      p1: {
+        title: 'Autonomous Invoice Reconciliation & Payment Recovery',
+        stack: 'Stack: n8n • PostgreSQL • Excel • Webhooks • REST APIs',
+        bridge: 'Genpact Bridge: Direct 3-Way Match & O2C Automation',
+        s: 'Manual invoice and payment reconciliation across fragmented Excel sheets and incoming payment webhooks caused delayed discrepancy detection, uncollected receivables, and high analyst effort.',
+        t: 'Design an automated, auditable reconciliation pipeline that ingests invoice/payment events, flags mismatches deterministically, and triggers timely recovery follow-ups.',
+        a: 'Built an n8n orchestration workflow triggered via webhooks, normalizing payloads into PostgreSQL tables. Implemented SQL matching logic (exact + tolerance checks, duplicate detection via idempotency keys) and exported clean exception workbooks to Excel while routing recovery alerts.',
+        r: 'Eliminated manual CSV cross-checking, ensured 100% deterministic audit trails in PostgreSQL, and accelerated payment discrepancy triage and recovery.',
+        qas: [
+          {
+            q: 'How did you prevent duplicate webhook triggers from double-counting an invoice or payment?',
+            a: 'I enforced an idempotency key (unique constraint on invoice_id + payment_reference) in PostgreSQL using ON CONFLICT DO NOTHING / upsert logic, so replayed webhooks never create duplicate ledger rows.'
+          },
+          {
+            q: 'What happened when an invoice amount had a minor FX or rounding difference?',
+            a: 'Instead of failing silently or hard-rejecting, the SQL recon query categorized variances into exact match, within-tolerance (e.g., penny rounding), and material exception—routing only material mismatches to the analyst review queue.'
+          },
+          {
+            q: 'How does this relate to Genpact’s POS / CIP or Order-to-Cash workflows?',
+            a: 'It is the exact same pattern as SAP 3-way match and POS-to-Invoice reconciliation: ingesting messy partner/payment feeds, normalizing them in SQL, isolating exceptions like $6,250 variances or $5,000 duplicate claims, and keeping an auditable trail.'
+          }
+        ]
+      },
+      p2: {
+        title: 'Quick-Commerce Dark Store & Delivery SLA Leakage Diagnosis',
+        stack: 'Stack: Power BI • DAX • SQL • 60,000+ Rows',
+        bridge: 'Genpact Bridge: Operational KPI Governance & Leakage RCA',
+        s: 'A quick-commerce dataset of 60k+ order and fulfillment rows showed rising delivery SLA breaches and margin leakage across dark stores, but leadership lacked visibility into which stage (picking, dispatch, or transit) caused the drop.',
+        t: 'Build an end-to-end SQL + Power BI diagnostic model to pinpoint where SLA leakage occurred and quantify its impact.',
+        a: 'Cleaned and structured 60k+ rows in SQL, engineered stage-level duration metrics, and modeled a clean Star Schema in Power BI. Authored DAX measures using CALCULATE and DIVIDE for SLA Breach %, On-Time Dispatch, and Store-level variance.',
+        r: 'Isolated the specific dark stores and peak-hour windows driving SLA breaches, giving operations clear, prioritized levers to cut delivery delays and leakage.',
+        qas: [
+          {
+            q: 'Why did you use a Star Schema in Power BI instead of loading one flat 60k-row table?',
+            a: 'A Star Schema separates Facts (orders/timestamps) from Dimensions (dark stores, time buckets, zones). It prevents redundant storage, keeps DAX filter context predictable, and scales cleanly without bi-directional filter ambiguity.'
+          },
+          {
+            q: 'Walk me through a tricky DAX issue you solved in this project.',
+            a: 'Handling zero-order store/hour slices without division-by-zero errors by wrapping ratios in DIVIDE(), and using CALCULATE with explicit filter modifiers to compare store SLA % against the overall network benchmark.'
+          },
+          {
+            q: 'How would you apply this exact approach to a 35% chargeback dispute spike at NovaTech?',
+            a: 'I would model Fact_Chargebacks with Dim_Partner, Dim_SKU, and Dim_ReasonCode, then slice Dispute Rate % by partner, SKU, and aging bucket to isolate whether the spike is driven by one partner (e.g., NIT $5,000) or one root cause (e.g., stale pricing).'
+          }
+        ]
+      },
+      p3: {
+        title: 'Competitor SKU Pricing & Commercial Margin Intelligence Study',
+        stack: 'Stack: Excel • Pricing Analytics • Margin Modeling • SKU Mapping',
+        bridge: 'Genpact Bridge: Price Protection, Rebate Tiers & Margin Defense',
+        s: 'Commercial teams needed structured visibility into how competitor SKU pricing shifts were compressing product margins and distorting promotional effectiveness.',
+        t: 'Conduct a SKU-level competitor pricing and margin study to identify underpriced/over-discounted SKUs and protect commercial margin.',
+        a: 'Mapped equivalent SKUs across competitors, normalized pack sizes/UOMs, built dynamic Excel margin-sensitivity models (list price, promo discount, net margin %), and flagged SKUs where discounting eroded contribution margin.',
+        r: 'Delivered an actionable SKU pricing matrix highlighting margin-leakage pockets and guiding targeted price-protection adjustments rather than blanket discounting.',
+        qas: [
+          {
+            q: 'How did you ensure apples-to-apples SKU comparison across competitors?',
+            a: 'By normalizing pack sizes and Units of Measure (e.g., price per base unit/gram/each) and mapping variant SKUs into a unified canonical SKU taxonomy before running margin comparisons.'
+          },
+          {
+            q: 'Why does gross discount vs. net margin matter in Channel Incentive Processing (CIP)?',
+            a: 'Just like the $7,200 vs $4,200 rebate drift at NovaTech, calculating incentives or promos on gross list price instead of net realized revenue after returns and discounts silently destroys commercial margin.'
+          }
+        ]
+      },
+      p4: {
+        title: 'UI/UX Design Intern — Rannlab Technologies',
+        stack: 'Stack: UI/UX Design • User Flows • Wireframing • Stakeholder Handoff',
+        bridge: 'Genpact Bridge: Executive Dashboarding & Exception UX',
+        s: 'Product and engineering teams needed intuitive user interfaces and clear workflow states so end-users could complete tasks with minimal friction and fewer support errors.',
+        t: 'Design user flows, wireframes, and high-clarity UI components that simplify complex multi-step actions.',
+        a: 'Conducted flow mapping, reduced redundant steps in key user journeys, designed responsive layouts with clear visual hierarchy, and collaborated with developers for accurate implementation.',
+        r: 'Delivered cleaner, developer-ready interfaces that improved task clarity and usability across client-facing workflows.',
+        qas: [
+          {
+            q: 'How does a UI/UX internship help you as a Commercial Ops / Data Analyst at Genpact?',
+            a: 'A Power BI dashboard or Excel recon template is a user interface for decision-makers. My UI/UX training ensures I design dashboards with clear visual hierarchy—putting the $120,000 exposure, exception alerts, and root-cause drilldowns front and center without clutter.'
+          },
+          {
+            q: 'Give an example of simplifying a complex workflow.',
+            a: 'When designing multi-step flows at Rannlab, I grouped related inputs and surfaced validation errors inline—the exact same principle I use in Excel/n8n exception workbooks so analysts immediately see Triage → Verify → Resolve without hunting across 10 tabs.'
+          }
+        ]
+      }
+    };
+
+    const projTabs = document.querySelectorAll<HTMLButtonElement>('.proj-tab');
+    const projTitle = document.getElementById('proj-title')!;
+    const projStack = document.getElementById('proj-stack')!;
+    const projBridge = document.getElementById('proj-bridge')!;
+    const starS = document.getElementById('star-s')!;
+    const starT = document.getElementById('star-t')!;
+    const starA = document.getElementById('star-a')!;
+    const starR = document.getElementById('star-r')!;
+    const projQaList = document.getElementById('proj-qa-list')!;
+    const toggleAllBtn = document.getElementById('toggle-all-qa')!;
+    let allExpanded = false;
+
+    function renderProject(projId: string) {
+      const data = resumeData[projId];
+      if (!data) return;
+
+      projTabs.forEach(btn => {
+        const active = btn.dataset.proj === projId;
+        const label = btn.querySelector('div');
+        if (active) {
+          btn.className = 'proj-tab text-left rounded-xl border-2 border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 p-4 transition-all cursor-pointer';
+          if (label) label.className = 'text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400';
+        } else {
+          btn.className = 'proj-tab text-left rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:border-blue-400 transition-all cursor-pointer';
+          if (label) label.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400';
+        }
+      });
+
+      projTitle.textContent = data.title;
+      projStack.textContent = data.stack;
+      projBridge.textContent = data.bridge;
+      starS.textContent = data.s;
+      starT.textContent = data.t;
+      starA.textContent = data.a;
+      starR.textContent = data.r;
+
+      allExpanded = false;
+      toggleAllBtn.textContent = 'Expand All';
+
+      projQaList.innerHTML = data.qas.map((item, idx) => `
+        <details class="qa-item group rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer text-xs md:text-sm font-semibold text-slate-800 dark:text-zinc-100 list-none select-none hover:bg-slate-100/70 dark:hover:bg-zinc-900/60">
+            <span><span class="font-mono text-blue-600 dark:text-blue-400 mr-2">Q${idx + 1}.</span>${item.q}</span>
+            <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="px-4 pb-3.5 pt-1 text-xs md:text-sm text-slate-700 dark:text-zinc-300 border-t border-slate-200/70 dark:border-zinc-800/70 leading-relaxed">
+            <span class="font-bold text-emerald-600 dark:text-emerald-400 mr-1">STAR Defense:</span> ${item.a}
+          </div>
+        </details>
+      `).join('');
+    }
+
+    projTabs.forEach(btn => {
+      btn.addEventListener('click', () => renderProject(btn.dataset.proj || 'p1'));
+    });
+
+    toggleAllBtn.addEventListener('click', () => {
+      allExpanded = !allExpanded;
+      projQaList.querySelectorAll<HTMLDetailsElement>('details.qa-item').forEach(d => {
+        d.open = allExpanded;
+      });
+      toggleAllBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+    });
+
+    renderProject('p1');
+  </script>
+</BaseLayout>

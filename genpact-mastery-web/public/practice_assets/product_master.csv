@@ -1,0 +1,6 @@
+sku_id,sku_name,category,list_price,wholesale_price,contract_price,unit_cogs,active_flag
+SKU-NT-101,NovaBook Pro 14 Laptop,Compute,1200.00,950.00,850.00,700.00,Y
+SKU-NT-202,"UltraView 27"" 4K Monitor",Display,450.00,350.00,300.00,220.00,Y
+SKU-NT-305,ErgoDock USB-C Hub,Accessories,120.00,90.00,75.00,50.00,Y
+SKU-NT-409,MechKey Pro Keyboard,Peripherals,150.00,110.00,95.00,60.00,Y
+SKU-NT-512,SecureCam 4K Webcam,Peripherals,100.00,75.00,65.00,40.00,Y

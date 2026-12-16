@@ -1,0 +1,523 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Rebate, Chargeback & Clawback Lab" activePath="/playground/rebate-simulator">
+  <div class="max-w-6xl mx-auto space-y-8">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-zinc-800 pb-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 mb-3">
+          INTERACTIVE LAB 01 · CIP &amp; DEDUCTIONS
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
+          Rebate, Chargeback &amp; Clawback Simulator
+        </h1>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 max-w-2xl">
+          Model NovaTech Q1 Channel Incentive Program (CIP) payouts, retroactive tier-drop clawbacks vs. incremental brackets, NIT chargeback overclaims, and 3-Way Match invoice blocks.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-mono">
+        <span class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300">
+          T1 Bronze: $0–$50k (2%)
+        </span>
+        <span class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300">
+          T2 Silver: $50k–$100k (4%)
+        </span>
+        <span class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300">
+          T3 Gold: &gt;$100k (6%)
+        </span>
+      </div>
+    </div>
+
+    <!-- Section 1: CIP Rebate & Tier-Drop Clawback Simulator -->
+    <section class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 md:p-6 space-y-6 shadow-xs">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-zinc-50">
+            1. CIP Rebate &amp; Tier-Drop Clawback Simulator
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
+            Compare Retroactive (All-Dollars Cliff) vs. Incremental (Marginal Brackets) and see why post-payout returns trigger non-linear clawbacks.
+          </p>
+        </div>
+
+        <!-- Presets & Mode Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="preset-apex" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors cursor-pointer">
+            Preset: Apex Gold ($120k, $17.5k ret)
+          </button>
+          <button id="preset-metro" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors cursor-pointer">
+            Preset: Metro Tier-Drop ($55k, $10k ret)
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Slider 1: Initial Q1 Net Eligible Sales -->
+        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="sales-slider" class="text-xs font-semibold text-slate-700 dark:text-zinc-300">
+              Q1 Net Eligible Sales
+            </label>
+            <span id="sales-val" class="font-mono text-sm font-bold text-blue-600 dark:text-blue-400">$120,000</span>
+          </div>
+          <input id="sales-slider" type="range" min="10000" max="150000" step="500" value="120000"
+            class="w-full accent-blue-600 cursor-pointer" />
+          <div class="flex justify-between text-[11px] font-mono text-slate-400 dark:text-zinc-500">
+            <span>$10,000</span>
+            <span>$50k (T2)</span>
+            <span>$100k (T3)</span>
+            <span>$150,000</span>
+          </div>
+        </div>
+
+        <!-- Slider 2: Post-Payout Returns -->
+        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="returns-slider" class="text-xs font-semibold text-slate-700 dark:text-zinc-300">
+              Post-Payout Returns
+            </label>
+            <span id="returns-val" class="font-mono text-sm font-bold text-rose-600 dark:text-rose-400">$17,500</span>
+          </div>
+          <input id="returns-slider" type="range" min="0" max="50000" step="500" value="17500"
+            class="w-full accent-rose-600 cursor-pointer" />
+          <div class="flex justify-between text-[11px] font-mono text-slate-400 dark:text-zinc-500">
+            <span>$0</span>
+            <span>$17,500</span>
+            <span>$35,000</span>
+            <span>$50,000</span>
+          </div>
+        </div>
+
+        <!-- Mode Toggle: Retroactive vs Incremental -->
+        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-4 flex flex-col justify-between gap-3">
+          <div class="text-xs font-semibold text-slate-700 dark:text-zinc-300">
+            Program Structure
+          </div>
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-lg bg-slate-200/70 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+            <button id="mode-retro" type="button"
+              class="px-3 py-2 rounded-md text-xs font-semibold transition-all cursor-pointer bg-blue-600 text-white shadow-xs">
+              Retroactive (Cliff)
+            </button>
+            <button id="mode-inc" type="button"
+              class="px-3 py-2 rounded-md text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100">
+              Incremental
+            </button>
+          </div>
+          <p id="mode-desc" class="text-[11px] text-slate-500 dark:text-zinc-400">
+            All eligible dollars earn the highest achieved tier rate (2% / 4% / 6%).
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI Output Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Initial Payout</div>
+          <div id="out-initial-payout" class="mt-1 text-2xl font-mono font-bold text-slate-900 dark:text-zinc-50">$7,200</div>
+          <div id="out-initial-tier" class="mt-1 text-xs font-mono text-blue-600 dark:text-blue-400">Gold (6.0%)</div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Revised Net Sales</div>
+          <div id="out-revised-sales" class="mt-1 text-2xl font-mono font-bold text-slate-900 dark:text-zinc-50">$102,500</div>
+          <div id="out-revised-tier" class="mt-1 text-xs font-mono text-emerald-600 dark:text-emerald-400">Still Gold (6.0%)</div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Revised Entitlement</div>
+          <div id="out-revised-entitlement" class="mt-1 text-2xl font-mono font-bold text-slate-900 dark:text-zinc-50">$6,150</div>
+          <div id="out-entitlement-note" class="mt-1 text-xs font-mono text-slate-500 dark:text-zinc-400">True earned rebate</div>
+        </div>
+
+        <div class="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-300">Clawback Due</div>
+          <div id="out-clawback" class="mt-1 text-2xl font-mono font-bold text-rose-700 dark:text-rose-300">$1,050</div>
+          <div id="out-naive-trap" class="mt-1 text-xs font-mono text-rose-600 dark:text-rose-400">Naive: $1,050 (No tier drop)</div>
+        </div>
+      </div>
+
+      <!-- Exact Formula Breakdown & Tier-Drop Alert -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-900 dark:bg-zinc-950 text-slate-100 p-4 font-mono text-xs space-y-2">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Exact Calculation Breakdown</div>
+          <div id="formula-line-1" class="text-emerald-400">Initial: $120,000 × 6% = $7,200</div>
+          <div id="formula-line-2" class="text-sky-400">Revised: ($120,000 - $17,500) = $102,500 × 6% = $6,150</div>
+          <div id="formula-line-3" class="text-rose-400 font-bold">Clawback: $7,200 - $6,150 = $1,050</div>
+        </div>
+
+        <div id="tier-drop-callout" class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 p-4 text-xs space-y-1.5">
+          <div class="font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2">
+            <span>Interviewer Trap &amp; Audit Note</span>
+          </div>
+          <p id="tier-drop-text" class="text-amber-800 dark:text-amber-200/90 leading-relaxed">
+            In Retroactive (Cliff) mode, compare Apex Gold ($7,200) vs. Incremental ($4,200) — a $3,000 cliff premium. Click "Metro Tier-Drop" to see a $10,000 return trigger a $1,300 clawback instead of the naive $400 trap.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Chargeback & 3-Way Match Mini-Lab -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Chargeback Calculator: CB-2026-014 -->
+      <section class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 md:p-6 space-y-5 shadow-xs">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">CB-2026-014 · SKU-NT-202 (UltraView 27" 4K)</div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-zinc-50 mt-0.5">
+              2. NIT Chargeback Audit Calculator
+            </h2>
+          </div>
+          <button id="cb-reset" type="button"
+            class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-xs font-medium hover:border-blue-500 cursor-pointer">
+            Reset
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-3">
+            <div class="text-slate-500 dark:text-zinc-400">Wholesale Price</div>
+            <div class="font-mono text-base font-bold text-slate-900 dark:text-zinc-100 mt-0.5">$350.00</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-3">
+            <div class="text-slate-500 dark:text-zinc-400">Approved NIT Contract</div>
+            <div class="font-mono text-base font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">$300.00</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="cb-units" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">
+              Claimed Units
+            </label>
+            <input id="cb-units" type="number" min="1" max="1000" value="100"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 font-mono text-sm text-slate-900 dark:text-zinc-100" />
+          </div>
+          <div>
+            <label for="cb-claimed-price" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">
+              Partner Claimed Price ($)
+            </label>
+            <input id="cb-claimed-price" type="number" min="0" max="450" step="5" value="280"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 font-mono text-sm text-slate-900 dark:text-zinc-100" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-3">
+            <div class="text-[11px] text-slate-500 dark:text-zinc-400">Partner Claimed</div>
+            <div id="cb-total-claimed" class="font-mono text-lg font-bold text-slate-900 dark:text-zinc-100 mt-0.5">$7,000</div>
+          </div>
+          <div class="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 p-3">
+            <div class="text-[11px] text-emerald-700 dark:text-emerald-300">Approved Credit Memo</div>
+            <div id="cb-approved" class="font-mono text-lg font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">$5,000</div>
+          </div>
+          <div class="rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30 p-3">
+            <div class="text-[11px] text-rose-700 dark:text-rose-300">Rejected Overclaim</div>
+            <div id="cb-rejected" class="font-mono text-lg font-bold text-rose-700 dark:text-rose-300 mt-0.5">$2,000</div>
+          </div>
+        </div>
+
+        <div id="cb-formula-box" class="rounded-xl bg-slate-900 dark:bg-zinc-950 border border-slate-800 p-3 font-mono text-xs text-slate-200 space-y-1">
+          <div>Approved = ($350 - $300) × 100 units = <span class="text-emerald-400">$5,000</span></div>
+          <div>Rejected = (($350 - $280) - ($350 - $300)) × 100 = <span class="text-rose-400">$2,000</span></div>
+        </div>
+      </section>
+
+      <!-- 3-Way Match Interactive Checker -->
+      <section class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 md:p-6 space-y-5 shadow-xs">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">PO-2026-441 / GRN-2026-441 / INV-2026-8805</div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-zinc-50 mt-0.5">
+              3. 3-Way Match Variance Checker
+            </h2>
+          </div>
+          <button id="m3-reset" type="button"
+            class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-xs font-medium hover:border-blue-500 cursor-pointer">
+            Reset
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="m3-po-qty" class="block text-[11px] font-semibold text-slate-600 dark:text-zinc-400 mb-1">PO Qty</label>
+            <input id="m3-po-qty" type="number" min="0" value="100"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 font-mono text-sm" />
+          </div>
+          <div>
+            <label for="m3-po-price" class="block text-[11px] font-semibold text-slate-600 dark:text-zinc-400 mb-1">PO Unit Price ($)</label>
+            <input id="m3-po-price" type="number" min="0" step="5" value="950"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 font-mono text-sm" />
+          </div>
+          <div>
+            <label for="m3-grn-qty" class="block text-[11px] font-semibold text-slate-600 dark:text-zinc-400 mb-1">GRN Received Qty</label>
+            <input id="m3-grn-qty" type="number" min="0" value="95"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 font-mono text-sm" />
+          </div>
+          <div>
+            <label for="m3-inv-qty" class="block text-[11px] font-semibold text-slate-600 dark:text-zinc-400 mb-1">Invoice Qty</label>
+            <input id="m3-inv-qty" type="number" min="0" value="100"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 font-mono text-sm" />
+          </div>
+          <div>
+            <label for="m3-inv-price" class="block text-[11px] font-semibold text-slate-600 dark:text-zinc-400 mb-1">Invoice Price ($)</label>
+            <input id="m3-inv-price" type="number" min="0" step="5" value="965"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 font-mono text-sm" />
+          </div>
+          <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 px-2.5 py-1.5 flex flex-col justify-center">
+            <span class="text-[10px] uppercase text-slate-400">Invoice Total</span>
+            <span id="m3-inv-total" class="font-mono text-sm font-bold text-slate-900 dark:text-zinc-100">$96,500</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 p-3">
+            <div class="text-[11px] text-emerald-700 dark:text-emerald-300">Approved Payable</div>
+            <div id="m3-approved" class="font-mono text-base font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">$90,250</div>
+          </div>
+          <div class="rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30 p-3">
+            <div class="text-[11px] text-rose-700 dark:text-rose-300">Blocked Variance</div>
+            <div id="m3-blocked" class="font-mono text-base font-bold text-rose-700 dark:text-rose-300 mt-0.5">$6,250</div>
+          </div>
+          <div class="rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 p-3">
+            <div class="text-[11px] text-amber-700 dark:text-amber-300">Qty Variance</div>
+            <div id="m3-qty-var" class="font-mono text-base font-bold text-amber-700 dark:text-amber-300 mt-0.5">$4,750</div>
+          </div>
+          <div class="rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 p-3">
+            <div class="text-[11px] text-amber-700 dark:text-amber-300">Price Variance</div>
+            <div id="m3-price-var" class="font-mono text-base font-bold text-amber-700 dark:text-amber-300 mt-0.5">$1,500</div>
+          </div>
+        </div>
+
+        <div id="m3-formula-box" class="rounded-xl bg-slate-900 dark:bg-zinc-950 border border-slate-800 p-3 font-mono text-xs text-slate-200 space-y-1">
+          <div>Payable = MIN(100, 95, 100) × MIN($950, $965) = <span class="text-emerald-400">95 × $950 = $90,250</span></div>
+          <div>Qty Var = (100 - 95) × $950 = <span class="text-amber-400">$4,750</span> | Price Var = 100 × ($965 - $950) = <span class="text-amber-400">$1,500</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n: number) =>
+      '$' + Math.round(n).toLocaleString('en-US');
+
+    // --- 1. Rebate & Clawback Simulator ---
+    const salesSlider = document.getElementById('sales-slider') as HTMLInputElement;
+    const returnsSlider = document.getElementById('returns-slider') as HTMLInputElement;
+    const modeRetroBtn = document.getElementById('mode-retro') as HTMLButtonElement;
+    const modeIncBtn = document.getElementById('mode-inc') as HTMLButtonElement;
+
+    let mode: 'retro' | 'inc' = 'retro';
+
+    function getRetroTier(sales: number): { name: string; rate: number } {
+      if (sales > 100000) return { name: 'Gold', rate: 0.06 };
+      if (sales > 50000) return { name: 'Silver', rate: 0.04 };
+      return { name: 'Bronze', rate: 0.02 };
+    }
+
+    function calcIncremental(sales: number): number {
+      const s = Math.max(0, sales);
+      const t1 = Math.min(s, 50000) * 0.02;
+      const t2 = Math.max(0, Math.min(s, 100000) - 50000) * 0.04;
+      const t3 = Math.max(0, s - 100000) * 0.06;
+      return t1 + t2 + t3;
+    }
+
+    function renderRebate() {
+      const sales = Number(salesSlider.value);
+      const returns = Number(returnsSlider.value);
+      const revisedSales = Math.max(0, sales - returns);
+
+      (document.getElementById('sales-val') as HTMLElement).textContent = fmt(sales);
+      (document.getElementById('returns-val') as HTMLElement).textContent = fmt(returns);
+
+      const initTier = getRetroTier(sales);
+      const revTier = getRetroTier(revisedSales);
+
+      let initialPayout = 0;
+      let revisedEntitlement = 0;
+
+      if (mode === 'retro') {
+        initialPayout = sales * initTier.rate;
+        revisedEntitlement = revisedSales * revTier.rate;
+      } else {
+        initialPayout = calcIncremental(sales);
+        revisedEntitlement = calcIncremental(revisedSales);
+      }
+
+      const clawback = Math.max(0, initialPayout - revisedEntitlement);
+      const naiveClawback = Math.min(sales, returns) * initTier.rate;
+      const tierDropped = mode === 'retro' && initTier.rate !== revTier.rate;
+
+      (document.getElementById('out-initial-payout') as HTMLElement).textContent = fmt(initialPayout);
+      (document.getElementById('out-initial-tier') as HTMLElement).textContent =
+        mode === 'retro'
+          ? `${initTier.name} (${(initTier.rate * 100).toFixed(0)}% flat)`
+          : `Marginal (${((initialPayout / sales) * 100).toFixed(2)}% eff.)`;
+
+      (document.getElementById('out-revised-sales') as HTMLElement).textContent = fmt(revisedSales);
+      const revTierEl = document.getElementById('out-revised-tier') as HTMLElement;
+      revTierEl.textContent =
+        mode === 'retro'
+          ? tierDropped
+            ? `DROPPED: ${initTier.name} → ${revTier.name} (${(revTier.rate * 100).toFixed(0)}%)`
+            : `Still ${revTier.name} (${(revTier.rate * 100).toFixed(0)}%)`
+          : `Marginal (${revisedSales > 0 ? ((revisedEntitlement / revisedSales) * 100).toFixed(2) : '0.00'}% eff.)`;
+      revTierEl.className = `mt-1 text-xs font-mono ${
+        tierDropped ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-emerald-600 dark:text-emerald-400'
+      }`;
+
+      (document.getElementById('out-revised-entitlement') as HTMLElement).textContent = fmt(revisedEntitlement);
+      (document.getElementById('out-clawback') as HTMLElement).textContent = fmt(clawback);
+
+      const naiveEl = document.getElementById('out-naive-trap') as HTMLElement;
+      if (mode === 'retro' && tierDropped) {
+        naiveEl.textContent = `Naive trap: ${fmt(naiveClawback)} (+${fmt(clawback - naiveClawback)} tier penalty)`;
+      } else if (mode === 'retro') {
+        naiveEl.textContent = `Naive: ${fmt(naiveClawback)} (No tier drop)`;
+      } else {
+        naiveEl.textContent = `No cliff penalty in incremental mode`;
+      }
+
+      const f1 = document.getElementById('formula-line-1') as HTMLElement;
+      const f2 = document.getElementById('formula-line-2') as HTMLElement;
+      const f3 = document.getElementById('formula-line-3') as HTMLElement;
+
+      if (mode === 'retro') {
+        f1.textContent = `Initial: ${fmt(sales)} × ${(initTier.rate * 100).toFixed(0)}% (${initTier.name}) = ${fmt(initialPayout)}`;
+        f2.textContent = `Revised: (${fmt(sales)} - ${fmt(returns)}) = ${fmt(revisedSales)} × ${(revTier.rate * 100).toFixed(0)}% (${revTier.name}) = ${fmt(revisedEntitlement)}`;
+      } else {
+        f1.textContent = `Initial Marginal: SUMPRODUCT(brackets on ${fmt(sales)}) = ${fmt(initialPayout)}`;
+        f2.textContent = `Revised Marginal: SUMPRODUCT(brackets on ${fmt(revisedSales)}) = ${fmt(revisedEntitlement)}`;
+      }
+      f3.textContent = `Clawback: ${fmt(initialPayout)} - ${fmt(revisedEntitlement)} = ${fmt(clawback)}`;
+
+      const trapText = document.getElementById('tier-drop-text') as HTMLElement;
+      if (mode === 'retro' && tierDropped) {
+        trapText.textContent = `TIER-DROP TRIGGERED: Returns pushed net sales from ${initTier.name} (${(initTier.rate * 100).toFixed(0)}%) down to ${revTier.name} (${(revTier.rate * 100).toFixed(0)}%). The naive calculation (${fmt(returns)} × ${(initTier.rate * 100).toFixed(0)}% = ${fmt(naiveClawback)}) under-claws by ${fmt(clawback - naiveClawback)} because the remaining ${fmt(revisedSales)} also drops ${((initTier.rate - revTier.rate) * 100).toFixed(0)}%!`;
+      } else if (mode === 'inc') {
+        trapText.textContent = `Incremental (Marginal) brackets eliminate the tier-drop cliff. Compare Apex Gold ($120k): Retroactive pays $7,200 whereas Incremental pays $4,200 ($50k×2% + $50k×4% + $20k×6%).`;
+      } else {
+        trapText.textContent = `No tier drop at ${fmt(revisedSales)}. Try the "Metro Tier-Drop ($55k, $10k ret)" preset or drag returns higher to cross the $100k or $50k cliff.`;
+      }
+    }
+
+    function setMode(next: 'retro' | 'inc') {
+      mode = next;
+      const activeCls = 'px-3 py-2 rounded-md text-xs font-semibold transition-all cursor-pointer bg-blue-600 text-white shadow-xs';
+      const idleCls = 'px-3 py-2 rounded-md text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100';
+      modeRetroBtn.className = mode === 'retro' ? activeCls : idleCls;
+      modeIncBtn.className = mode === 'inc' ? activeCls : idleCls;
+      (document.getElementById('mode-desc') as HTMLElement).textContent =
+        mode === 'retro'
+          ? 'All eligible dollars earn the highest achieved tier rate (2% / 4% / 6%).'
+          : 'Marginal brackets: first $50k @ 2%, next $50k @ 4%, above $100k @ 6%.';
+      renderRebate();
+    }
+
+    salesSlider.addEventListener('input', renderRebate);
+    returnsSlider.addEventListener('input', renderRebate);
+    modeRetroBtn.addEventListener('click', () => setMode('retro'));
+    modeIncBtn.addEventListener('click', () => setMode('inc'));
+
+    document.getElementById('preset-apex')?.addEventListener('click', () => {
+      salesSlider.value = '120000';
+      returnsSlider.value = '17500';
+      renderRebate();
+    });
+
+    document.getElementById('preset-metro')?.addEventListener('click', () => {
+      salesSlider.value = '55000';
+      returnsSlider.value = '10000';
+      setMode('retro');
+    });
+
+    // --- 2. Chargeback Calculator ---
+    const cbUnits = document.getElementById('cb-units') as HTMLInputElement;
+    const cbClaimedPrice = document.getElementById('cb-claimed-price') as HTMLInputElement;
+
+    function renderChargeback() {
+      const units = Math.max(0, Number(cbUnits.value) || 0);
+      const claimedPrice = Math.max(0, Number(cbClaimedPrice.value) || 0);
+      const wholesale = 350;
+      const contract = 300;
+
+      const claimedCredit = Math.max(0, (wholesale - claimedPrice) * units);
+      const approvedCredit = (wholesale - contract) * units;
+      const rejectedOverclaim = Math.max(0, claimedCredit - approvedCredit);
+
+      (document.getElementById('cb-total-claimed') as HTMLElement).textContent = fmt(claimedCredit);
+      (document.getElementById('cb-approved') as HTMLElement).textContent = fmt(Math.min(claimedCredit, approvedCredit));
+      (document.getElementById('cb-rejected') as HTMLElement).textContent = fmt(rejectedOverclaim);
+
+      (document.getElementById('cb-formula-box') as HTMLElement).innerHTML = `
+        <div>Approved = ($350 - $300) × ${units} units = <span class="text-emerald-400">${fmt(approvedCredit)}</span></div>
+        <div>Rejected = (${fmt(claimedCredit)} claimed - ${fmt(approvedCredit)} max) = <span class="text-rose-400">${fmt(rejectedOverclaim)}</span></div>
+      `;
+    }
+
+    cbUnits.addEventListener('input', renderChargeback);
+    cbClaimedPrice.addEventListener('input', renderChargeback);
+    document.getElementById('cb-reset')?.addEventListener('click', () => {
+      cbUnits.value = '100';
+      cbClaimedPrice.value = '280';
+      renderChargeback();
+    });
+
+    // --- 3. 3-Way Match Checker ---
+    const m3PoQty = document.getElementById('m3-po-qty') as HTMLInputElement;
+    const m3PoPrice = document.getElementById('m3-po-price') as HTMLInputElement;
+    const m3GrnQty = document.getElementById('m3-grn-qty') as HTMLInputElement;
+    const m3InvQty = document.getElementById('m3-inv-qty') as HTMLInputElement;
+    const m3InvPrice = document.getElementById('m3-inv-price') as HTMLInputElement;
+
+    function render3Way() {
+      const poQty = Math.max(0, Number(m3PoQty.value) || 0);
+      const poPrice = Math.max(0, Number(m3PoPrice.value) || 0);
+      const grnQty = Math.max(0, Number(m3GrnQty.value) || 0);
+      const invQty = Math.max(0, Number(m3InvQty.value) || 0);
+      const invPrice = Math.max(0, Number(m3InvPrice.value) || 0);
+
+      const matchedQty = Math.min(poQty, grnQty, invQty);
+      const matchedPrice = Math.min(poPrice, invPrice);
+      const approvedPayable = matchedQty * matchedPrice;
+      const invTotal = invQty * invPrice;
+      const blocked = Math.max(0, invTotal - approvedPayable);
+      const qtyVar = Math.max(0, invQty - matchedQty) * matchedPrice;
+      const priceVar = Math.max(0, invPrice - matchedPrice) * invQty;
+
+      (document.getElementById('m3-inv-total') as HTMLElement).textContent = fmt(invTotal);
+      (document.getElementById('m3-approved') as HTMLElement).textContent = fmt(approvedPayable);
+      (document.getElementById('m3-blocked') as HTMLElement).textContent = fmt(blocked);
+      (document.getElementById('m3-qty-var') as HTMLElement).textContent = fmt(qtyVar);
+      (document.getElementById('m3-price-var') as HTMLElement).textContent = fmt(priceVar);
+
+      (document.getElementById('m3-formula-box') as HTMLElement).innerHTML = `
+        <div>Payable = MIN(${poQty}, ${grnQty}, ${invQty}) × MIN($${poPrice}, $${invPrice}) = <span class="text-emerald-400">${matchedQty} × $${matchedPrice} = ${fmt(approvedPayable)}</span></div>
+        <div>Qty Var = (${invQty} - ${matchedQty}) × $${matchedPrice} = <span class="text-amber-400">${fmt(qtyVar)}</span> | Price Var = ${invQty} × ($${invPrice} - $${matchedPrice}) = <span class="text-amber-400">${fmt(priceVar)}</span></div>
+      `;
+    }
+
+    [m3PoQty, m3PoPrice, m3GrnQty, m3InvQty, m3InvPrice].forEach(el =>
+      el.addEventListener('input', render3Way)
+    );
+
+    document.getElementById('m3-reset')?.addEventListener('click', () => {
+      m3PoQty.value = '100';
+      m3PoPrice.value = '950';
+      m3GrnQty.value = '95';
+      m3InvQty.value = '100';
+      m3InvPrice.value = '965';
+      render3Way();
+    });
+
+    // Initial render
+    renderRebate();
+    renderChargeback();
+    render3Way();
+  </script>
+</BaseLayout>
